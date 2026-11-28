@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+  MCP Apps の sandbox proxy。チャット画面と別オリジンで配信し、画面部品の HTML を内側の iframe に読み込み、
+  ホスト (AppRenderer) と画面部品の間で postMessage を中継する。gateway/server.ts が /sandbox.html で配信する。
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<style>html,body{margin:0;height:100%;background:transparent}iframe{border:0;width:100%;height:100%;display:block}</style>
+</head>
+<body>
+<script>
+  let inner = null;
+  window.addEventListener("message", (e) => {
+    const msg = e.data;
+    if (e.source === window.parent) {
+      if (msg && msg.method === "ui/notifications/sandbox-resource-ready") {
+        inner = document.createElement("iframe");
+        // why: 画面部品は不正なコードを含みうるため、既定では同一オリジン扱いを与えない (MCP Apps 仕様の二重 iframe)
+        inner.setAttribute("sandbox", msg.params.sandbox || "allow-scripts allow-forms");
+        inner.srcdoc = msg.params.html;
+        document.body.replaceChildren(inner);
+        return;
+      }
+      if (inner && inner.contentWindow) inner.contentWindow.postMessage(msg, "*");
+      return;
+    }
+    if (inner && e.source === inner.contentWindow) window.parent.postMessage(msg, "*");
+  });
+  window.parent.postMessage({ jsonrpc: "2.0", method: "ui/notifications/sandbox-proxy-ready", params: {} }, "*");
+</script>
+</body>
+</html>
