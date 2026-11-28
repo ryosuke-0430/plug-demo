@@ -1,0 +1,43 @@
+/**
+ * AG-UI の activity (activityType = "mcp-apps") を受け取り、MCP サーバーの画面部品を sandbox 付き iframe で表示する。
+ * どのツールの画面部品でも同じ部品で表示するため、ツールを増やしてもこのファイルは変えない。App.tsx から呼ばれる。
+ */
+import { useEffect, useState } from "react";
+import { AppRenderer } from "@mcp-ui/client";
+import { GATEWAY, proxiedMcpRequest, type McpAppsContent } from "./mcpProxy";
+
+const SANDBOX_URL = new URL(`${GATEWAY}/sandbox.html`);
+
+export function McpAppView({ content }: { content: McpAppsContent }) {
+  const [html, setHtml] = useState<string>();
+  const [error, setError] = useState<string>();
+  const [height, setHeight] = useState(320);
+  const target = { serverHash: content.serverHash, serverId: content.serverId };
+
+  useEffect(() => {
+    proxiedMcpRequest(target, "resources/read", { uri: content.resourceUri })
+      .then((r) => setHtml(r.contents?.[0]?.text))
+      .catch((e: unknown) => setError(String(e)));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [content.resourceUri, content.serverHash, content.serverId]);
+
+  if (error) return <div className="app-error">画面部品を読み込めませんでした: {error}</div>;
+  if (!html) return <div className="app-loading">画面部品を読み込み中…</div>;
+
+  return (
+    <div className="app-frame" style={{ height }}>
+      <div className="app-label">{content.serverId ?? "mcp"} ・ {content.resourceUri}</div>
+      <AppRenderer
+        toolName={content.resourceUri}
+        html={html}
+        sandbox={{ url: SANDBOX_URL }}
+        toolInput={content.toolInput}
+        toolResult={content.result as never}
+        onCallTool={(params) => proxiedMcpRequest(target, "tools/call", params as Record<string, unknown>)}
+        onReadResource={(params) => proxiedMcpRequest(target, "resources/read", params as Record<string, unknown>)}
+        onSizeChanged={({ height: h }) => h && setHeight(Math.min(Math.max(h + 28, 120), 640))}
+        onError={(e) => setError(e.message)}
+      />
+    </div>
+  );
+}
