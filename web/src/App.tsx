@@ -1,49 +1,34 @@
 /**
- * 共通のチャット画面。TanStack AI の useChat で gateway (AG-UI) に接続し、
- * テキスト・ツール呼び出し・MCP Apps の画面部品を表示する。
+ * アプリ 1: チャット専用の「社内アシスタント」。上部にコンセント (挿さっている機能) を出し、下で会話する。
+ * 会話の本体は ChatPanel.tsx、コンセントは PlugStrip.tsx。別アプリの Portal.tsx と同じ部品を使う。
  */
-import { useState, type FormEvent } from "react";
-import { fetchServerSentEvents, useChat } from "@tanstack/ai-react";
-import { McpAppView } from "./McpAppView";
-import { GATEWAY, type McpAppsContent } from "./mcpProxy";
+import { useState } from "react";
+import { ChatPanel } from "./ChatPanel";
+import { PlugStrip } from "./PlugStrip";
+import { usePlugs } from "./plugs";
 import "./App.css";
 
-export default function App() {
-  const [threadId] = useState(() => crypto.randomUUID());
-  const { messages, sendMessage, runId } = useChat({ threadId, connection: fetchServerSentEvents(`${GATEWAY}/agent`) });
-  const [input, setInput] = useState("");
+const SUGGESTIONS = [
+  "来週の大阪出張を申請したい。交通費は3万円くらい",
+  "明日の14時から1時間、6人で打ち合わせできる会議室を探して",
+  "在宅勤務でVPNにつながらない",
+];
 
-  const onSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!input.trim()) return;
-    void sendMessage(input);
-    setInput("");
-  };
+export default function App() {
+  const [threadId, setThreadId] = useState(() => crypto.randomUUID());
+  const { plugs, fresh } = usePlugs();
 
   return (
     <main className="chat">
       <header>
         <h1>社内アシスタント</h1>
-        <span className="muted">画面は1つ ・ 機能は MCP サーバーを挿して増やす</span>
+        <span className="muted">画面は1つ。機能はコンセントに挿して増やす</span>
+        <span className="spacer" />
+        <a className="link" href="/portal.html" target="_blank" rel="noreferrer">別のアプリで開く</a>
+        <button type="button" className="ghost" onClick={() => setThreadId(crypto.randomUUID())}>新しい会話</button>
       </header>
-      <section className="log">
-        {messages.map((m) => (
-          <div key={m.id} className={`msg ${m.role}`}>
-            {m.parts.map((p, i) => {
-              if (p.type === "text") return <p key={i}>{p.content}</p>;
-              if (p.type === "tool-call") return <div key={i} className="tool">ツール: {p.name}</div>;
-              if (p.type === "activity" && p.activityType === "mcp-apps")
-                return <McpAppView key={i} content={p.content as unknown as McpAppsContent} />;
-              return null;
-            })}
-          </div>
-        ))}
-        {runId && <div className="muted">応答中…</div>}
-      </section>
-      <form className="composer" onSubmit={onSubmit}>
-        <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="例: 来週の大阪出張を申請したい。交通費は3万円くらい" />
-        <button type="submit">送信</button>
-      </form>
+      <PlugStrip plugs={plugs} fresh={fresh} />
+      <ChatPanel key={threadId} threadId={threadId} plugs={plugs} suggestions={SUGGESTIONS} placeholder="例: 来週の大阪出張を申請したい" />
     </main>
   );
 }

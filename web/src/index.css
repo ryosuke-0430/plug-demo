@@ -1,3 +1,3 @@
-:root { --fg: #1f2328; --muted: #656d76; --bg: #ffffff; --panel: #f6f8fa; --line: #d0d7de; --accent: #0969da; color-scheme: light dark; }
-@media (prefers-color-scheme: dark) { :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --panel: #161b22; --line: #30363d; --accent: #1f6feb; } }
+:root { --fg: #1f2328; --muted: #656d76; --bg: #ffffff; --panel: #f6f8fa; --line: #d0d7de; --accent: #0969da; --ok: #1a7f37; --portal: #2f4a7a; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --fg: #e6edf3; --muted: #9198a1; --bg: #0d1117; --panel: #161b22; --line: #30363d; --accent: #4493f8; --ok: #3fb950; --portal: #1c2c4a; } }
 body { margin: 0; font: 15px/1.6 system-ui, "Segoe UI", "Yu Gothic UI", sans-serif; color: var(--fg); background: var(--bg); }

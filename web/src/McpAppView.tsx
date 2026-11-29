@@ -8,7 +8,8 @@ import { GATEWAY, proxiedMcpRequest, type McpAppsContent } from "./mcpProxy";
 
 const SANDBOX_URL = new URL(`${GATEWAY}/sandbox.html`);
 
-export function McpAppView({ content }: { content: McpAppsContent }) {
+/** label は画面部品の上に出す提供元の表示名 (例: 申請(経理チーム))。 */
+export function McpAppView({ content, label }: { content: McpAppsContent; label?: string }) {
   const [html, setHtml] = useState<string>();
   const [error, setError] = useState<string>();
   const [height, setHeight] = useState(320);
@@ -26,7 +27,10 @@ export function McpAppView({ content }: { content: McpAppsContent }) {
 
   return (
     <div className="app-frame" style={{ height }}>
-      <div className="app-label">{content.serverId ?? "mcp"} ・ {content.resourceUri}</div>
+      <div className="app-label">
+        <span className="plug-dot" aria-hidden />
+        {label ?? content.serverId ?? "mcp"} の画面部品
+      </div>
       <AppRenderer
         toolName={content.resourceUri}
         html={html}

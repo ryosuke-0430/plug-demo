@@ -1,0 +1,23 @@
+/* アプリ 2 (業務ポータルの模擬) の配置。社内アシスタントと見た目を変え、別アプリだと分かるようにする */
+.portal { display: grid; grid-template-columns: 180px 1fr 440px; height: 100vh; }
+.nav { background: var(--portal); color: #fff; padding: 16px 0; display: flex; flex-direction: column; }
+.brand { font-weight: 700; font-size: 16px; padding: 0 18px 16px; }
+.nav a { padding: 8px 18px; color: #ffffffcc; font-size: 14px; }
+.nav a.active { background: #ffffff22; color: #fff; }
+.content { padding: 24px 28px; overflow-y: auto; background: var(--panel); }
+.content h1 { margin: 0 0 16px; font-size: 22px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.content .card { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.content .card h2 { font-size: 14px; margin: 0 0 8px; }
+.content table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.content td, .content th { text-align: left; padding: 3px 4px; border-bottom: 1px solid var(--line); }
+.content ul { margin: 0; padding-left: 18px; font-size: 13px; }
+.big { font-size: 28px; font-weight: 700; margin: 0; }
+.note { margin-top: 18px; }
+.assistant { border-left: 1px solid var(--line); padding: 12px; display: flex; flex-direction: column; min-height: 0; background: var(--bg); }
+.assistant-head { display: flex; justify-content: space-between; align-items: center; }
+@media (max-width: 1000px) {
+  .portal { grid-template-columns: 1fr; height: auto; }
+  .nav { display: none; }
+  .assistant { height: 90vh; }
+}
