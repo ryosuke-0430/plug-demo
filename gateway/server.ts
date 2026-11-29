@@ -1,6 +1,6 @@
 /**
  * 画面と MAF エージェントの間に立つ AG-UI の中継サーバー。MCP Apps middleware を挟み、
- * mcp-servers.json に書かれた MCP サーバーのツールと画面部品をエージェントへ挿す。
+ * mcp-servers.json に書かれた MCP サーバーのツールと画面部品をエージェントへ渡す (受付の部署一覧)。
  */
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -20,7 +20,7 @@ const CONFIG = new URL("./mcp-servers.json", import.meta.url);
 /** mcp-servers.json の 1 行。label・owner は画面の表示用で、middleware には渡さない。 */
 type ServerEntry = { serverId: string; url: string; label?: string; owner?: string };
 
-/** 画面のコンセント一覧に出す、挿さっているサーバーと公開ツールの状態。 */
+/** 画面の部署一覧に出す、登録されているサーバーと公開ツールの状態。 */
 type PlugStatus = ServerEntry & { online: boolean; tools: { name: string; title: string; ui: boolean }[] };
 
 let lastGood: ServerEntry[] = [];
@@ -130,7 +130,7 @@ async function inspect(entry: ServerEntry): Promise<PlugStatus> {
       ...entry,
       online: true,
       tools: tools
-        // why: visibility が app だけのツール (確定ボタン用) はモデルに見えないので、コンセント一覧にも出さない
+        // why: visibility が app だけのツール (確定ボタン用) はモデルに見えないので、部署一覧にも出さない
         .filter((t) => (t._meta?.ui as { visibility?: string[] } | undefined)?.visibility?.includes("model") ?? true)
         .map((t) => ({ name: t.name, title: t.title ?? t.name, ui: Boolean((t._meta?.ui as { resourceUri?: string } | undefined)?.resourceUri) })),
     };

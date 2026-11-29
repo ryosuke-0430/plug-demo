@@ -19,6 +19,8 @@
 
 .panel { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .log { flex: 1; overflow-y: auto; padding: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+/* why: 会話が長くなると縦の flex で吹き出しが縮み、文字が背景からはみ出すため縮ませない */
+.log > * { flex-shrink: 0; }
 .empty { margin: auto 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); }
 .chip { padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }

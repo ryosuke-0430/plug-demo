@@ -1,6 +1,6 @@
 ﻿<#
   デモの 6 プロセス (MCP サーバー 3 つ・エージェント・gateway・画面) を、それぞれ別ウィンドウで起動する。
-  問い合わせ (helpdesk) は起動だけしておき、gateway/mcp-servers.json には入れない (発表中に 1 行足して挿すため)。
+  問い合わせ (helpdesk) は起動だけしておき、gateway/mcp-servers.json には入れない (発表中に 1 行足して部署に加えるため)。
   使い方: リポジトリ直下で  powershell -ExecutionPolicy Bypass -File scripts/start-demo.ps1
 #>
 $root = Split-Path -Parent $PSScriptRoot

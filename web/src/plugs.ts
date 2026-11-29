@@ -1,5 +1,5 @@
 /**
- * gateway の GET /servers を定期的に読み、いま挿さっている MCP サーバー (コンセント) とツールの一覧を返す。
+ * gateway の GET /servers を定期的に読み、いま受付に登録されている MCP サーバー (部署) とツールの一覧を返す。
  * PlugStrip.tsx と ChatPanel.tsx (ツール名の表示名) から使う。
  */
 import { useEffect, useRef, useState } from "react";
@@ -16,10 +16,10 @@ export type Plug = {
 
 // why: 設定ファイルを保存してから画面に現れるまでを、発表中に待たせない程度に短くする
 const POLL_MS = 2000;
-// why: 挿した直後のサーバーを強調表示しておく時間。聞き手が気づける長さにする
+// why: 追加した直後のサーバーを強調表示しておく時間。聞き手が気づける長さにする
 const NEW_MS = 10000;
 
-/** 挿さっているサーバーの一覧と、直近に挿されたサーバー ID の集合を返す。gateway が落ちていれば空。 */
+/** 登録されているサーバーの一覧と、直近に追加されたサーバー ID の集合を返す。gateway が落ちていれば空。 */
 export function usePlugs(): { plugs: Plug[]; fresh: Set<string> } {
   const [plugs, setPlugs] = useState<Plug[]>([]);
   const [fresh, setFresh] = useState<Set<string>>(new Set());

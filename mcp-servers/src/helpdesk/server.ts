@@ -1,7 +1,7 @@
 /**
  * 社内問い合わせ (ヘルプデスク) の模擬 MCP サーバー。FAQ と問い合わせはメモリ上の固定データで、実システムには接続しない。
  * search_faq が FAQ の回答カードの画面部品を出し、解決しなければ「担当者に問い合わせる」で app 専用ツール create_ticket が呼ばれる。
- * デモでは起動だけしておき、gateway/mcp-servers.json に 1 行足して挿す。
+ * デモでは起動だけしておき、gateway/mcp-servers.json に 1 行足して部署に加える。
  */
 import { z } from "zod";
 import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE } from "@modelcontextprotocol/ext-apps/server";

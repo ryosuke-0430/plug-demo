@@ -1,6 +1,6 @@
 /**
  * アプリ 2: 見た目も用途も違う業務ポータル (模擬) の右側に、アシスタントを組み込んだ例。
- * App.tsx と同じ gateway・同じ ChatPanel を使い、コンセントに挿した機能がこちらにも届くことを見せる。
+ * App.tsx と同じ gateway・同じ ChatPanel を使い、受付に追加した部署がこちらにも届くことを見せる。
  */
 import { useState } from "react";
 import { ChatPanel } from "./ChatPanel";
@@ -54,7 +54,7 @@ export default function Portal() {
             <p className="muted">経費精算 1 ・ 出張申請 1</p>
           </div>
         </div>
-        <p className="muted note">このポータル自体は模擬です。右のアシスタントは「社内アシスタント」と同じコンセントにつながっています。</p>
+        <p className="muted note">このポータル自体は模擬です。右のアシスタントは「社内アシスタント」と同じ受付につながっています。</p>
       </main>
       <aside className="assistant">
         <div className="assistant-head">
