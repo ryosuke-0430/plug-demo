@@ -32,6 +32,11 @@ node check.mjs "<plug-demo の絶対パス>/docs/presentation/reception-presenta
 
 ## 書き方の決まり
 
+デザインの考え方は、次の2つのスキルを参考にした (どちらもインストールはしていない)。
+
+- Anthropic 公開の frontend-design スキル (https://github.com/anthropics/skills の `skills/frontend-design`)。生成物っぽく見える典型と、その避け方
+- Claude Code に組み込みの artifact-design スキル
+
 - 形式は html-document スキルに従う (SVG の幅は 820、グラデーションなし、文字サイズの下限など)。
 - 図は汎用アイコンを使わず、デモの実画面 (`../img/t-*.png` などの縮小画像) や設定ファイルの実物で示す。色は灰色と強調1色に絞る。
 - 時間配分は資料に載せず、`../speaker-notes.md` に書く。
