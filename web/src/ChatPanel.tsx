@@ -12,13 +12,13 @@ import { describeTool, type Plug } from "./plugs";
 type Props = { threadId: string; plugs: Plug[]; suggestions: string[]; placeholder: string };
 
 export function ChatPanel({ threadId, plugs, suggestions, placeholder }: Props) {
-  const { messages, sendMessage, isLoading } = useChat({ threadId, connection: fetchServerSentEvents(`${GATEWAY}/agent`) });
+  const { messages, sendMessage, isLoading, error } = useChat({ threadId, connection: fetchServerSentEvents(`${GATEWAY}/agent`) });
   const [input, setInput] = useState("");
   const logRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, isLoading]);
+  }, [messages, isLoading, error]);
 
   const send = (text: string) => {
     if (!text.trim() || isLoading) return;
@@ -60,6 +60,10 @@ export function ChatPanel({ threadId, plugs, suggestions, placeholder }: Props) 
           </div>
         ))}
         {isLoading && <div className="muted thinking">考え中…</div>}
+        {/* why: 失敗すると「考え中」が消えるだけで無反応に見えるため。詳細は gateway のログにだけ出す */}
+        {error && !isLoading && (
+          <div className="app-error">応答を取得できませんでした。もう一度送ってください{errorId(error)}</div>
+        )}
       </section>
       {/* why: 発表は手操作なので、会話の途中でも例文を押せるよう入力欄の上に常に出す */}
       <div className="chips">
@@ -73,4 +77,10 @@ export function ChatPanel({ threadId, plugs, suggestions, placeholder }: Props) 
       </form>
     </div>
   );
+}
+
+/** gateway が RUN_ERROR に付けた照合用 ID (8 桁) だけを取り出す。gateway のログの同じ ID の行に詳細がある。 */
+function errorId(error: Error): string {
+  const id = /\(([0-9a-f]{8})\)/.exec(error.message)?.[1];
+  return id ? ` (${id})` : "";
 }

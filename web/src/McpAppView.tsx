@@ -16,14 +16,20 @@ export function McpAppView({ content, label }: { content: McpAppsContent; label?
   const [height, setHeight] = useState<number>();
   const target = { serverHash: content.serverHash, serverId: content.serverId };
 
+  // why: 詳細には接続先などが入りうるため、画面共有中に映らないよう画面には固定文だけを出し、詳細はコンソールへ出す
+  const fail = (e: unknown) => {
+    console.error("[McpAppView]", e);
+    setError("画面部品を読み込めませんでした。もう一度依頼してください");
+  };
+
   useEffect(() => {
     proxiedMcpRequest(target, "resources/read", { uri: content.resourceUri })
       .then((r) => setHtml(r.contents?.[0]?.text))
-      .catch((e: unknown) => setError(String(e)));
+      .catch((e: unknown) => fail(e));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [content.resourceUri, content.serverHash, content.serverId]);
 
-  if (error) return <div className="app-error">画面部品を読み込めませんでした: {error}</div>;
+  if (error) return <div className="app-error">{error}</div>;
   if (!html) return <div className="app-loading">画面部品を読み込み中…</div>;
 
   return (
@@ -42,7 +48,7 @@ export function McpAppView({ content, label }: { content: McpAppsContent; label?
         onCallTool={(params) => proxiedMcpRequest(target, "tools/call", params as Record<string, unknown>)}
         onReadResource={(params) => proxiedMcpRequest(target, "resources/read", params as Record<string, unknown>)}
         onSizeChanged={({ height: h }) => h && setHeight(Math.min(Math.max(h + 28, 120), 640))}
-        onError={(e) => setError(e.message)}
+        onError={fail}
       />
     </div>
   );

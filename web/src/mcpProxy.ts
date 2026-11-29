@@ -4,6 +4,9 @@
  */
 export const GATEWAY = "http://127.0.0.1:3000";
 
+// why: 画面部品の読み込みとボタン操作 (MCP サーバー 1 往復) が、発表中に固まって見えない上限
+const PROXY_TIMEOUT_MS = 15000;
+
 export type McpAppsContent = {
   result: unknown;
   resourceUri: string;
@@ -14,7 +17,7 @@ export type McpAppsContent = {
 
 /**
  * middleware の仕様どおり forwardedProps.__proxiedMCPRequest を載せた AG-UI の run を送り、
- * RUN_FINISHED の result を MCP の応答として返す。result.error があれば例外を投げる。
+ * RUN_FINISHED の result を MCP の応答として返す。HTTP の失敗、時間切れ、result.error のときは例外を投げる。
  */
 export async function proxiedMcpRequest(
   target: Pick<McpAppsContent, "serverHash" | "serverId">,
@@ -33,7 +36,9 @@ export async function proxiedMcpRequest(
       state: {},
       forwardedProps: { __proxiedMCPRequest: { ...target, method, params } },
     }),
+    signal: AbortSignal.timeout(PROXY_TIMEOUT_MS),
   });
+  if (!res.ok) throw new Error(`gateway が HTTP ${res.status} を返しました`);
   const text = await res.text();
   for (const line of text.split("\n")) {
     if (!line.startsWith("data:")) continue;
