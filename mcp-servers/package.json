@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "approval": "tsx src/approval/server.ts"
+    "approval": "tsx src/approval/server.ts",
+    "rooms": "tsx src/rooms/server.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/client": "^2.4.0",

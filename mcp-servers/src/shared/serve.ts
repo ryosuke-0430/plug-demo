@@ -56,5 +56,6 @@ h2{font-size:15px;margin:0 0 8px}label{display:block;margin:6px 0 2px;color:var(
 input,select,textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;font:inherit}
 button{margin-top:10px;padding:6px 14px;border:0;border-radius:6px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
 button:disabled{opacity:.5;cursor:default}.done{color:var(--ok);font-weight:600}.muted{color:var(--muted);font-size:12px}
+.card{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin:6px 0}.card button{margin-top:6px}
 table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left}
 `;
