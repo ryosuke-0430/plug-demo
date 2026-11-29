@@ -58,6 +58,8 @@ powershell -ExecutionPolicy Bypass -File scripts/start-demo.ps1
 
 止めるときは各ウィンドウを閉じる。エージェントは起動日を「今日」として扱うため、日をまたいだら再起動する。
 
+gateway を `GATEWAY_DEBUG=1` 付きで起動すると、エージェントへ送る本文を記録する (診断用。会話本文が出るので発表中は使わない)。
+
 ## 機能を挿す・抜く
 
 `gateway/mcp-servers.json` に 1 行足して保存すると、再起動なしで両方のアプリのコンセントに現れる。

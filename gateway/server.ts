@@ -84,6 +84,7 @@ app.post("/agent", async (req, res) => {
   // why: middleware は続きの run の履歴を next エージェントの messages から組み立てる。
   // 空のまま渡すと利用者の発話が抜け、tool_calls の直後に tool が来ない履歴になり LLM が 400 を返す
   const agent = new HttpAgent({ url: AGENT_URL, threadId: input.threadId, initialMessages: input.messages });
+  // 診断用: GATEWAY_DEBUG を設定したときだけ、エージェントへ送る本文を記録する (既定では動かない。会話本文が出るので発表中は使わない)
   if (process.env.GATEWAY_DEBUG) {
     const orig = agent.fetch;
     agent.fetch = ((url: string, init: RequestInit) => {
