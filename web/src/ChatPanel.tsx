@@ -38,7 +38,8 @@ export function ChatPanel({ threadId, plugs, suggestions, placeholder }: Props) 
             <p className="muted">下の例を押すか、困りごとをそのまま入力してください</p>
           </div>
         )}
-        {messages.map((m) => (
+        {/* why: 失敗した run では中身のない応答が残るため、表示できる part がないメッセージは出さない */}
+        {messages.filter(hasVisiblePart).map((m) => (
           <div key={m.id} className={`msg ${m.role}`}>
             {m.parts.map((p, i) => {
               if (p.type === "text") return p.content ? <p key={i}>{p.content}</p> : null;
@@ -83,4 +84,11 @@ export function ChatPanel({ threadId, plugs, suggestions, placeholder }: Props) 
 function errorId(error: Error): string {
   const id = /\(([0-9a-f]{8})\)/.exec(error.message)?.[1];
   return id ? ` (${id})` : "";
+}
+
+/** 本文・ツール呼び出し・画面部品のどれかを持つメッセージだけを表示対象にする。 */
+function hasVisiblePart(m: { parts: { type: string; content?: unknown; activityType?: string }[] }): boolean {
+  return m.parts.some(
+    (p) => (p.type === "text" && Boolean(p.content)) || p.type === "tool-call" || (p.type === "activity" && p.activityType === "mcp-apps"),
+  );
 }
