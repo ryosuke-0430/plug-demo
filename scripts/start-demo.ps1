@@ -16,8 +16,9 @@ $procs = @(
 
 foreach ($p in $procs) {
   $dir = Join-Path $root $p.Dir
-  $cmd = "`$Host.UI.RawUI.WindowTitle = '$($p.Title)'; Set-Location '$dir'; $($p.Cmd)"
-  Start-Process powershell -ArgumentList "-NoExit", "-Command", $cmd | Out-Null
+  # why: 作業フォルダは文字列に埋め込まず -WorkingDirectory で渡し、パスに引用符が含まれても壊れないようにする
+  $cmd = "`$Host.UI.RawUI.WindowTitle = '$($p.Title)'; $($p.Cmd)"
+  Start-Process powershell -WorkingDirectory $dir -ArgumentList "-NoExit", "-Command", $cmd | Out-Null
   Write-Host "起動: $($p.Title)"
 }
 
