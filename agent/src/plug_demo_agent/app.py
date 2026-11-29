@@ -5,6 +5,7 @@ LLM の接続先は llm.py が環境変数で切り替える。
 """
 
 import os
+from datetime import date
 
 import uvicorn
 from agent_framework import Agent
@@ -16,11 +17,19 @@ from plug_demo_agent.llm import create_chat_client
 
 load_dotenv()
 
-INSTRUCTIONS = """あなたは社内の業務アシスタントです。日本語で簡潔に答えます。
-利用できるツールがあれば使ってください。ツールが画面部品(フォームなど)を表示したら、
-利用者がその画面で操作することを一言で案内し、内容を繰り返し説明しないでください。"""
+WEEKDAYS = "月火水木金土日"
 
-agent = Agent(name="office-assistant", instructions=INSTRUCTIONS, client=create_chat_client())
+
+def build_instructions(today: date) -> str:
+    """エージェントへの指示。相対的な日付 (明日、金曜など) をツールの日付に直せるよう、起動日を埋め込む。"""
+    return f"""あなたは社内の業務アシスタントです。日本語で、3〜5行以内で簡潔に答えます。
+今日は {today.isoformat()} ({WEEKDAYS[today.weekday()]}曜日) です。
+利用者の依頼に合うツールがあれば、毎回必ずツールを使ってください。以前の会話でツールを使わなかった場合でも同じです。
+ツールが画面部品(フォームや一覧)を表示したら、その画面で操作するよう一言で案内し、内容を繰り返し説明しないでください。
+合うツールがなければ、一般的な助言を短く述べ、社内の担当窓口に相談するよう添えてください。"""
+
+
+agent = Agent(name="office-assistant", instructions=build_instructions(date.today()), client=create_chat_client())
 
 app = FastAPI(title="plug-demo agent")
 # why: ローカルのデモ専用。認可の所有者を 1 人に固定する (MAF 1.23 以降は宣言が必須)
