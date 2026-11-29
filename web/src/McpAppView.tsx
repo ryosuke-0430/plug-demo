@@ -12,7 +12,8 @@ const SANDBOX_URL = new URL(`${GATEWAY}/sandbox.html`);
 export function McpAppView({ content, label }: { content: McpAppsContent; label?: string }) {
   const [html, setHtml] = useState<string>();
   const [error, setError] = useState<string>();
-  const [height, setHeight] = useState(320);
+  // why: 画面部品が大きさを通知するまでは中身が描かれていないので、小さく出して読み込み中と分かるようにする
+  const [height, setHeight] = useState<number>();
   const target = { serverHash: content.serverHash, serverId: content.serverId };
 
   useEffect(() => {
@@ -26,10 +27,11 @@ export function McpAppView({ content, label }: { content: McpAppsContent; label?
   if (!html) return <div className="app-loading">画面部品を読み込み中…</div>;
 
   return (
-    <div className="app-frame" style={{ height }}>
+    <div className="app-frame" style={{ height: height ?? 120 }}>
       <div className="app-label">
         <span className="plug-dot" aria-hidden />
         {label ?? content.serverId ?? "mcp"} の画面部品
+        {height === undefined && <span className="app-loading">(読み込み中…)</span>}
       </div>
       <AppRenderer
         toolName={content.resourceUri}
