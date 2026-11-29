@@ -8,6 +8,7 @@
 .strip ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .plug { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); font-size: 13px; transition: box-shadow .3s, border-color .3s; }
 .plug.off { opacity: .55; }
+.plug.slot { border-style: dashed; color: var(--muted); background: transparent; }
 .plug.off .plug-dot { background: var(--muted); }
 .plug.fresh { border-color: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 35%, transparent); animation: plugin 1s ease-out; }
 .plug-tools { color: var(--muted); font-size: 12px; }

@@ -26,6 +26,8 @@ export function PlugStrip({ plugs, fresh, compact = false }: { plugs: Plug[]; fr
             )}
           </li>
         ))}
+        {/* why: 次に挿すのは聞き手のチームの機能、という呼びかけ (発表の「お願い」) につなげる */}
+        <li className="plug slot">＋ あなたのチームの機能</li>
       </ul>
     </section>
   );
