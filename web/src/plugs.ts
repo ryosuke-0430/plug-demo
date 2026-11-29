@@ -27,27 +27,43 @@ export function usePlugs(): { plugs: Plug[]; fresh: Set<string> } {
 
   useEffect(() => {
     let alive = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // サーバー ID ごとに、強調を外す予約の取り消し関数を 1 つだけ持つ
+    const unmarks = new Map<string, () => void>();
+
+    const unmark = (id: string) => {
+      unmarks.get(id)?.();
+      unmarks.delete(id);
+      setFresh((s) => { const n = new Set(s); n.delete(id); return n; });
+    };
+    const mark = (id: string) => {
+      unmarks.get(id)?.();
+      setFresh((s) => new Set(s).add(id));
+      unmarks.set(id, unmarkAfterSeen(() => unmark(id)));
+    };
+
+    // why: 前の要求が終わってから次を予約し、応答が遅れても要求が積み重なったり古い一覧で上書きされたりしないようにする
     const tick = async () => {
       try {
-        const next = (await (await fetch(`${GATEWAY}/servers`)).json()) as Plug[];
+        const res = await fetch(`${GATEWAY}/servers`, { signal: AbortSignal.timeout(POLL_MS * 2) });
+        const next = (await res.json()) as Plug[];
         if (!alive) return;
         const ids = new Set(next.map((p) => p.serverId));
-        if (known.current) {
-          for (const id of ids) {
-            if (known.current.has(id)) continue;
-            setFresh((s) => new Set(s).add(id));
-            unmarkAfterSeen(() => setFresh((s) => { const n = new Set(s); n.delete(id); return n; }));
-          }
-        }
+        if (known.current) for (const id of ids) if (!known.current.has(id)) mark(id);
         known.current = ids;
         setPlugs(next);
       } catch {
         if (alive) setPlugs([]);
       }
+      if (alive) timer = setTimeout(() => void tick(), POLL_MS);
     };
     void tick();
-    const timer = setInterval(() => void tick(), POLL_MS);
-    return () => { alive = false; clearInterval(timer); };
+
+    return () => {
+      alive = false;
+      clearTimeout(timer);
+      for (const cancel of unmarks.values()) cancel();
+    };
   }, []);
 
   return { plugs, fresh };
@@ -55,19 +71,21 @@ export function usePlugs(): { plugs: Plug[]; fresh: Set<string> } {
 
 /**
  * why: 発表者が別タブで操作している間に強調が消えないよう、タブが表示されてから NEW_MS 後に外す。
- * 背景タブで検知した場合は、表示に切り替わった時点から数える。
+ * 背景タブで検知した場合は、表示に切り替わった時点から数える。戻り値は予約の取り消し関数。
  */
-function unmarkAfterSeen(unmark: () => void): void {
-  if (document.visibilityState === "visible") {
-    setTimeout(unmark, NEW_MS);
-    return;
-  }
+function unmarkAfterSeen(unmark: () => void): () => void {
+  let timer: ReturnType<typeof setTimeout> | undefined;
   const onVisible = () => {
     if (document.visibilityState !== "visible") return;
     document.removeEventListener("visibilitychange", onVisible);
-    setTimeout(unmark, NEW_MS);
+    timer = setTimeout(unmark, NEW_MS);
   };
-  document.addEventListener("visibilitychange", onVisible);
+  if (document.visibilityState === "visible") timer = setTimeout(unmark, NEW_MS);
+  else document.addEventListener("visibilitychange", onVisible);
+  return () => {
+    clearTimeout(timer);
+    document.removeEventListener("visibilitychange", onVisible);
+  };
 }
 
 /** ツール名 → 表示名 (例: draft_request → 「申請の下書き」) と、そのツールを持つサーバーの表示名。 */
