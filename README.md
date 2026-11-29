@@ -1,4 +1,84 @@
 # plug-demo
 
 社内共有会「AIアプリにも“コンセント”を」のデモ。
-1 つのチャット画面 (TanStack AI) から、MAF のエージェントを AG-UI で呼び、MCP サーバーのツールと画面部品 (MCP Apps) を挿して使う。
+見た目の違う 2 つのアプリ (社内アシスタント・業務ポータル) が、同じ MAF のエージェントと同じ「コンセント」を共有する。
+各チームが作った MCP サーバー (機能) を設定に 1 行足して挿すと、画面のコードを変えずに両方のアプリで使えるようになる。
+
+## 構成
+
+```
+[社内アシスタント] ┐                                         ┌ 申請        (mcp-servers:3101) 経理チーム想定
+                   ├─ AG-UI ─ gateway ─ AG-UI ─ MAF agent    ├ 会議室予約  (mcp-servers:3102) 総務チーム想定
+[業務ポータル]     ┘   (3000) MCP Apps middleware  (8888)    └ 問い合わせ  (mcp-servers:3103) 情報システム部想定
+   web (5173)                    └─ MCP ─────────────────────┘   ※ gateway/mcp-servers.json に書いたものだけ挿さる
+```
+
+| 例え | 実体 | 場所 |
+|---|---|---|
+| 部屋 | 画面。TanStack AI の `useChat` | `web/` (`index.html` と `portal.html`) |
+| プラグの規格 | AG-UI プロトコル | 画面 ⇔ gateway ⇔ agent |
+| 家 (配線) | MAF のエージェント (Python) | `agent/` |
+| 電源タップ | MCP Apps middleware と `mcp-servers.json` | `gateway/` |
+| 家電 | MCP サーバーのツール | `mcp-servers/src/<機能>/server.ts` |
+| 家電の操作パネル | MCP Apps の画面部品 | `mcp-servers/src/<機能>/view.ts` |
+
+申請・会議室予約・問い合わせはすべて模擬で、データはメモリ上の固定値。実システムには接続しない。
+
+## 準備 (初回だけ)
+
+- Node.js 24 以上、uv、PowerShell
+- 依存を入れる
+
+  ```powershell
+  cd mcp-servers; npm install; cd ..
+  cd gateway; npm install; cd ..
+  cd web; npm install; cd ..
+  cd agent; uv sync; cd ..
+  ```
+
+- `.env.example` をリポジトリ直下に `.env` として複製し、LLM の接続先を書く
+
+  | `LLM_PROVIDER` | 使う変数 | 用途 |
+  |---|---|---|
+  | `foundry` | `AZURE_OPENAI_ENDPOINT` `AZURE_OPENAI_DEPLOYMENT_NAME` `AZURE_OPENAI_API_KEY` (空なら `az login` の認証) | テスト環境 |
+  | `gateway` | `LLM_BASE_URL` `LLM_API_KEY` `LLM_MODEL` (必要なら `HTTPS_PROXY`) | OpenAI 互換の社内ゲートウェイ |
+
+  接続先の切り替えは `.env` だけで、コードは変えない。
+
+## 起動
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/start-demo.ps1
+```
+
+6 つのウィンドウが開く。すべて起動したら次を開く。
+
+- 社内アシスタント: http://127.0.0.1:5173/
+- 業務ポータル: http://127.0.0.1:5173/portal.html
+
+止めるときは各ウィンドウを閉じる。エージェントは起動日を「今日」として扱うため、日をまたいだら再起動する。
+
+## 機能を挿す・抜く
+
+`gateway/mcp-servers.json` に 1 行足して保存すると、再起動なしで両方のアプリのコンセントに現れる。
+
+```json
+{ "serverId": "helpdesk", "url": "http://127.0.0.1:3103/mcp", "label": "問い合わせ", "owner": "情報システム部" }
+```
+
+行を消せば抜ける。編集途中で JSON が壊れていても、gateway は直前の正しい設定で動き続ける。
+
+## 新しい機能 (MCP サーバー) を作るには
+
+`mcp-servers/src/rooms/` を複製するのが早い。
+
+1. `server.ts` でツールを `registerAppTool` で登録し、`_meta.ui.resourceUri` に画面部品の URI を書く
+2. 利用者のボタン操作でだけ呼ぶツール (確定など) は `_meta.ui.visibility: ["app"]` にする
+3. `view.ts` で `App` を作り、`ontoolresult` で表示、`callServerTool` でボタン操作を送る
+4. `mcp-servers/package.json` に起動スクリプトを足し、`mcp-servers.json` に 1 行足す
+
+画面 (`web/`)・gateway・エージェントは変更しない。
+
+## デモの台本
+
+[docs/demo-script.md](docs/demo-script.md)
