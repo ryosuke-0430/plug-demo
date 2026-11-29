@@ -2,6 +2,7 @@
 <!--
   MCP Apps の sandbox proxy。チャット画面と別オリジンで配信し、画面部品の HTML を内側の iframe に読み込み、
   ホスト (AppRenderer) と画面部品の間で postMessage を中継する。gateway/server.ts が /sandbox.html で配信する。
+  注意: 許可するホストのオリジンは gateway/server.ts の CORS・frame-ancestors と同じ範囲にそろえる。
 -->
 <html lang="ja">
 <head>
@@ -10,24 +11,58 @@
 </head>
 <body>
 <script>
-  let inner = null;
-  window.addEventListener("message", (e) => {
-    const msg = e.data;
-    if (e.source === window.parent) {
-      if (msg && msg.method === "ui/notifications/sandbox-resource-ready") {
-        inner = document.createElement("iframe");
-        // why: 画面部品は不正なコードを含みうるため、既定では同一オリジン扱いを与えない (MCP Apps 仕様の二重 iframe)
-        inner.setAttribute("sandbox", msg.params.sandbox || "allow-scripts allow-forms");
-        inner.srcdoc = msg.params.html;
-        document.body.replaceChildren(inner);
+  const HOST_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/;
+  // why: 埋め込み元を確かめずに中継すると、任意のページが画面部品とやり取りできてしまう
+  const parentOrigin = document.referrer ? new URL(document.referrer).origin : "";
+  const SAFE_SOURCE = /^[a-z0-9.*:/-]+$/i;
+
+  /** MCP Apps の csp 宣言 (connectDomains など) から、内側の iframe に課す CSP を組み立てる。既定は外部通信なし。 */
+  function buildCsp(csp) {
+    const list = (v) => (Array.isArray(v) ? v.filter((d) => typeof d === "string" && SAFE_SOURCE.test(d)) : []);
+    const res = list(csp && csp.resourceDomains).join(" ");
+    const connect = list(csp && csp.connectDomains).join(" ") || "'none'";
+    const frame = list(csp && csp.frameDomains).join(" ") || "'none'";
+    return [
+      "default-src 'none'",
+      `script-src 'unsafe-inline' ${res}`,
+      `style-src 'unsafe-inline' ${res}`,
+      `img-src data: ${res}`,
+      `font-src ${res || "'none'"}`,
+      `media-src ${res || "'none'"}`,
+      `connect-src ${connect}`,
+      `frame-src ${frame}`,
+      "form-action 'none'",
+      "base-uri 'none'",
+    ].join("; ");
+  }
+
+  function withCsp(html, csp) {
+    const meta = `<meta http-equiv="Content-Security-Policy" content="${buildCsp(csp)}">`;
+    // why: CSP の meta は、どの script・style よりも前にないと効かない
+    return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + meta) : meta + html;
+  }
+
+  if (HOST_ORIGIN.test(parentOrigin)) {
+    let inner = null;
+    window.addEventListener("message", (e) => {
+      const msg = e.data;
+      if (e.source === window.parent) {
+        if (e.origin !== parentOrigin) return;
+        if (msg && msg.method === "ui/notifications/sandbox-resource-ready") {
+          inner = document.createElement("iframe");
+          // why: 画面部品は不正なコードを含みうるため、既定では同一オリジン扱いを与えない (MCP Apps 仕様の二重 iframe)
+          inner.setAttribute("sandbox", msg.params.sandbox || "allow-scripts allow-forms");
+          inner.srcdoc = withCsp(msg.params.html, msg.params.csp);
+          document.body.replaceChildren(inner);
+          return;
+        }
+        if (inner && inner.contentWindow) inner.contentWindow.postMessage(msg, "*");
         return;
       }
-      if (inner && inner.contentWindow) inner.contentWindow.postMessage(msg, "*");
-      return;
-    }
-    if (inner && e.source === inner.contentWindow) window.parent.postMessage(msg, "*");
-  });
-  window.parent.postMessage({ jsonrpc: "2.0", method: "ui/notifications/sandbox-proxy-ready", params: {} }, "*");
+      if (inner && e.source === inner.contentWindow) window.parent.postMessage(msg, parentOrigin);
+    });
+    window.parent.postMessage({ jsonrpc: "2.0", method: "ui/notifications/sandbox-proxy-ready", params: {} }, parentOrigin);
+  }
 </script>
 </body>
 </html>
