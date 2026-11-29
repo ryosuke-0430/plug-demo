@@ -1,0 +1,246 @@
+
+    <!-- ===== 第5章 ===== -->
+    <div class="part-divider" id="chapter-5">
+      <h2>5. 裏で流れているもの</h2>
+    </div>
+
+    <section id="sec-5">
+      <p>デモの裏で流れているのは、公開された規格どおりのイベントとメッセージです。この章では、その中身と、安全のための境界の引き方、つないでみて分かった注意点を1つ説明します。</p>
+
+      <h3>5-1. AG-UI: 画面とエージェントの間で流れているもの</h3>
+      <p>AG-UI は「画面が1回依頼を送ると、エージェントから型の決まったイベントが順番に流れてくる」という規格です<a class="cite-ref" href="https://docs.ag-ui.com/" target="_blank" rel="noopener noreferrer">[1]</a>。HTTP の場合、画面は依頼を JSON で POST し、応答は SSE(Server-Sent Events: サーバーから画面へ、1本の HTTP 応答で少しずつデータを送り続ける仕組み)で受け取ります<a class="cite-ref" href="https://docs.ag-ui.com/spec/1.0/basic/transports" target="_blank" rel="noopener noreferrer">[4]</a>。</p>
+
+      <h4>依頼: RunAgentInput</h4>
+      <p>画面が送る依頼の本体です。デモで「来週の大阪出張を申請したい」と送ったときの中身を、そのまま示します。</p>
+      <div class="code-wrap">
+<pre class="language-javascript"><code class="language-javascript">// 画面 → 中継サーバー: POST /agent
+// Content-Type: application/json / Accept: text/event-stream
+{
+  // 会話の ID。同じ会話の間は変わらない
+  "threadId": "thread-demo",
+  // この依頼 (実行) の ID。依頼ごとに新しくする
+  "runId": "run-1",
+  // 会話の履歴すべて。エージェントは完全な履歴として扱う
+  "messages": [
+    { "id": "m1", "role": "user",
+      "content": "来週の大阪出張を申請したい。交通費は3万円くらい" }
+  ],
+  // 画面側で実行するツール (今回は空。部署のツールは中継部品が足す)
+  "tools": [],
+  // モデルに渡したい補足情報 (説明と値の組)
+  "context": [],
+  // 画面とエージェントで共有する状態の初期値
+  "state": {},
+  // アプリ独自の値。規格は中身を解釈せずに素通しする
+  "forwardedProps": {}
+}</code></pre>
+      </div>
+
+      <h4>応答: イベントの流れ</h4>
+      <p>この1回の依頼で、123個のイベントが流れました。主要なものを順に抜き出すと次のとおりです(同じ種類が続く部分は省略しています)。</p>
+      <div class="code-wrap">
+<pre class="language-javascript"><code class="language-javascript">// 中継サーバー → 画面: text/event-stream (data: の1行が1イベント)
+data: {"type":"RUN_STARTED","threadId":"thread-demo","runId":"run-1"}
+data: {"type":"TEXT_MESSAGE_START","messageId":"02d9…","role":"assistant"}
+data: {"type":"TOOL_CALL_START","toolCallId":"call_6tkD…",
+       "toolCallName":"draft_request"}
+// 引数の JSON が44個に分かれて届く
+data: {"type":"TOOL_CALL_ARGS","toolCallId":"call_6tkD…","delta":"{\""}
+// MAF が付けるトークン数
+data: {"type":"CUSTOM","name":"usage",
+       "value":{"input_token_count":549,"output_token_count":57,…}}
+data: {"type":"TOOL_CALL_END","toolCallId":"call_6tkD…"}
+data: {"type":"TEXT_MESSAGE_END","messageId":"02d9…"}
+data: {"type":"MESSAGES_SNAPSHOT","messages":[…]}
+// 中継部品が部署を呼んだ結果
+data: {"type":"TOOL_CALL_RESULT","toolCallId":"call_6tkD…",
+       "content":"{\"content\":[{\"type\":\"text\",…"}
+// 画面部品を出す指示
+data: {"type":"ACTIVITY_SNAPSHOT","activityType":"mcp-apps",
+       "content":{"resourceUri":"ui://approval/form.html","serverId":"approval",
+                  "toolInput":{"kind":"出張申請","amount":30000,…}}}
+data: {"type":"TEXT_MESSAGE_START","messageId":"9f95…","role":"assistant"}
+// 返答の文章が65個に分かれて届く
+data: {"type":"TEXT_MESSAGE_CONTENT","messageId":"9f95…","delta":"出"}
+data: {"type":"CUSTOM","name":"usage",
+       "value":{"input_token_count":739,"output_token_count":68,…}}
+data: {"type":"TEXT_MESSAGE_END","messageId":"9f95…"}
+data: {"type":"MESSAGES_SNAPSHOT","messages":[…]}
+data: {"type":"RUN_FINISHED","threadId":"thread-demo","runId":"run-1"}</code></pre>
+      </div>
+
+      <figure class="diagram" aria-label="1回の依頼の中で起きていること">
+        <svg viewBox="0 0 820 250" role="img">
+          <!-- 時間軸 -->
+          <line x1="110" y1="226" x2="800" y2="226" stroke="#d1d9e0" stroke-width="2" marker-end="url(#ar-gray)"></line>
+          <text x="800" y="244" font-size="10" text-anchor="end" fill="#6a737d">時間</text>
+          <!-- レーン -->
+          <text x="20" y="44" font-size="11" fill="#005a9c"><tspan font-weight="700">画面が見る</tspan></text>
+          <text x="20" y="58" font-size="10" fill="#6a737d">1本の SSE</text>
+          <text x="20" y="114" font-size="11" fill="#8250df"><tspan font-weight="700">中継部品</tspan></text>
+          <text x="20" y="174" font-size="11" fill="#1a7f37"><tspan font-weight="700">エージェント</tspan></text>
+          <text x="20" y="188" font-size="10" fill="#6a737d">と LLM</text>
+          <!-- 画面が見る1本 -->
+          <rect x="110" y="30" width="680" height="34" rx="6" fill="#ddf4ff" stroke="#005a9c"></rect>
+          <text x="120" y="52" font-size="11" fill="#005a9c">RUN_STARTED</text>
+          <text x="780" y="52" font-size="11" text-anchor="end" fill="#005a9c">RUN_FINISHED</text>
+          <text x="450" y="52" font-size="11" text-anchor="middle" fill="#1a1a1a">画面からは1回の実行に見える (runId は1つ)</text>
+          <!-- エージェントの1回目 -->
+          <rect x="130" y="156" width="230" height="40" rx="6" fill="#dafbe1" stroke="#1a7f37"></rect>
+          <text x="245" y="173" font-size="11" text-anchor="middle" fill="#1a1a1a">1回目の実行: LLM がツールを選ぶ</text>
+          <text x="245" y="188" font-size="10" text-anchor="middle" fill="#6a737d">TOOL_CALL_* ・ 549→57 トークン</text>
+          <!-- 中継部品がツール実行 -->
+          <rect x="370" y="96" width="170" height="40" rx="6" fill="#fbefff" stroke="#8250df"></rect>
+          <text x="455" y="113" font-size="11" text-anchor="middle" fill="#1a1a1a">部署のツールを実行</text>
+          <text x="455" y="128" font-size="10" text-anchor="middle" fill="#6a737d">TOOL_CALL_RESULT ・ ACTIVITY_SNAPSHOT</text>
+          <!-- エージェントの2回目 -->
+          <rect x="550" y="156" width="230" height="40" rx="6" fill="#dafbe1" stroke="#1a7f37"></rect>
+          <text x="665" y="173" font-size="11" text-anchor="middle" fill="#1a1a1a">2回目の実行: 結果を見て返答</text>
+          <text x="665" y="188" font-size="10" text-anchor="middle" fill="#6a737d">TEXT_MESSAGE_* ・ 739→68 トークン</text>
+          <!-- 矢印 -->
+          <path d="M 360 170 C 380 150, 380 140, 400 136" fill="none" stroke="#8250df" stroke-width="1.5" marker-end="url(#ar-purple)"></path>
+          <text x="368" y="150" font-size="10" text-anchor="end" fill="#8250df">未実行のツール呼び出し</text>
+          <path d="M 520 136 C 540 140, 540 150, 556 160" fill="none" stroke="#8250df" stroke-width="1.5" marker-end="url(#ar-purple)"></path>
+          <text x="548" y="150" font-size="10" fill="#8250df">結果を履歴に足して続きを依頼</text>
+          <line x1="455" y1="96" x2="455" y2="68" stroke="#005a9c" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#ar-blue)"></line>
+          <text x="462" y="84" font-size="10" fill="#005a9c">画面部品を出す</text>
+          <text x="450" y="216" font-size="10" text-anchor="middle" fill="#6a737d">中継部品が「1回目の結果」と「2回目の実行」をつなぎ、1本の流れにまとめて画面へ送る</text>
+        </svg>
+        <figcaption>図5-1-1: 1回の依頼の中の2回の実行</figcaption>
+      </figure>
+
+      <div class="table-block"><div class="table-scroll"><table>
+        <caption>表5-1-1: AG-UI 1.0 のイベントの種類 (8系統・31種類)</caption>
+        <thead><tr><th>系統</th><th>主なイベント</th><th>形</th><th>デモで使ったか</th></tr></thead>
+        <tbody>
+          <tr><td>実行の開始・終了</td><td>RUN_STARTED / RUN_FINISHED / RUN_ERROR、STEP_STARTED / STEP_FINISHED</td><td>開始と終了の組</td><td>使った。失敗時は RUN_ERROR</td></tr>
+          <tr><td>文章</td><td>TEXT_MESSAGE_START / CONTENT / END</td><td>開始・中身・終了の3つ組</td><td>使った</td></tr>
+          <tr><td>ツール呼び出し</td><td>TOOL_CALL_START / ARGS / END、TOOL_CALL_RESULT</td><td>3つ組 + 結果</td><td>使った</td></tr>
+          <tr><td>推論の過程</td><td>REASONING_START / END、REASONING_MESSAGE_*、REASONING_ENCRYPTED_VALUE</td><td>3つ組</td><td>未使用</td></tr>
+          <tr><td>共有状態</td><td>STATE_SNAPSHOT / STATE_DELTA、MESSAGES_SNAPSHOT</td><td>全体 + 差分 (JSON Patch)</td><td>MESSAGES_SNAPSHOT のみ</td></tr>
+          <tr><td>アクティビティ</td><td>ACTIVITY_SNAPSHOT / ACTIVITY_DELTA</td><td>全体 + 差分</td><td>使った。画面部品の表示指示</td></tr>
+          <tr><td>サブエージェント</td><td>SUBAGENT_STARTED / FINISHED / ERROR</td><td>開始と終了の組</td><td>未使用</td></tr>
+          <tr><td>独自拡張</td><td>RAW / CUSTOM</td><td>単発</td><td>CUSTOM (MAF のトークン数)</td></tr>
+        </tbody>
+      </table></div></div>
+      <p class="small">出典: AG-UI 仕様 1.0 のイベントと基本仕様のページ<a class="cite-ref" href="https://docs.ag-ui.com/concepts/events" target="_blank" rel="noopener noreferrer">[2]</a>。チュートリアルの一部に「16種類」と書かれたページがありますが、1.0 の仕様では31種類です。</p>
+
+      <details>
+        <summary>補足: ACTIVITY_SNAPSHOT とは何か (画面部品が会話に出る仕組み)</summary>
+        <div class="details-body">
+          <p>アクティビティは「画面に表示するためだけの材料」を会話の中に置くためのイベントです<a class="cite-ref" href="https://docs.ag-ui.com/spec/1.0/events/activity" target="_blank" rel="noopener noreferrer">[22]</a>。<code>activityType</code>(種類の名前。自由な文字列)と <code>content</code>(中身の JSON)を持ち、画面はこれを <code>role: "activity"</code> のメッセージとして会話に並べます。</p>
+          <ul>
+            <li>エージェントへ送り返す履歴からは取り除く決まりです。画面のためだけのもので、LLM には見せません。</li>
+            <li>デモでは中継部品が <code>activityType: "mcp-apps"</code> で送り、中身に「どの部署の、どの画面部品を、どの入力値で出すか」を入れています。</li>
+            <li>画面(TanStack AI)はこれを <code>activity</code> という部品として受け取ります。デモの画面は、種類が <code>mcp-apps</code> のものを見つけたら画面部品の表示部品(McpAppView)に渡すだけで、どの部署の部品かは区別しません。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>補足: 人の承認を待つ仕組み (interrupt)</summary>
+        <div class="details-body">
+          <p>AG-UI には、エージェントが途中で止まって人の判断を待つ仕組みがあります<a class="cite-ref" href="https://docs.ag-ui.com/concepts/interrupts" target="_blank" rel="noopener noreferrer">[5]</a>。エージェントは <code>RUN_FINISHED</code> の <code>outcome</code> に「中断中 (interrupt)」と理由を入れて実行を終えます。画面は利用者に確認を求め、答えを <code>RunAgentInput.resume</code> に入れて、同じ会話で次の実行を始めます。理由には「ツール呼び出しの承認」「追加の入力」「確認」が用意されています。</p>
+          <p>この仕組みはドキュメント上で新しい扱い(一部のページでは「ドラフト」)です。デモでは使わず、確定操作を「画面部品のボタンからだけ呼べるツール」にする方法で、人が最終判断する形にしました(5-3節)。AG-UI のドラフト仕様も、副作用のある操作の前には利用者の明示的な同意を得るよう求めています。</p>
+        </div>
+      </details>
+
+      <h3>5-2. MCP: エージェントと部署の間の決まり</h3>
+      <p>MCP では、AI アプリ側を「ホスト」、ホストの中で1つのサーバーとの接続を受け持つ部品を「クライアント」、機能を提供する側を「サーバー」と呼びます。ホストはサーバーごとにクライアントを1つ作り、クライアントとサーバーは1対1でつながります<a class="cite-ref" href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener noreferrer">[7]</a>。デモでは中継部品がホストにあたり、部署ごとにクライアントを作っています。</p>
+
+      <figure class="diagram" aria-label="MCPのホスト・クライアント・サーバー">
+        <svg viewBox="0 0 820 260" role="img">
+          <rect x="20" y="30" width="330" height="200" rx="12" fill="#fbefff" stroke="#8250df" stroke-width="1.5"></rect>
+          <text x="36" y="52" font-size="13" fill="#8250df"><tspan font-weight="700">ホスト</tspan> = 中継部品 (MCPAppsMiddleware)</text>
+          <rect x="36" y="66" width="120" height="150" rx="8" fill="#ffffff" stroke="#8250df"></rect>
+          <text x="96" y="90" font-size="11" text-anchor="middle" fill="#1a1a1a">部署一覧を読む</text>
+          <text x="96" y="110" font-size="10" text-anchor="middle" fill="#6a737d">mcp-servers.json</text>
+          <text x="96" y="140" font-size="10" text-anchor="middle" fill="#6a737d">ツールをまとめて</text>
+          <text x="96" y="154" font-size="10" text-anchor="middle" fill="#6a737d">エージェントへ渡す</text>
+          <text x="96" y="184" font-size="10" text-anchor="middle" fill="#6a737d">呼び出しを</text>
+          <text x="96" y="198" font-size="10" text-anchor="middle" fill="#6a737d">担当の部署へ回す</text>
+          <rect x="176" y="70" width="158" height="38" rx="6" fill="#ffffff" stroke="#8250df"></rect>
+          <text x="255" y="94" font-size="11" text-anchor="middle" fill="#1a1a1a">クライアント (申請用)</text>
+          <rect x="176" y="122" width="158" height="38" rx="6" fill="#ffffff" stroke="#8250df"></rect>
+          <text x="255" y="146" font-size="11" text-anchor="middle" fill="#1a1a1a">クライアント (会議室用)</text>
+          <rect x="176" y="174" width="158" height="38" rx="6" fill="#ffffff" stroke="#8250df" stroke-dasharray="4 3"></rect>
+          <text x="255" y="198" font-size="11" text-anchor="middle" fill="#1a1a1a">クライアント (問い合わせ用)</text>
+          <!-- サーバー -->
+          <rect x="560" y="66" width="240" height="38" rx="6" fill="#dafbe1" stroke="#1a7f37"></rect>
+          <text x="680" y="90" font-size="11" text-anchor="middle" fill="#1a1a1a">サーバー: 申請 (経理)</text>
+          <rect x="560" y="118" width="240" height="38" rx="6" fill="#dafbe1" stroke="#1a7f37"></rect>
+          <text x="680" y="142" font-size="11" text-anchor="middle" fill="#1a1a1a">サーバー: 会議室予約 (総務)</text>
+          <rect x="560" y="170" width="240" height="38" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-dasharray="4 3"></rect>
+          <text x="680" y="194" font-size="11" text-anchor="middle" fill="#1a1a1a">サーバー: 問い合わせ (情シス)</text>
+          <line x1="334" y1="89" x2="556" y2="85" stroke="#1a7f37" stroke-width="1.8" marker-end="url(#ar-green)"></line>
+          <line x1="334" y1="141" x2="556" y2="137" stroke="#1a7f37" stroke-width="1.8" marker-end="url(#ar-green)"></line>
+          <line x1="334" y1="193" x2="556" y2="189" stroke="#1a7f37" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ar-green)"></line>
+          <text x="445" y="74" font-size="10" text-anchor="middle" fill="#1a7f37">1対1の接続</text>
+          <text x="680" y="230" font-size="10" text-anchor="middle" fill="#6a737d">JSON-RPC 2.0 を Streamable HTTP で送る</text>
+          <text x="680" y="246" font-size="10" text-anchor="middle" fill="#6a737d">(デモは要求ごとに接続を作り直す)</text>
+        </svg>
+        <figcaption>図5-2-1: ホスト・クライアント・サーバーの関係</figcaption>
+      </figure>
+
+      <div class="table-block"><div class="table-scroll"><table>
+        <caption>表5-2-1: MCP サーバーが提供できるもの</caption>
+        <thead><tr><th>種類</th><th>中身</th><th>デモでの使い方</th></tr></thead>
+        <tbody>
+          <tr><td>ツール (tools)</td><td>AI が呼び出せる関数。名前・説明・引数の JSON Schema を持つ</td><td><code>search_rooms</code> などの業務操作</td></tr>
+          <tr><td>リソース (resources)</td><td>URI で読み出せるデータ</td><td>画面部品の HTML (<code>ui://rooms/list.html</code>)</td></tr>
+          <tr><td>プロンプト (prompts)</td><td>決まった使い方の雛形</td><td>未使用</td></tr>
+        </tbody>
+      </table></div></div>
+
+      <p>会議室の部署に「どんなツールがある?」と問い合わせたときの、実際の応答の一部です。<code>_meta.ui</code> が MCP Apps の拡張部分で、ツールと画面部品を結び付けています。</p>
+      <div class="code-wrap">
+<pre class="language-javascript"><code class="language-javascript">// 中継部品 → 会議室の部署: tools/list の応答 (抜粋)
+[
+  {
+    "name": "search_rooms",
+    "title": "空き会議室の検索",
+    "description": "日時と人数から空いている会議室を探し、利用者に候補の一覧を
+                    表示する。予約の確定は利用者が一覧で行う。",
+    "inputSchema": { "type": "object",
+                     "required": ["date", "start", "end", "attendees"], … },
+    // このツールの結果は、この画面部品で表示する
+    "_meta": { "ui": { "resourceUri": "ui://rooms/list.html" } }
+  },
+  {
+    "name": "book_room",
+    "title": "会議室の予約",
+    // 画面部品からだけ呼べる。AI のツール一覧には出ない
+    "_meta": { "ui": { "resourceUri": "ui://rooms/list.html",
+                       "visibility": ["app"] } }
+  }
+]</code></pre>
+      </div>
+      <p>LLM はこの <code>description</code> を読んで、どのツールを使うかを判断します。説明文はそのまま受付係への業務説明書になるため、各チームが丁寧に書くことが取り次ぎの精度に直結します。</p>
+
+      <details>
+        <summary>補足: 通信のやり方と、仕様の改訂 (2025-11-25 と 2026-07-28)</summary>
+        <div class="details-body">
+          <p>MCP のメッセージは JSON-RPC 2.0(要求と応答を JSON で表す決まり)で表します。送り方は2つあります<a class="cite-ref" href="https://modelcontextprotocol.io/specification/latest" target="_blank" rel="noopener noreferrer">[8]</a>。</p>
+          <ul>
+            <li><strong>stdio</strong>: クライアントがサーバーを子プロセスとして起動し、標準入出力でやり取りする。手元の PC で動かす道具向け。</li>
+            <li><strong>Streamable HTTP</strong>: 1つの URL にメッセージを POST する。応答は JSON 1つか、その要求だけの SSE で返る。社内のサーバーとして置く場合はこちら。デモもこちら。</li>
+          </ul>
+          <p>MCP の仕様は日付で改訂されます。デモで使った SDK が交渉した版は <strong>2025-11-25</strong> です(実測)。この版では、最初に <code>initialize</code> の要求でお互いの機能を伝え合ってから使い始めます。</p>
+          <p>2026年7月の最新版 <strong>2026-07-28</strong> では、この最初のやり取りとセッション(接続ごとの状態)が廃止されました。代わりに、すべての要求が版と機能を自分で名乗る形になり、サーバーは <code>server/discover</code> で自分の機能を返します。サーバーを何台にも増やしやすくするための変更です。サンプリングなど一部の機能も非推奨になりました<a class="cite-ref" href="https://modelcontextprotocol.io/specification/latest" target="_blank" rel="noopener noreferrer">[8]</a>。</p>
+          <p>規格に乗っていても、版の移行は起きます。社内で使うときは、どの版に合わせるかを決め、SDK の更新を計画に入れる必要があります(8章)。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>補足: MCP の認可 (OAuth 2.1)</summary>
+        <div class="details-body">
+          <p>HTTP で MCP サーバーを公開する場合の認可の手順も、仕様で決まっています<a class="cite-ref" href="https://modelcontextprotocol.io/specification/latest/basic/authorization" target="_blank" rel="noopener noreferrer">[9]</a>。使うかどうかは任意ですが、使う場合は次の形になります。</p>
+          <ul>
+            <li>MCP サーバーは OAuth 2.1 の「リソースサーバー」(アクセストークンを受け取って守る側)として振る舞う。</li>
+            <li>トークンを持たずに来た要求には 401 を返し、どこで認可を受ければよいかの案内(保護リソースのメタデータ、RFC 9728)を示す。</li>
+            <li>クライアントは認可サーバーからトークンを取り、<code>Authorization: Bearer</code> ヘッダーで送る。URL のクエリには入れない。</li>
+            <li>サーバーは、自分宛てに発行されたトークン以外を拒否する(宛先の確認)。</li>
+          </ul>
+          <p>社内で使う場合は、社内の認証基盤(Entra ID など)を認可サーバーにし、「誰が使っているか」を部署まで正しく伝える設計が必要です。デモでは認可を入れていません(8章)。</p>
+        </div>
+      </details>

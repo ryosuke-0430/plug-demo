@@ -1,0 +1,286 @@
+
+      <h3>5-3. MCP Apps: 部署が申込用紙(画面部品)を配る仕組み</h3>
+      <p>MCP Apps は MCP の最初の公式拡張で、2026年1月に安定版の仕様が公開されました<a class="cite-ref" href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/" target="_blank" rel="noopener noreferrer">[10]</a>。ツールが、結果を表示するための画面部品(HTML)を一緒に配れるようにするものです。MCP-UI と OpenAI Apps SDK が先に広めたやり方を標準にしたもので、2026年1月の公開時点で、Claude・ChatGPT・VS Code(Insiders)・Goose が対応を出しています<a class="cite-ref" href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/" target="_blank" rel="noopener noreferrer">[10]</a>。</p>
+
+      <div class="table-block"><div class="table-scroll"><table>
+        <caption>表5-3-1: MCP Apps の主な決まり</caption>
+        <thead><tr><th>決まり</th><th>中身</th><th>デモでの値</th></tr></thead>
+        <tbody>
+          <tr><td>拡張の名前</td><td><code>io.modelcontextprotocol/ui</code>。対応していないホストでは、ツールは文字だけの普通のツールとして動く</td><td>中継部品が対応を宣言</td></tr>
+          <tr><td>画面部品の置き場所</td><td><code>ui://</code> で始まるリソース。MIME タイプは <code>text/html;profile=mcp-app</code></td><td><code>ui://rooms/list.html</code></td></tr>
+          <tr><td>ツールとの結び付け</td><td>ツールの <code>_meta.ui.resourceUri</code></td><td>表5-2-1 の応答のとおり</td></tr>
+          <tr><td>ツールの見え方</td><td><code>_meta.ui.visibility</code>。<code>"model"</code> は AI から呼べる、<code>"app"</code> は画面部品から呼べる。既定は両方</td><td>確定のツールは <code>["app"]</code> だけ</td></tr>
+          <tr><td>画面部品との通信</td><td>iframe と <code>postMessage</code> で JSON-RPC をやり取りする</td><td>図5-3-1</td></tr>
+          <tr><td>安全の決まり</td><td>サンドボックス付き iframe に必ず入れる。Web のホストは別オリジンの中継役を挟む。CSP は宣言されたドメイン以外を許してはいけない</td><td>図5-3-2</td></tr>
+        </tbody>
+      </table></div></div>
+      <p class="small">出典: MCP Apps 仕様 (2026-01-26 安定版)<a class="cite-ref" href="https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx" target="_blank" rel="noopener noreferrer">[11]</a></p>
+
+      <h4>画面部品が表示されて、ボタンが押されるまで</h4>
+      <figure class="diagram">
+<pre class="mermaid">sequenceDiagram
+  participant H as 画面 (ホスト)
+  participant P as 中継役 sandbox.html
+  participant V as 画面部品 (iframe)
+  participant G as 中継サーバー
+  participant S as 部署
+  H->>G: resources/read ui://rooms/list.html (中継経由)
+  G->>S: resources/read
+  S-->>H: 画面部品の HTML
+  H->>P: iframe を作る (別オリジン)
+  P-->>H: sandbox-proxy-ready
+  H->>P: sandbox-resource-ready (HTML と CSP)
+  P->>V: 内側の iframe に HTML を入れる
+  V->>H: ui/initialize
+  H-->>V: ホストの情報と機能
+  V->>H: ui/notifications/initialized
+  H->>V: ui/notifications/tool-input (AI が決めた引数)
+  H->>V: ui/notifications/tool-result (ツールの結果)
+  Note over V: 空き会議室の一覧を描く
+  V->>H: tools/call book_room (予約するを押した)
+  H->>G: tools/call (中継経由)
+  G->>S: tools/call book_room
+  S-->>V: 予約番号</pre>
+        <figcaption>図5-3-1: 画面部品の表示からボタン操作までのメッセージ</figcaption>
+      </figure>
+      <p>画面部品とのやり取りはすべて <code>postMessage</code> の JSON-RPC で、ホストは画面部品から <code>initialized</code> を受け取るまで何も送ってはいけない決まりです<a class="cite-ref" href="https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx" target="_blank" rel="noopener noreferrer">[11]</a>。デモの画面部品は MCP Apps SDK の <code>App</code> クラスでこのやり取りを行い、画面側は <code>@mcp-ui/client</code> の AppRenderer が受け持っています。</p>
+
+      <h4>他チームの画面部品を、どこまで信用しないか</h4>
+      <p>部署の画面部品は、別のチームが書いた HTML と JavaScript です。それを自分のアプリの中で動かすため、仕様は二重の iframe で閉じ込める形を求めています。デモの境界は次のとおりです。</p>
+
+      <figure class="diagram" aria-label="画面部品の信頼の境界">
+        <svg viewBox="0 0 820 330" role="img">
+          <!-- ホスト -->
+          <rect x="20" y="20" width="780" height="290" rx="12" fill="#ddf4ff" stroke="#005a9c" stroke-width="1.5"></rect>
+          <text x="36" y="42" font-size="12" fill="#005a9c"><tspan font-weight="700">ホストの画面</tspan>  http://127.0.0.1:5173  (会話・利用者の情報がある)</text>
+          <!-- 外側 -->
+          <rect x="60" y="60" width="700" height="230" rx="10" fill="#fff8f8" stroke="#cf222e" stroke-width="1.5" stroke-dasharray="6 4"></rect>
+          <text x="76" y="82" font-size="12" fill="#cf222e"><tspan font-weight="700">境界1: 外側 iframe (中継役)</tspan>  http://127.0.0.1:3000/sandbox.html</text>
+          <text x="76" y="100" font-size="11" fill="#6a737d">別オリジンなので、ホストの画面の DOM・Cookie・保存領域に触れない</text>
+          <!-- 内側 -->
+          <rect x="100" y="116" width="400" height="160" rx="10" fill="#fff8c5" stroke="#9a6700" stroke-width="1.5" stroke-dasharray="6 4"></rect>
+          <text x="116" y="138" font-size="12" fill="#9a6700"><tspan font-weight="700">境界2: 内側 iframe (画面部品)</tspan></text>
+          <text x="116" y="158" font-size="11" fill="#1a1a1a">sandbox="allow-scripts allow-forms"</text>
+          <text x="116" y="174" font-size="11" fill="#6a737d">→ オリジンを持たない。どこのサーバーにも「身内」と見なされない</text>
+          <text x="116" y="196" font-size="11" fill="#1a1a1a">CSP: default-src 'none'; connect-src 'none'; …</text>
+          <text x="116" y="212" font-size="11" fill="#6a737d">→ 外部への通信・外部の画像やスクリプトの読み込みを禁止</text>
+          <text x="116" y="234" font-size="11" fill="#1a1a1a">できるのは postMessage で中継役に頼むことだけ</text>
+          <text x="116" y="252" font-size="11" fill="#6a737d">(ツールの呼び出し・リソースの読み出し)</text>
+          <!-- 中継側のチェック -->
+          <rect x="530" y="116" width="210" height="160" rx="10" fill="#ffffff" stroke="#8250df"></rect>
+          <text x="544" y="138" font-size="12" fill="#8250df"><tspan font-weight="700">関所 (中継サーバー)</tspan></text>
+          <text x="544" y="160" font-size="11" fill="#1a1a1a">通す操作を限定</text>
+          <text x="544" y="176" font-size="10" fill="#6a737d">tools/call・resources/read・ping など</text>
+          <text x="544" y="198" font-size="11" fill="#1a1a1a">送り先は一覧の部署だけ</text>
+          <text x="544" y="214" font-size="10" fill="#6a737d">リダイレクト・別オリジンへの転送を拒否</text>
+          <text x="544" y="236" font-size="11" fill="#1a1a1a">埋め込み元を確認</text>
+          <text x="544" y="252" font-size="10" fill="#6a737d">frame-ancestors で許可した画面だけ</text>
+          <line x1="500" y1="196" x2="526" y2="196" stroke="#8250df" stroke-width="1.8" marker-end="url(#ar-purple)"></line>
+        </svg>
+        <figcaption>図5-3-2: 画面部品の信頼の境界</figcaption>
+      </figure>
+
+      <details>
+        <summary>補足: CSP の宣言と、画面部品が外部と通信したい場合</summary>
+        <div class="details-body">
+          <p>CSP(Content Security Policy)は、ブラウザに「この画面はどこと通信してよいか、どこから部品を読み込んでよいか」を指示する仕組みです。MCP Apps では、画面部品のリソースに <code>csp</code> を宣言して、必要な通信先だけを申告します<a class="cite-ref" href="https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx" target="_blank" rel="noopener noreferrer">[11]</a>。</p>
+          <div class="table-block"><div class="table-scroll"><table>
+            <caption>表5-3-2: 画面部品が申告できる通信先</caption>
+            <thead><tr><th>項目</th><th>対応する CSP</th><th>省略したとき</th></tr></thead>
+            <tbody>
+              <tr><td class="nowrap">connectDomains</td><td>connect-src (fetch などの通信)</td><td>通信なし</td></tr>
+              <tr><td class="nowrap">resourceDomains</td><td>img-src・script-src・style-src・font-src・media-src</td><td>外部の読み込みなし</td></tr>
+              <tr><td class="nowrap">frameDomains</td><td>frame-src (さらに中に iframe を置く)</td><td>'none'</td></tr>
+              <tr><td class="nowrap">baseUriDomains</td><td>base-uri</td><td>'self'</td></tr>
+            </tbody>
+          </table></div></div>
+          <p>仕様では、ホストは申告より厳しくしてよく、申告にないドメインを許してはいけません。デモでは申告を受け取らず、常に「外部通信なし」で動かしています。実際に社内で使うなら、部署が申告した通信先を誰が確認して許可するか、という審査の決めごとが必要になります(8章)。</p>
+        </div>
+      </details>
+
+      <h3>5-4. MAF: 受付係(エージェント)の作り</h3>
+      <p>MAF(Microsoft Agent Framework)は、Semantic Kernel と AutoGen の後継として Microsoft が出しているエージェントの開発基盤です。.NET・Python・Go(プレビュー)で使えます<a class="cite-ref" href="https://learn.microsoft.com/agent-framework/overview/" target="_blank" rel="noopener noreferrer">[12]</a>。デモの受付係は、MAF の Python 版で書いた次のコードがほぼ全部です。</p>
+      <div class="code-wrap">
+<pre class="language-python"><code class="language-python"># agent/src/plug_demo_agent/app.py (抜粋)
+from agent_framework import Agent
+from agent_framework_ag_ui import add_agent_framework_fastapi_endpoint
+from fastapi import FastAPI
+
+def build_instructions(today: date) -&gt; str:
+    # 受付係への業務説明。「明日」「金曜」を日付に直せるよう、起動日を入れる
+    return f"""あなたは社内の業務アシスタントです。日本語で、3〜5行以内で簡潔に答えます。
+今日は {today.isoformat()} ({WEEKDAYS[today.weekday()]}曜日) です。
+利用者の依頼に合うツールがあれば、毎回必ずツールを使ってください。…"""
+
+# ツールはここで1つも渡さない。部署のツールは中継部品が依頼ごとに渡してくる
+agent = Agent(
+    name="office-assistant",
+    instructions=build_instructions(date.today()),
+    client=create_chat_client(),   # LLM の接続先は llm.py が .env で決める
+)
+
+app = FastAPI(title="plug-demo agent")
+# AG-UI の口として公開 (POST / で RunAgentInput を受け、SSE でイベントを返す)
+add_agent_framework_fastapi_endpoint(app, agent, "/", single_user=True)</code></pre>
+      </div>
+      <p>エージェント自身はツールを持っていません。どの部署があるかは、依頼のたびに中継部品が <code>RunAgentInput.tools</code> に入れて渡してきます。そのため、部署を足してもエージェントの再起動は不要です。</p>
+
+      <div class="code-wrap">
+<pre class="language-python"><code class="language-python"># agent/src/plug_demo_agent/llm.py (抜粋)
+# 試験環境と本番の LLM を .env だけで切り替える (困りごと D)
+def create_chat_client() -&gt; OpenAIChatCompletionClient:
+    provider = os.environ.get("LLM_PROVIDER", "foundry")
+    if provider == "foundry":
+        # 試験: Azure (Foundry)。キーがなければ az login の認証を使う
+        ...
+        return OpenAIChatCompletionClient(
+            model=model, azure_endpoint=endpoint, api_key=api_key)
+    if provider == "gateway":
+        # 本番: OpenAI 互換の社内ゲートウェイ
+        return OpenAIChatCompletionClient(
+            model=os.environ["LLM_MODEL"],
+            base_url=os.environ["LLM_BASE_URL"],
+            api_key=os.environ["LLM_API_KEY"])</code></pre>
+      </div>
+
+      <div class="table-block"><div class="table-scroll"><table>
+        <caption>表5-4-1: MAF の主な部品とデモでの使い方</caption>
+        <thead><tr><th>部品</th><th>役割</th><th>デモ</th></tr></thead>
+        <tbody>
+          <tr><td>エージェント</td><td>指示文・LLM クライアント・ツールをまとめた実行単位</td><td>使った</td></tr>
+          <tr><td>LLM クライアント</td><td>Foundry・Azure OpenAI・OpenAI・Anthropic・Ollama などに接続<a class="cite-ref" href="https://learn.microsoft.com/agent-framework/overview/" target="_blank" rel="noopener noreferrer">[12]</a></td><td>OpenAI 互換のクライアントで、接続先を切り替え</td></tr>
+          <tr><td>ツール</td><td>関数ツール、MCP のツール (ローカル・ホスト型)、エージェントをツールにする機能など</td><td>使わない (中継部品が渡す)</td></tr>
+          <tr><td>ミドルウェア・セッション・記憶</td><td>処理への割り込み、会話の状態、長期の記憶</td><td>未使用</td></tr>
+          <tr><td>ワークフロー</td><td>複数のエージェントや処理を順序立てて動かす。人の判断待ちを含む長い処理向け</td><td>未使用</td></tr>
+          <tr><td>AG-UI 公開</td><td>Python は <code>add_agent_framework_fastapi_endpoint</code>、.NET は <code>MapAGUIServer</code><a class="cite-ref" href="https://learn.microsoft.com/agent-framework/integrations/ag-ui" target="_blank" rel="noopener noreferrer">[13]</a></td><td>使った</td></tr>
+        </tbody>
+      </table></div></div>
+
+      <details>
+        <summary>補足: MAF から直接 MCP サーバーを使う方法との違い</summary>
+        <div class="details-body">
+          <p>MAF は自分で MCP クライアントになれます。Python なら <code>MCPStreamableHTTPTool(name=..., url=...)</code> をエージェントのツールとして渡すだけで、HTTP の MCP サーバーのツールを使えます<a class="cite-ref" href="https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools" target="_blank" rel="noopener noreferrer">[15]</a>。承認の要否(<code>approval_mode</code>)や使うツールの絞り込み(<code>allowed_tools</code>)も指定できます。</p>
+          <p>ただし、この方法では画面部品(MCP Apps)は画面まで届きません。MAF の公式ドキュメントは、MCP Apps について次の3点を「Python 側では行わない」と明記し、TypeScript の中継部品を画面と MAF の間に挟む構成を示しています<a class="cite-ref" href="https://learn.microsoft.com/agent-framework/integrations/ag-ui/mcp-apps" target="_blank" rel="noopener noreferrer">[14]</a>。</p>
+          <ul>
+            <li>Python 版の MCPAppsMiddleware はない(TypeScript の層だけで動く)</li>
+            <li>iframe からの MCP 要求の中継は FastAPI 側では扱わない</li>
+            <li><code>ui/resourceUri</code> の解決は中継部品の役割</li>
+          </ul>
+          <p>画面部品が要らない部署(文字の回答だけでよい検索など)なら、MAF から直接つなぐ方法も選べます。7章で比較します。</p>
+        </div>
+      </details>
+
+      <h3>5-5. 中継部品: 部署一覧を受付係に渡す役</h3>
+      <p>中継サーバーの中心は、AG-UI 公式の <code>@ag-ui/mcp-apps-middleware</code> です<a class="cite-ref" href="https://www.npmjs.com/package/@ag-ui/mcp-apps-middleware" target="_blank" rel="noopener noreferrer">[18]</a>。AG-UI のミドルウェアは、エージェントと画面の間のイベントの流れに割り込んで、書き換えたり足したりする部品です<a class="cite-ref" href="https://docs.ag-ui.com/concepts/middleware" target="_blank" rel="noopener noreferrer">[19]</a>。この中継部品は、1回の依頼の中で次の順に動きます(配布物のコードで確認)。</p>
+
+      <figure class="diagram" aria-label="中継部品の処理の流れ">
+        <svg viewBox="0 0 820 340" role="img">
+          <!-- ステップ -->
+          <rect x="20" y="30" width="170" height="64" rx="8" fill="#fbefff" stroke="#8250df"></rect>
+          <text x="34" y="52" font-size="12" fill="#8250df"><tspan font-weight="700">① 部署を回る</tspan></text>
+          <text x="34" y="70" font-size="10" fill="#6a737d">各部署に tools/list</text>
+          <text x="34" y="84" font-size="10" fill="#6a737d">つながらない部署は飛ばす</text>
+          <rect x="220" y="30" width="170" height="64" rx="8" fill="#fbefff" stroke="#8250df"></rect>
+          <text x="234" y="52" font-size="12" fill="#8250df"><tspan font-weight="700">② ツールを足す</tspan></text>
+          <text x="234" y="70" font-size="10" fill="#6a737d">"app" だけのツールは除く</text>
+          <text x="234" y="84" font-size="10" fill="#6a737d">説明に [UI Resource: ui://…]</text>
+          <rect x="420" y="30" width="170" height="64" rx="8" fill="#dafbe1" stroke="#1a7f37"></rect>
+          <text x="434" y="52" font-size="12" fill="#1a7f37"><tspan font-weight="700">③ エージェントへ</tspan></text>
+          <text x="434" y="70" font-size="10" fill="#6a737d">RunAgentInput.tools に</text>
+          <text x="434" y="84" font-size="10" fill="#6a737d">入れて AG-UI で依頼</text>
+          <rect x="620" y="30" width="180" height="64" rx="8" fill="#fbefff" stroke="#8250df"></rect>
+          <text x="634" y="52" font-size="12" fill="#8250df"><tspan font-weight="700">④ 実行終わりを止める</tspan></text>
+          <text x="634" y="70" font-size="10" fill="#6a737d">RUN_FINISHED を保留し、</text>
+          <text x="634" y="84" font-size="10" fill="#6a737d">未実行の呼び出しを探す</text>
+          <rect x="620" y="140" width="180" height="78" rx="8" fill="#fbefff" stroke="#8250df"></rect>
+          <text x="634" y="162" font-size="12" fill="#8250df"><tspan font-weight="700">⑤ 部署を呼ぶ</tspan></text>
+          <text x="634" y="180" font-size="10" fill="#6a737d">tools/call を実行</text>
+          <text x="634" y="194" font-size="10" fill="#6a737d">TOOL_CALL_RESULT を流す</text>
+          <text x="634" y="208" font-size="10" fill="#6a737d">画面部品付きなら ACTIVITY</text>
+          <rect x="390" y="140" width="200" height="78" rx="8" fill="#dafbe1" stroke="#1a7f37"></rect>
+          <text x="404" y="162" font-size="12" fill="#1a7f37"><tspan font-weight="700">⑥ 続きを依頼</tspan></text>
+          <text x="404" y="180" font-size="10" fill="#6a737d">結果を履歴に足し、</text>
+          <text x="404" y="194" font-size="10" fill="#6a737d">新しい runId でもう一度</text>
+          <text x="404" y="208" font-size="10" fill="#6a737d">エージェントに依頼 (最大10回)</text>
+          <rect x="20" y="140" width="340" height="78" rx="8" fill="#ddf4ff" stroke="#005a9c"></rect>
+          <text x="34" y="162" font-size="12" fill="#005a9c"><tspan font-weight="700">⑦ 画面へは1本の流れとして返す</tspan></text>
+          <text x="34" y="180" font-size="10" fill="#6a737d">2回目以降の RUN_STARTED は捨て、</text>
+          <text x="34" y="194" font-size="10" fill="#6a737d">最後の RUN_FINISHED に最初の runId を付ける</text>
+          <text x="34" y="208" font-size="10" fill="#6a737d">→ 画面からは1回の実行に見える</text>
+          <!-- 矢印 -->
+          <line x1="190" y1="62" x2="216" y2="62" stroke="#8250df" stroke-width="1.8" marker-end="url(#ar-purple)"></line>
+          <line x1="390" y1="62" x2="416" y2="62" stroke="#8250df" stroke-width="1.8" marker-end="url(#ar-purple)"></line>
+          <line x1="590" y1="62" x2="616" y2="62" stroke="#1a7f37" stroke-width="1.8" marker-end="url(#ar-green)"></line>
+          <line x1="710" y1="94" x2="710" y2="136" stroke="#8250df" stroke-width="1.8" marker-end="url(#ar-purple)"></line>
+          <line x1="620" y1="179" x2="594" y2="179" stroke="#8250df" stroke-width="1.8" marker-end="url(#ar-purple)"></line>
+          <path d="M 490 140 C 490 118, 505 106, 505 98" fill="none" stroke="#1a7f37" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ar-green)"></path>
+          <text x="516" y="122" font-size="10" fill="#1a7f37">ツール呼び出しが続く間、③〜⑥を繰り返す</text>
+          <line x1="390" y1="179" x2="364" y2="179" stroke="#005a9c" stroke-width="1.8" marker-end="url(#ar-blue)"></line>
+          <!-- プロキシ -->
+          <rect x="20" y="250" width="780" height="70" rx="8" fill="#fff8f8" stroke="#cf222e" stroke-dasharray="5 4"></rect>
+          <text x="34" y="272" font-size="12" fill="#cf222e"><tspan font-weight="700">別の入口: 画面部品からの要求</tspan></text>
+          <text x="34" y="292" font-size="11" fill="#1a1a1a">forwardedProps.__proxiedMCPRequest に {serverId, method, params} を入れた依頼は、エージェントへ送らず部署へ直接回す</text>
+          <text x="34" y="308" font-size="10" fill="#6a737d">通す操作は tools/call・resources/read・notifications/message・ping だけ。結果は RUN_FINISHED の result に入れて返す</text>
+        </svg>
+        <figcaption>図5-5-1: 中継部品の処理の流れ</figcaption>
+      </figure>
+
+      <h4>つなぎ目で見つかった注意点</h4>
+      <p>この中継部品は CopilotKit(画面ライブラリ)の実行環境で使うことを前提に作られています。単独で使ったところ、ツールを実行した後の「続きの依頼」(⑥)で LLM が 400 エラーを返しました。</p>
+      <div class="table-block"><div class="table-scroll"><table>
+        <caption>表5-5-1: 見つかった問題と原因</caption>
+        <thead><tr><th>項目</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td>症状</td><td>「tool_calls を持つ assistant の発言の直後には tool の発言が必要」という 400 エラー</td></tr>
+          <tr><td>原因</td><td>中継部品は⑥の履歴を、次に呼ぶエージェント部品(HttpAgent)が持つ履歴から組み立てる。空の HttpAgent を渡すと利用者の発話が抜け、「assistant → user → tool」という順の崩れた履歴になる</td></tr>
+          <tr><td>対処</td><td>HttpAgent を作るときに、画面から届いた履歴と threadId を渡す (下のコード)</td></tr>
+          <tr><td>教訓</td><td>規格に乗った公式部品どうしでも、組み合わせ方の前提はつなぎ目ごとに確かめる必要がある</td></tr>
+        </tbody>
+      </table></div></div>
+      <div class="code-wrap">
+<pre class="language-typescript"><code class="language-typescript">// gateway/server.ts (抜粋)
+// why: middleware は続きの run の履歴を next エージェントの messages から組み立てる。
+// 空のまま渡すと利用者の発話が抜け、tool_calls の直後に tool が来ない履歴になり
+// LLM が 400 を返す
+const agent = new HttpAgent({
+  url: AGENT_URL, threadId: input.threadId, initialMessages: input.messages,
+});
+const sub = middleware.run(input, agent).subscribe({
+  next: (event) =&gt; res.write(encoder.encodeSSE(event)),  // イベントを SSE で画面へ
+  error: fail,              // 例外は固定文と照合 ID だけを画面に返す
+  complete: () =&gt; res.end(),
+});</code></pre>
+      </div>
+
+      <h3>5-6. TanStack AI: 入口(画面)の作り</h3>
+      <p>画面は TanStack AI の <code>useChat</code> で作りました。TanStack AI はストリーミングのチャットとツール呼び出しを扱う TypeScript のライブラリで、画面からは AG-UI の <code>RunAgentInput</code> を送ります<a class="cite-ref" href="https://tanstack.com/ai/latest/docs/api/ai-client" target="_blank" rel="noopener noreferrer">[16]</a>。届いたイベントは、メッセージごとの「部品(parts)」の並びに組み立てられます。</p>
+      <div class="code-wrap">
+<pre class="language-typescript"><code class="language-typescript">// web/src/ChatPanel.tsx (抜粋)
+// どの部署の画面部品も、この1か所で同じように表示する
+const { messages, sendMessage, isLoading, error } = useChat({
+  threadId,                                               // 会話の ID
+  connection: fetchServerSentEvents(`${GATEWAY}/agent`),  // AG-UI を SSE で受ける
+});
+
+{m.parts.map((p, i) =&gt; {
+  // 文章
+  if (p.type === "text") return p.content ? &lt;p key={i}&gt;{p.content}&lt;/p&gt; : null;
+  // 「申請の下書き を使いました」 (ツール名を部署一覧の表示名に引き当てる)
+  if (p.type === "tool-call") {
+    const { title, plug } = describeTool(plugs, p.name);
+    return (
+      &lt;div key={i} className="tool"&gt;
+        「{plug?.label ?? "機能"}」の {title} を使いました
+      &lt;/div&gt;
+    );
+  }
+  // 中継部品の ACTIVITY_SNAPSHOT → 画面部品を iframe で表示
+  if (p.type === "activity" &amp;&amp; p.activityType === "mcp-apps") {
+    const content = p.content as unknown as McpAppsContent;
+    return &lt;McpAppView key={i} content={content} label={…} /&gt;;
+  }
+  return null;
+})}</code></pre>
+      </div>
+      <p>会話の表示部品(ChatPanel)と画面部品の表示部品(McpAppView)には、部署ごとの分岐が1つもありません。デモで問い合わせの部署を加えたときも、画面のコードは1行も変えていません。</p>
+    </section>
