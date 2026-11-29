@@ -22,9 +22,19 @@ type ServerEntry = { serverId: string; url: string; label?: string; owner?: stri
 /** 画面のコンセント一覧に出す、挿さっているサーバーと公開ツールの状態。 */
 type PlugStatus = ServerEntry & { online: boolean; tools: { name: string; title: string; ui: boolean }[] };
 
-/** why: リクエストごとに読み直し、設定ファイルに 1 行足すだけで再起動なしにツールが増えるようにする */
+let lastGood: ServerEntry[] = [];
+
+/**
+ * why: リクエストごとに読み直し、設定ファイルに 1 行足すだけで再起動なしにツールが増えるようにする。
+ * 発表中の手編集で JSON が一時的に壊れても止まらないよう、読めなければ直前の正しい設定を使う。
+ */
 async function loadServers(): Promise<ServerEntry[]> {
-  return JSON.parse(await readFile(CONFIG, "utf8")) as ServerEntry[];
+  try {
+    lastGood = JSON.parse(await readFile(CONFIG, "utf8")) as ServerEntry[];
+  } catch (err) {
+    console.warn("[gateway] mcp-servers.json を読めないため直前の設定を使います:", String(err));
+  }
+  return lastGood;
 }
 
 const app = express();
