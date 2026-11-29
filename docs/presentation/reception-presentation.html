@@ -1100,264 +1100,463 @@
     </svg>
 
     <!-- ===== 導入 ===== -->
-    <div class="part-divider" id="chapter-0" data-toc-label="0. 本日の流れ">
-      <h2>0. 本日の流れ</h2>
+    <div class="part-divider" id="chapter-0" data-toc-label="0. 今日の話の地図">
+      <h2>0. 今日の話の地図</h2>
     </div>
 
     <section id="sec-0">
-      <h3>0-1. 発表の構成と時間配分</h3>
-      <p>本編は約30分です。残りの時間は質疑と議論にあてます。前半で「何ができるか」を見て、後半で「どう動いているか」「社内でどう使うか」を掘り下げます。</p>
+      <h3>0-1. 今日たどる道</h3>
+      <p>前半は「何ができるのか」を、実際に動くものを見ながら確かめます。後半は「どう動いているのか」「社内でどう使えそうか」を一緒に掘り下げます。</p>
 
-      <figure class="diagram" aria-label="発表の時間配分">
-        <svg viewBox="0 0 820 150" role="img">
-          <text x="20" y="22" font-size="12" fill="#6a737d">0分</text>
-          <text x="800" y="22" font-size="12" text-anchor="end" fill="#6a737d">30分</text>
-          <!-- 1目盛り = 26px (30分 = 780px) -->
-          <rect x="20" y="34" width="78" height="44" rx="4" fill="#ddf4ff" stroke="#005a9c"></rect>
-          <text x="59" y="55" font-size="11" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">1 背景</tspan></text>
-          <text x="59" y="70" font-size="11" text-anchor="middle" fill="#6a737d">3分</text>
-          <rect x="98" y="34" width="78" height="44" rx="4" fill="#ddf4ff" stroke="#005a9c"></rect>
-          <text x="137" y="55" font-size="11" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">2 例え</tspan></text>
-          <text x="137" y="70" font-size="11" text-anchor="middle" fill="#6a737d">3分</text>
-          <rect x="176" y="34" width="78" height="44" rx="4" fill="#ddf4ff" stroke="#005a9c"></rect>
-          <text x="215" y="55" font-size="11" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">3 全体像</tspan></text>
-          <text x="215" y="70" font-size="11" text-anchor="middle" fill="#6a737d">3分</text>
-          <rect x="254" y="34" width="182" height="44" rx="4" fill="#dafbe1" stroke="#1a7f37"></rect>
-          <text x="345" y="55" font-size="11" text-anchor="middle" fill="#1a7f37"><tspan font-weight="700">4 デモ</tspan></text>
-          <text x="345" y="70" font-size="11" text-anchor="middle" fill="#6a737d">7分</text>
-          <rect x="436" y="34" width="234" height="44" rx="4" fill="#fbefff" stroke="#8250df"></rect>
-          <text x="553" y="55" font-size="11" text-anchor="middle" fill="#8250df"><tspan font-weight="700">5 仕組みの深掘り</tspan></text>
-          <text x="553" y="70" font-size="11" text-anchor="middle" fill="#6a737d">9分</text>
-          <rect x="670" y="34" width="52" height="44" rx="4" fill="#fff8c5" stroke="#9a6700"></rect>
-          <text x="696" y="55" font-size="11" text-anchor="middle" fill="#9a6700"><tspan font-weight="700">6・7</tspan></text>
-          <text x="696" y="70" font-size="11" text-anchor="middle" fill="#6a737d">2分</text>
-          <rect x="722" y="34" width="78" height="44" rx="4" fill="#fff1e5" stroke="#bc4c00"></rect>
-          <text x="761" y="55" font-size="11" text-anchor="middle" fill="#bc4c00"><tspan font-weight="700">8・9</tspan></text>
-          <text x="761" y="70" font-size="11" text-anchor="middle" fill="#6a737d">3分</text>
-          <!-- 前半・後半 -->
-          <line x1="20" y1="96" x2="436" y2="96" stroke="#005a9c" stroke-width="1.5"></line>
-          <text x="228" y="114" font-size="12" text-anchor="middle" fill="#005a9c">前半: 何ができるのか (16分)</text>
-          <line x1="436" y1="96" x2="800" y2="96" stroke="#8250df" stroke-width="1.5"></line>
-          <text x="618" y="114" font-size="12" text-anchor="middle" fill="#8250df">後半: どう動き、社内でどう使うか (14分)</text>
-          <text x="410" y="140" font-size="11" text-anchor="middle" fill="#6a737d">終了後: 質疑・議論 (付録の想定問答を使う)</text>
+      <figure class="diagram" aria-label="今日たどる道">
+        <svg viewBox="0 0 820 250" role="img">
+          <!-- 道 -->
+          <path d="M 40 190 C 140 190, 150 110, 250 110 S 360 190, 460 190 S 570 110, 670 110 S 760 150, 790 150" fill="none" stroke="#d1d9e0" stroke-width="22" stroke-linecap="round"></path>
+          <path d="M 40 190 C 140 190, 150 110, 250 110 S 360 190, 460 190 S 570 110, 670 110 S 760 150, 790 150" fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="10 8"></path>
+          <!-- 駅 -->
+          <g>
+            <circle cx="70" cy="190" r="26" fill="#ddf4ff" stroke="#005a9c" stroke-width="2"></circle>
+            <use href="#ic-person-sad" x="52" y="170" width="36" height="36" color="#005a9c"></use>
+            <text x="70" y="236" font-size="12" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">1 困りごと</tspan></text>
+          </g>
+          <g>
+            <circle cx="200" cy="120" r="26" fill="#ddf4ff" stroke="#005a9c" stroke-width="2"></circle>
+            <use href="#ic-building" x="182" y="101" width="36" height="36" color="#005a9c"></use>
+            <text x="200" y="76" font-size="12" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">2 総合受付の例え</tspan></text>
+          </g>
+          <g>
+            <circle cx="320" cy="140" r="26" fill="#ddf4ff" stroke="#005a9c" stroke-width="2"></circle>
+            <use href="#ic-gear" x="302" y="122" width="36" height="36" color="#005a9c"></use>
+            <text x="320" y="96" font-size="12" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">3 全体像</tspan></text>
+          </g>
+          <g>
+            <circle cx="440" cy="190" r="30" fill="#dafbe1" stroke="#1a7f37" stroke-width="2.5"></circle>
+            <use href="#ic-screen" x="420" y="170" width="40" height="40" color="#1a7f37"></use>
+            <text x="440" y="240" font-size="12" text-anchor="middle" fill="#1a7f37"><tspan font-weight="700">4 デモ</tspan></text>
+          </g>
+          <g>
+            <circle cx="575" cy="135" r="26" fill="#fbefff" stroke="#8250df" stroke-width="2"></circle>
+            <use href="#ic-search" x="557" y="117" width="36" height="36" color="#8250df"></use>
+            <text x="575" y="91" font-size="12" text-anchor="middle" fill="#8250df"><tspan font-weight="700">5 仕組みをのぞく</tspan></text>
+          </g>
+          <g>
+            <circle cx="680" cy="110" r="26" fill="#fbefff" stroke="#8250df" stroke-width="2"></circle>
+            <use href="#ic-toolbox" x="662" y="92" width="36" height="36" color="#8250df"></use>
+            <text x="680" y="66" font-size="12" text-anchor="middle" fill="#8250df"><tspan font-weight="700">6・7 作り方と選び方</tspan></text>
+          </g>
+          <g>
+            <circle cx="780" cy="150" r="26" fill="#fff1e5" stroke="#bc4c00" stroke-width="2"></circle>
+            <use href="#ic-sprout" x="762" y="132" width="36" height="36" color="#bc4c00"></use>
+            <text x="770" y="200" font-size="12" text-anchor="end" fill="#bc4c00"><tspan font-weight="700">8・9 これから</tspan></text>
+          </g>
+          <text x="40" y="24" font-size="12" fill="#005a9c"><tspan font-weight="700">前半</tspan> 何ができるのか</text>
+          <text x="790" y="24" font-size="12" text-anchor="end" fill="#8250df"><tspan font-weight="700">後半</tspan> どう動き、社内でどう使えそうか</text>
         </svg>
-        <figcaption>図0-1-1: 本編30分の時間配分</figcaption>
+        <figcaption>図0-1-1: 今日たどる道</figcaption>
       </figure>
 
       <div class="table-block"><div class="table-scroll"><table>
-        <caption>表0-1-1: 章ごとに伝えること</caption>
-        <thead><tr><th>章</th><th>時間</th><th>伝えること</th></tr></thead>
+        <caption>表0-1-1: 章ごとに持ち帰ってほしいこと</caption>
+        <thead><tr><th>章</th><th>持ち帰ってほしいこと</th></tr></thead>
         <tbody>
-          <tr><td>1. 背景と困りごと</td><td class="nowrap">3分</td><td>AIアプリが増え、同じ機能の作り直しと使い回せない問題が起きている</td></tr>
-          <tr><td>2. 総合受付の例え</td><td class="nowrap">3分</td><td>入口・受付・部署・申込用紙に分けると、それぞれを別のチームが作れる</td></tr>
-          <tr><td>3. 全体アーキテクチャ</td><td class="nowrap">3分</td><td>AG-UI・MCP・MCP Apps の3つの規格で、画面・エージェント・機能を切り離す</td></tr>
-          <tr><td>4. デモ</td><td class="nowrap">7分</td><td>部署一覧に1行足すと、見た目の違う2つのアプリの両方で新しい機能が使える</td></tr>
-          <tr><td>5. 仕組みの深掘り</td><td class="nowrap">9分</td><td>実際に流れているイベントとメッセージ、安全の境界、つなぎ目の注意点</td></tr>
-          <tr><td>6. 部署の作り方</td><td class="nowrap">1分</td><td>各チームが書くのは MCP サーバー1つ。画面とエージェントは触らない</td></tr>
-          <tr><td>7. 設計判断と代替案</td><td class="nowrap">1分</td><td>なぜこの組み合わせか。ほかの選択肢との比較</td></tr>
-          <tr><td>8. 本番化の論点</td><td class="nowrap">2分</td><td>認証・置き場所・部品の審査・仕様の変化。まだ決まっていないこと</td></tr>
-          <tr><td>9. これからとお願い</td><td class="nowrap">1分</td><td>小さく試す計画と、困りごと・仲間の募集</td></tr>
+          <tr><td>1. こんなこと、ありませんか</td><td>AI アプリが増えるほど、同じ機能の作り直しと「使い回せない」が増えていく</td></tr>
+          <tr><td>2. AI アプリに「総合受付」を</td><td>入口・受付・部署・申込用紙に分ければ、それぞれ別のチームが作れる</td></tr>
+          <tr><td>3. 全体像</td><td>AG-UI・MCP・MCP Apps の3つの規格で、画面・エージェント・機能を切り離している</td></tr>
+          <tr><td>4. デモ</td><td>部署一覧に1行足すだけで、見た目の違う2つのアプリの両方で新しい機能が使える</td></tr>
+          <tr><td>5. 仕組みをのぞく</td><td>裏で実際に流れているもの、安全のしかけ、つなぎ目の落とし穴</td></tr>
+          <tr><td>6. 部署の作り方</td><td>各チームが書くのは MCP サーバー1つ。画面とエージェントは触らない</td></tr>
+          <tr><td>7. ほかの選択肢</td><td>なぜこの組み合わせにしたか</td></tr>
+          <tr><td>8. 社内で使うには</td><td>まだ決まっていないこと (認証・置き場所・審査など)</td></tr>
+          <tr><td>9. これから</td><td>小さく試す計画と、仲間の募集</td></tr>
         </tbody>
       </table></div></div>
 
       <div class="bg-box">
-        <strong class="box-title">この発表の位置づけ</strong>
-        <p>決定事項の説明や導入の提案ではありません。MAF(Microsoft Agent Framework)を社内の共通基盤にしていく話に向けて、「今後、社内のAIアプリをこういう形でそろえられたら良さそう」という頭出しです。実物を見て、仕組みに納得し、一緒に試したいと思ってもらうことが目的です。</p>
+        <strong class="box-title">今日の話の位置づけ</strong>
+        <p>決まったことの説明や、導入の提案ではありません。MAF(Microsoft Agent Framework)を社内の共通基盤にしていく話に向けた、「社内の AI アプリをこんな形でそろえられたら良さそう」という頭出しです。実物を見て「おもしろそう」「うちでも使えそう」と思ってもらえたら十分です。</p>
       </div>
     </section>
 
     <!-- ===== 第1章 ===== -->
     <div class="part-divider" id="chapter-1">
-      <h2>1. 背景と困りごと(3分)</h2>
+      <h2>1. こんなこと、ありませんか</h2>
     </div>
 
     <section id="sec-1">
-      <p class="lead"><strong>この章で伝えること:</strong> AIアプリが増えるほど、同じ機能を作り直し、作った機能を他で使えない状態が積み上がっていく。</p>
+      <div class="bg-box">
+        <strong class="box-title">ひとことで</strong>
+        <p>AI アプリが増えるほど、同じ機能を作り直し、作った機能を他で使えない状態が積み上がっていきます。</p>
+      </div>
 
-      <h3>1-1. AIアプリが増えたことで起きていること</h3>
-      <p>業務ごとにAIのチャットアプリが作られています。どのアプリも中身はおおむね同じ形をしています。利用者の発話を受け取り、LLM(大規模言語モデル)に考えさせ、必要なら業務システムを呼び、結果を画面に出します。この形は同じなのに、アプリごとに一から作っているため、次の3つの困りごとが出ています。</p>
+      <h3>1-1. あちこちで同じものを作っている</h3>
+      <p>業務ごとに AI のチャットアプリが作られています。中身はだいたい同じ形です。利用者の話を聞き、LLM(大規模言語モデル)に考えてもらい、必要なら業務システムを呼んで、結果を画面に出します。形は同じなのに、アプリごとに一から作っているので、こんな場面が起きています。</p>
+
+      <figure class="diagram" aria-label="あちこちで同じものを作っている様子">
+        <svg viewBox="0 0 820 300" role="img">
+          <!-- チーム1 -->
+          <rect x="20" y="20" width="240" height="250" rx="14" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+          <text x="140" y="44" font-size="13" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">経費アプリのチーム</tspan></text>
+          <use href="#ic-dev" x="40" y="60" width="64" height="64" color="#005a9c"></use>
+          <rect x="112" y="62" width="136" height="50" rx="10" fill="#ffffff" stroke="#005a9c"></rect>
+          <path d="M 112 92 L 100 100 L 114 98 Z" fill="#ffffff" stroke="#005a9c"></path>
+          <text x="180" y="83" font-size="11" text-anchor="middle" fill="#1a1a1a">申請の機能、</text>
+          <text x="180" y="100" font-size="11" text-anchor="middle" fill="#1a1a1a">うちで作りました!</text>
+          <use href="#ic-form" x="44" y="150" width="52" height="52" color="#9a6700"></use>
+          <text x="70" y="220" font-size="11" text-anchor="middle" fill="#9a6700">申請</text>
+          <use href="#ic-mail" x="112" y="150" width="52" height="52" color="#9a6700"></use>
+          <text x="138" y="220" font-size="11" text-anchor="middle" fill="#9a6700">問い合わせ</text>
+          <use href="#ic-brain" x="182" y="150" width="52" height="52" color="#6a737d"></use>
+          <text x="208" y="220" font-size="11" text-anchor="middle" fill="#6a737d">LLM 接続</text>
+          <!-- チーム2 -->
+          <rect x="290" y="20" width="240" height="250" rx="14" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+          <text x="410" y="44" font-size="13" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">総務アプリのチーム</tspan></text>
+          <use href="#ic-person-sad" x="310" y="60" width="64" height="64" color="#005a9c"></use>
+          <rect x="382" y="62" width="136" height="50" rx="10" fill="#ffffff" stroke="#cf222e"></rect>
+          <path d="M 382 92 L 370 100 L 384 98 Z" fill="#ffffff" stroke="#cf222e"></path>
+          <text x="450" y="83" font-size="11" text-anchor="middle" fill="#1a1a1a">うちにも申請が要る…</text>
+          <text x="450" y="100" font-size="11" text-anchor="middle" fill="#cf222e">また一から作るか</text>
+          <use href="#ic-building" x="314" y="150" width="52" height="52" color="#9a6700"></use>
+          <text x="340" y="220" font-size="11" text-anchor="middle" fill="#9a6700">会議室</text>
+          <use href="#ic-form" x="382" y="150" width="52" height="52" color="#cf222e"></use>
+          <text x="408" y="220" font-size="11" text-anchor="middle" fill="#cf222e">申請 (2回目)</text>
+          <use href="#ic-brain" x="452" y="150" width="52" height="52" color="#6a737d"></use>
+          <text x="478" y="220" font-size="11" text-anchor="middle" fill="#6a737d">LLM 接続</text>
+          <!-- チーム3 -->
+          <rect x="560" y="20" width="240" height="250" rx="14" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+          <text x="680" y="44" font-size="13" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">情シスアプリのチーム</tspan></text>
+          <use href="#ic-person-sad" x="580" y="60" width="64" height="64" color="#005a9c"></use>
+          <rect x="652" y="62" width="136" height="50" rx="10" fill="#ffffff" stroke="#cf222e"></rect>
+          <path d="M 652 92 L 640 100 L 654 98 Z" fill="#ffffff" stroke="#cf222e"></path>
+          <text x="720" y="83" font-size="11" text-anchor="middle" fill="#1a1a1a">あの問い合わせ機能、</text>
+          <text x="720" y="100" font-size="11" text-anchor="middle" fill="#cf222e">持ってこれない…</text>
+          <use href="#ic-mail" x="618" y="150" width="52" height="52" color="#cf222e"></use>
+          <text x="644" y="220" font-size="11" text-anchor="middle" fill="#cf222e">問い合わせ (2回目)</text>
+          <use href="#ic-brain" x="702" y="150" width="52" height="52" color="#6a737d"></use>
+          <text x="728" y="220" font-size="11" text-anchor="middle" fill="#6a737d">LLM 接続</text>
+          <!-- 共通の業務システム -->
+          <rect x="20" y="236" width="780" height="28" rx="8" fill="#fff1e5" stroke="#bc4c00"></rect>
+          <text x="410" y="255" font-size="11" text-anchor="middle" fill="#bc4c00">つなぐ先の業務システム (ワークフロー・施設予約・ITサービス管理) は同じなのに、連携もアプリごとに書いている</text>
+          <text x="410" y="292" font-size="12" text-anchor="middle" fill="#cf222e">赤: 別のチームが作ったものの作り直し。LLM 接続もチームごとにバラバラ</text>
+        </svg>
+        <figcaption>図1-1-1: あちこちで同じものを作っている様子</figcaption>
+      </figure>
 
       <div class="table-block"><div class="table-scroll"><table>
-        <caption>表1-1-1: 今回扱う困りごと</caption>
+        <caption>表1-1-1: 今日扱う困りごと</caption>
         <thead><tr><th>記号</th><th>困りごと</th><th>よくある場面</th><th>積み上がるもの</th></tr></thead>
         <tbody>
-          <tr><td>A</td><td>同じ機能を毎回作っている</td><td>「申請を出す」「会議室を探す」を、アプリごとに LLM 向けの関数定義・画面・業務システム連携まで作り直す</td><td>開発工数。品質のばらつき</td></tr>
-          <tr><td>B</td><td>作った機能を別のアプリで使えない</td><td>あるアプリの便利な機能を、別のアプリに持っていくには作り直しになる</td><td>同じ業務への複数の実装。保守の窓口が分散</td></tr>
-          <tr><td>D</td><td>デモから本番へ移すときに作り直す</td><td>試作で使った LLM の接続先や画面のつなぎ方が本番と違い、移行のたびに手が入る</td><td>移行工数。試作が本番に乗らない</td></tr>
+          <tr><td>A</td><td>同じ機能を毎回作っている</td><td>「申請を出す」「会議室を探す」を、アプリごとに LLM 向けの関数定義・画面・業務システム連携まで作り直す</td><td>開発の手間。品質のばらつき</td></tr>
+          <tr><td>B</td><td>作った機能を別のアプリで使えない</td><td>あるアプリの便利な機能を、別のアプリへ持っていくには作り直しになる</td><td>同じ業務への複数の実装。保守の窓口が散らばる</td></tr>
+          <tr><td>D</td><td>デモから本番へ移すときに作り直す</td><td>試作で使った LLM の接続先や画面のつなぎ方が本番と違い、移すたびに手が入る</td><td>移行の手間。試作が本番に乗らない</td></tr>
         </tbody>
       </table></div></div>
 
-      <figure class="diagram" aria-label="アプリごとに縦に作り込んでいる状態">
-        <svg viewBox="0 0 820 330" role="img">
-          <!-- 層ラベル -->
-          <text x="20" y="74" font-size="11" fill="#6a737d">画面</text>
-          <text x="20" y="134" font-size="11" fill="#6a737d">LLM呼び出し</text>
-          <text x="20" y="196" font-size="11" fill="#6a737d">機能</text>
-          <text x="20" y="262" font-size="11" fill="#6a737d">業務システム</text>
-          <!-- 3つの縦の積み上げ -->
-          <g>
-            <rect x="110" y="40" width="200" height="250" rx="10" fill="#ffffff" stroke="#005a9c" stroke-width="1.5"></rect>
-            <text x="210" y="32" font-size="12" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">経費アプリ</tspan></text>
-            <rect x="124" y="54" width="172" height="34" rx="5" fill="#f6f8fa" stroke="#d1d9e0"></rect>
-            <text x="210" y="76" font-size="11" text-anchor="middle" fill="#1a1a1a">独自のチャット画面</text>
-            <rect x="124" y="114" width="172" height="34" rx="5" fill="#f6f8fa" stroke="#d1d9e0"></rect>
-            <text x="210" y="136" font-size="11" text-anchor="middle" fill="#1a1a1a">独自のLLM接続・会話管理</text>
-            <rect x="124" y="174" width="80" height="40" rx="5" fill="#fff8c5" stroke="#9a6700"></rect>
-            <text x="164" y="198" font-size="11" text-anchor="middle" fill="#1a1a1a">申請</text>
-            <rect x="216" y="174" width="80" height="40" rx="5" fill="#fff8c5" stroke="#9a6700"></rect>
-            <text x="256" y="198" font-size="11" text-anchor="middle" fill="#1a1a1a">問い合わせ</text>
-          </g>
-          <g>
-            <rect x="350" y="40" width="200" height="250" rx="10" fill="#ffffff" stroke="#005a9c" stroke-width="1.5"></rect>
-            <text x="450" y="32" font-size="12" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">総務アプリ</tspan></text>
-            <rect x="364" y="54" width="172" height="34" rx="5" fill="#f6f8fa" stroke="#d1d9e0"></rect>
-            <text x="450" y="76" font-size="11" text-anchor="middle" fill="#1a1a1a">別の作りのチャット画面</text>
-            <rect x="364" y="114" width="172" height="34" rx="5" fill="#f6f8fa" stroke="#d1d9e0"></rect>
-            <text x="450" y="136" font-size="11" text-anchor="middle" fill="#1a1a1a">別の作りのLLM接続</text>
-            <rect x="364" y="174" width="80" height="40" rx="5" fill="#fff8c5" stroke="#9a6700"></rect>
-            <text x="404" y="198" font-size="11" text-anchor="middle" fill="#1a1a1a">会議室</text>
-            <rect x="456" y="174" width="80" height="40" rx="5" fill="#ffebe9" stroke="#cf222e"></rect>
-            <text x="496" y="193" font-size="11" text-anchor="middle" fill="#cf222e">申請</text>
-            <text x="496" y="207" font-size="10" text-anchor="middle" fill="#cf222e">(2回目)</text>
-          </g>
-          <g>
-            <rect x="590" y="40" width="200" height="250" rx="10" fill="#ffffff" stroke="#005a9c" stroke-width="1.5"></rect>
-            <text x="690" y="32" font-size="12" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">情シスアプリ</tspan></text>
-            <rect x="604" y="54" width="172" height="34" rx="5" fill="#f6f8fa" stroke="#d1d9e0"></rect>
-            <text x="690" y="76" font-size="11" text-anchor="middle" fill="#1a1a1a">また別のチャット画面</text>
-            <rect x="604" y="114" width="172" height="34" rx="5" fill="#f6f8fa" stroke="#d1d9e0"></rect>
-            <text x="690" y="136" font-size="11" text-anchor="middle" fill="#1a1a1a">また別のLLM接続</text>
-            <rect x="604" y="174" width="172" height="40" rx="5" fill="#ffebe9" stroke="#cf222e"></rect>
-            <text x="690" y="193" font-size="11" text-anchor="middle" fill="#cf222e">問い合わせ</text>
-            <text x="690" y="207" font-size="10" text-anchor="middle" fill="#cf222e">(2回目)</text>
-          </g>
-          <!-- 業務システム(共有) -->
-          <rect x="110" y="244" width="680" height="34" rx="6" fill="#fff1e5" stroke="#bc4c00"></rect>
-          <text x="450" y="266" font-size="11" text-anchor="middle" fill="#bc4c00">ワークフロー・施設予約・ITサービス管理 (同じ業務システムに、アプリごとに別の連携を書いている)</text>
-          <line x1="164" y1="214" x2="164" y2="242" stroke="#bc4c00" stroke-width="1.2" marker-end="url(#ar-orange)"></line>
-          <line x1="256" y1="214" x2="256" y2="242" stroke="#bc4c00" stroke-width="1.2" marker-end="url(#ar-orange)"></line>
-          <line x1="404" y1="214" x2="404" y2="242" stroke="#bc4c00" stroke-width="1.2" marker-end="url(#ar-orange)"></line>
-          <line x1="496" y1="214" x2="496" y2="242" stroke="#bc4c00" stroke-width="1.2" marker-end="url(#ar-orange)"></line>
-          <line x1="690" y1="214" x2="690" y2="242" stroke="#bc4c00" stroke-width="1.2" marker-end="url(#ar-orange)"></line>
-          <text x="450" y="314" font-size="12" text-anchor="middle" fill="#cf222e">赤: 別のアプリで作った機能の作り直し (困りごと A・B)。灰: アプリごとに違うつなぎ方 (困りごと D)</text>
-        </svg>
-        <figcaption>図1-1-1: アプリごとに縦に作り込んでいる状態</figcaption>
-      </figure>
-
-      <h3>1-2. 目指す形: 横に切って、層ごとに共通化する</h3>
-      <p>縦に作り込む代わりに、層ごとに横へ切り分けます。画面・LLMとのやり取り・機能のそれぞれを、決まった規格でつなぐ形にします。各チームは自分の業務の「機能」だけを作り、それを一覧に登録すれば、どのアプリからでも使えるようになります。</p>
+      <h3>1-2. 目指す形: 横に切って、層ごとに共通にする</h3>
+      <p>アプリごとに縦に作り込むのをやめて、層ごとに横へ切り分けます。画面・AI の頭脳・機能のあいだを、決まった規格でつなぎます。各チームは自分の業務の「機能」だけを作って一覧に登録すれば、どのアプリからでも使えるようになります。</p>
 
       <figure class="diagram" aria-label="層で切り分けた形">
-        <svg viewBox="0 0 820 300" role="img">
-          <text x="20" y="22" font-size="13" fill="#1a1a1a"><tspan font-weight="700">目指す形: 層ごとに横へ切り、規格でつなぐ</tspan></text>
+        <svg viewBox="0 0 820 310" role="img">
           <!-- 画面層 -->
-          <rect x="20" y="38" width="780" height="56" rx="8" fill="#ddf4ff" stroke="#005a9c"></rect>
-          <text x="34" y="58" font-size="11" fill="#005a9c"><tspan font-weight="700">画面 (入口)</tspan></text>
-          <rect x="150" y="48" width="150" height="36" rx="5" fill="#ffffff" stroke="#005a9c"></rect>
-          <text x="225" y="71" font-size="11" text-anchor="middle" fill="#1a1a1a">社内アシスタント</text>
-          <rect x="320" y="48" width="150" height="36" rx="5" fill="#ffffff" stroke="#005a9c"></rect>
-          <text x="395" y="71" font-size="11" text-anchor="middle" fill="#1a1a1a">業務ポータル</text>
-          <rect x="490" y="48" width="150" height="36" rx="5" fill="#ffffff" stroke="#005a9c"></rect>
-          <text x="565" y="71" font-size="11" text-anchor="middle" fill="#1a1a1a">社内公式チャット (将来)</text>
-          <rect x="660" y="48" width="126" height="36" rx="5" fill="#ffffff" stroke="#005a9c" stroke-dasharray="4 3"></rect>
-          <text x="723" y="71" font-size="11" text-anchor="middle" fill="#6a737d">次のアプリ</text>
+          <rect x="20" y="20" width="780" height="70" rx="10" fill="#ddf4ff" stroke="#005a9c"></rect>
+          <text x="36" y="44" font-size="12" fill="#005a9c"><tspan font-weight="700">入口 (画面)</tspan></text>
+          <text x="36" y="62" font-size="10" fill="#6a737d">見た目は自由</text>
+          <use href="#ic-screen" x="160" y="28" width="52" height="52" color="#005a9c"></use>
+          <text x="186" y="84" font-size="10" text-anchor="middle" fill="#1a1a1a">社内アシスタント</text>
+          <use href="#ic-screen" x="300" y="28" width="52" height="52" color="#005a9c"></use>
+          <text x="326" y="84" font-size="10" text-anchor="middle" fill="#1a1a1a">業務ポータル</text>
+          <use href="#ic-screen" x="440" y="28" width="52" height="52" color="#005a9c"></use>
+          <text x="466" y="84" font-size="10" text-anchor="middle" fill="#1a1a1a">公式チャット (将来)</text>
+          <use href="#ic-screen" x="580" y="28" width="52" height="52" color="#6a737d"></use>
+          <text x="606" y="84" font-size="10" text-anchor="middle" fill="#6a737d">次のアプリ</text>
           <!-- 規格1 -->
-          <rect x="300" y="100" width="220" height="24" rx="12" fill="#ffffff" stroke="#005a9c"></rect>
-          <text x="410" y="116" font-size="11" text-anchor="middle" fill="#005a9c">規格: AG-UI (画面とエージェント)</text>
+          <rect x="290" y="98" width="240" height="24" rx="12" fill="#ffffff" stroke="#005a9c"></rect>
+          <text x="410" y="114" font-size="11" text-anchor="middle" fill="#005a9c">規格: AG-UI (入口と受付のあいだ)</text>
           <!-- エージェント層 -->
-          <rect x="20" y="130" width="780" height="56" rx="8" fill="#fbefff" stroke="#8250df"></rect>
-          <text x="34" y="150" font-size="11" fill="#8250df"><tspan font-weight="700">エージェント (受付)</tspan></text>
-          <rect x="230" y="140" width="360" height="36" rx="5" fill="#ffffff" stroke="#8250df"></rect>
-          <text x="410" y="163" font-size="11" text-anchor="middle" fill="#1a1a1a">MAF のエージェント + LLM + 部署一覧 (共通で1つ)</text>
+          <rect x="20" y="130" width="780" height="70" rx="10" fill="#fbefff" stroke="#8250df"></rect>
+          <text x="36" y="154" font-size="12" fill="#8250df"><tspan font-weight="700">受付 (エージェント)</tspan></text>
+          <text x="36" y="172" font-size="10" fill="#6a737d">みんなで1つ</text>
+          <use href="#ic-robot" x="330" y="138" width="52" height="52" color="#8250df"></use>
+          <use href="#ic-list" x="390" y="140" width="48" height="48" color="#8250df"></use>
+          <text x="530" y="160" font-size="11" fill="#1a1a1a">MAF のエージェント</text>
+          <text x="530" y="176" font-size="11" fill="#1a1a1a">+ LLM + 部署一覧</text>
           <!-- 規格2 -->
-          <rect x="250" y="192" width="320" height="24" rx="12" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="410" y="208" font-size="11" text-anchor="middle" fill="#1a7f37">規格: MCP + MCP Apps (エージェントと機能・画面部品)</text>
+          <rect x="250" y="208" width="320" height="24" rx="12" fill="#ffffff" stroke="#1a7f37"></rect>
+          <text x="410" y="224" font-size="11" text-anchor="middle" fill="#1a7f37">規格: MCP + MCP Apps (受付と部署のあいだ)</text>
           <!-- 機能層 -->
-          <rect x="20" y="222" width="780" height="56" rx="8" fill="#dafbe1" stroke="#1a7f37"></rect>
-          <text x="34" y="242" font-size="11" fill="#1a7f37"><tspan font-weight="700">機能 (部署)</tspan></text>
-          <rect x="150" y="232" width="150" height="36" rx="5" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="225" y="255" font-size="11" text-anchor="middle" fill="#1a1a1a">申請 (経理チーム)</text>
-          <rect x="320" y="232" width="150" height="36" rx="5" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="395" y="255" font-size="11" text-anchor="middle" fill="#1a1a1a">会議室予約 (総務チーム)</text>
-          <rect x="490" y="232" width="150" height="36" rx="5" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="565" y="255" font-size="11" text-anchor="middle" fill="#1a1a1a">問い合わせ (情シス)</text>
-          <rect x="660" y="232" width="126" height="36" rx="5" fill="#ffffff" stroke="#1a7f37" stroke-dasharray="4 3"></rect>
-          <text x="723" y="255" font-size="11" text-anchor="middle" fill="#6a737d">あなたのチーム</text>
-          <text x="410" y="296" font-size="11" text-anchor="middle" fill="#6a737d">各層は規格さえ守れば、別のチームが別の時期に作ってよい</text>
+          <rect x="20" y="240" width="780" height="60" rx="10" fill="#dafbe1" stroke="#1a7f37"></rect>
+          <text x="36" y="264" font-size="12" fill="#1a7f37"><tspan font-weight="700">部署 (機能)</tspan></text>
+          <text x="36" y="282" font-size="10" fill="#6a737d">チームごとに作る</text>
+          <use href="#ic-form" x="160" y="246" width="44" height="44" color="#1a7f37"></use>
+          <text x="210" y="274" font-size="11" fill="#1a1a1a">申請</text>
+          <use href="#ic-building" x="300" y="246" width="44" height="44" color="#1a7f37"></use>
+          <text x="350" y="274" font-size="11" fill="#1a1a1a">会議室予約</text>
+          <use href="#ic-mail" x="440" y="246" width="44" height="44" color="#1a7f37"></use>
+          <text x="490" y="274" font-size="11" fill="#1a1a1a">問い合わせ</text>
+          <use href="#ic-hand" x="580" y="246" width="44" height="44" color="#6a737d"></use>
+          <text x="630" y="274" font-size="11" fill="#6a737d">あなたのチーム</text>
         </svg>
         <figcaption>図1-2-1: 層で切り分けて規格でつなぐ形</figcaption>
       </figure>
     </section>
+    <!-- ===== 資料全体で使うイラスト部品 (<use href="#ic-…"> で参照。color 属性で線の色を変える) ===== -->
+    <svg id="ic-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+      <defs>
+        <!-- 人 -->
+        <symbol id="ic-person" viewBox="0 0 48 48">
+          <circle cx="24" cy="14" r="8" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></circle>
+          <path d="M9 44 C9 31, 39 31, 39 44 Z" fill="#ffffff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <circle cx="21" cy="14" r="1.2" fill="currentColor"></circle>
+          <circle cx="27" cy="14" r="1.2" fill="currentColor"></circle>
+          <path d="M21 18 Q24 20 27 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </symbol>
+        <!-- 困っている人 (汗) -->
+        <symbol id="ic-person-sad" viewBox="0 0 48 48">
+          <circle cx="24" cy="14" r="8" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></circle>
+          <path d="M9 44 C9 31, 39 31, 39 44 Z" fill="#ffffff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <circle cx="21" cy="14" r="1.2" fill="currentColor"></circle>
+          <circle cx="27" cy="14" r="1.2" fill="currentColor"></circle>
+          <path d="M21 19.5 Q24 17.5 27 19.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+          <path d="M35 6 C33 9, 33 11, 35 12 C37 11, 37 9, 35 6 Z" fill="#54aeff" stroke="#0969da" stroke-width="1"></path>
+        </symbol>
+        <!-- 開発者 (ノートPC) -->
+        <symbol id="ic-dev" viewBox="0 0 48 48">
+          <circle cx="24" cy="11" r="7" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></circle>
+          <path d="M11 34 C11 24, 37 24, 37 34" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></path>
+          <rect x="10" y="30" width="28" height="12" rx="2" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <line x1="6" y1="44" x2="42" y2="44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></line>
+          <circle cx="24" cy="36" r="1.6" fill="currentColor"></circle>
+        </symbol>
+        <!-- 受付係ロボット (エージェント) -->
+        <symbol id="ic-robot" viewBox="0 0 48 48">
+          <line x1="24" y1="4" x2="24" y2="10" stroke="currentColor" stroke-width="2.5"></line>
+          <circle cx="24" cy="4" r="2.5" fill="currentColor"></circle>
+          <rect x="10" y="10" width="28" height="20" rx="6" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <circle cx="18" cy="20" r="3" fill="currentColor"></circle>
+          <circle cx="30" cy="20" r="3" fill="currentColor"></circle>
+          <path d="M19 26 Q24 28.5 29 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          <rect x="14" y="32" width="20" height="12" rx="4" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <line x1="6" y1="20" x2="10" y2="20" stroke="currentColor" stroke-width="2.5"></line>
+          <line x1="38" y1="20" x2="42" y2="20" stroke="currentColor" stroke-width="2.5"></line>
+        </symbol>
+        <!-- 建物 -->
+        <symbol id="ic-building" viewBox="0 0 48 48">
+          <rect x="8" y="10" width="32" height="34" rx="2" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <path d="M6 10 L24 3 L42 10 Z" fill="#ffffff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <rect x="13" y="16" width="6" height="6" fill="currentColor" opacity=".35"></rect>
+          <rect x="21" y="16" width="6" height="6" fill="currentColor" opacity=".35"></rect>
+          <rect x="29" y="16" width="6" height="6" fill="currentColor" opacity=".35"></rect>
+          <rect x="13" y="26" width="6" height="6" fill="currentColor" opacity=".35"></rect>
+          <rect x="29" y="26" width="6" height="6" fill="currentColor" opacity=".35"></rect>
+          <rect x="20" y="32" width="8" height="12" fill="#ffffff" stroke="currentColor" stroke-width="2"></rect>
+        </symbol>
+        <!-- 入口 (ドア) -->
+        <symbol id="ic-door" viewBox="0 0 48 48">
+          <rect x="12" y="6" width="24" height="38" rx="2" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <rect x="16" y="10" width="16" height="12" rx="1" fill="currentColor" opacity=".2"></rect>
+          <circle cx="30" cy="28" r="2" fill="currentColor"></circle>
+          <line x1="6" y1="44" x2="42" y2="44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></line>
+        </symbol>
+        <!-- 画面 (チャットアプリ) -->
+        <symbol id="ic-screen" viewBox="0 0 48 48">
+          <rect x="4" y="7" width="40" height="28" rx="3" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <rect x="10" y="13" width="18" height="6" rx="3" fill="currentColor" opacity=".3"></rect>
+          <rect x="20" y="22" width="18" height="6" rx="3" fill="currentColor" opacity=".55"></rect>
+          <line x1="18" y1="42" x2="30" y2="42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></line>
+          <line x1="24" y1="35" x2="24" y2="42" stroke="currentColor" stroke-width="2.5"></line>
+        </symbol>
+        <!-- 申込用紙 -->
+        <symbol id="ic-form" viewBox="0 0 48 48">
+          <path d="M11 4 H31 L39 12 V44 H11 Z" fill="#ffffff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M31 4 V12 H39" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <line x1="16" y1="19" x2="34" y2="19" stroke="currentColor" stroke-width="2" opacity=".6"></line>
+          <line x1="16" y1="25" x2="34" y2="25" stroke="currentColor" stroke-width="2" opacity=".6"></line>
+          <line x1="16" y1="31" x2="28" y2="31" stroke="currentColor" stroke-width="2" opacity=".6"></line>
+          <circle cx="31" cy="37" r="4" fill="none" stroke="#cf222e" stroke-width="1.8" stroke-dasharray="2 2"></circle>
+        </symbol>
+        <!-- はんこ -->
+        <symbol id="ic-stamp" viewBox="0 0 48 48">
+          <rect x="19" y="4" width="10" height="16" rx="5" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <rect x="12" y="20" width="24" height="8" rx="2" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <rect x="10" y="28" width="28" height="5" rx="1" fill="currentColor"></rect>
+          <circle cx="24" cy="41" r="5" fill="none" stroke="#cf222e" stroke-width="2.2"></circle>
+        </symbol>
+        <!-- 名簿 (部署一覧) -->
+        <symbol id="ic-list" viewBox="0 0 48 48">
+          <rect x="9" y="7" width="30" height="37" rx="3" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <rect x="17" y="3" width="14" height="7" rx="2" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <circle cx="16" cy="19" r="2" fill="#1a7f37"></circle><line x1="21" y1="19" x2="33" y2="19" stroke="currentColor" stroke-width="2"></line>
+          <circle cx="16" cy="27" r="2" fill="#1a7f37"></circle><line x1="21" y1="27" x2="33" y2="27" stroke="currentColor" stroke-width="2"></line>
+          <circle cx="16" cy="35" r="2" fill="#1a7f37"></circle><line x1="21" y1="35" x2="30" y2="35" stroke="currentColor" stroke-width="2"></line>
+        </symbol>
+        <!-- 道具箱 (機能・ツール) -->
+        <symbol id="ic-toolbox" viewBox="0 0 48 48">
+          <path d="M18 14 V9 H30 V14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <rect x="5" y="14" width="38" height="28" rx="3" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <line x1="5" y1="24" x2="43" y2="24" stroke="currentColor" stroke-width="2.5"></line>
+          <rect x="20" y="21" width="8" height="6" rx="1" fill="currentColor"></rect>
+        </symbol>
+        <!-- 盾 (安全) -->
+        <symbol id="ic-shield" viewBox="0 0 48 48">
+          <path d="M24 4 L40 10 V22 C40 33, 32 40, 24 44 C16 40, 8 33, 8 22 V10 Z" fill="#ffffff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M16 24 L22 30 L33 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+        </symbol>
+        <!-- 鍵 (認証) -->
+        <symbol id="ic-key" viewBox="0 0 48 48">
+          <circle cx="16" cy="24" r="9" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></circle>
+          <circle cx="16" cy="24" r="3" fill="currentColor"></circle>
+          <path d="M25 24 H43 M37 24 V31 M42 24 V29" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+        </symbol>
+        <!-- 虫めがね (審査) -->
+        <symbol id="ic-search" viewBox="0 0 48 48">
+          <circle cx="20" cy="20" r="12" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></circle>
+          <line x1="29" y1="29" x2="42" y2="42" stroke="currentColor" stroke-width="4" stroke-linecap="round"></line>
+        </symbol>
+        <!-- グラフ (記録・監視) -->
+        <symbol id="ic-chart" viewBox="0 0 48 48">
+          <rect x="5" y="6" width="38" height="36" rx="3" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <rect x="12" y="26" width="6" height="10" fill="currentColor" opacity=".45"></rect>
+          <rect x="21" y="18" width="6" height="18" fill="currentColor" opacity=".65"></rect>
+          <rect x="30" y="12" width="6" height="24" fill="currentColor"></rect>
+        </symbol>
+        <!-- 矢印の循環 (変化への追従) -->
+        <symbol id="ic-refresh" viewBox="0 0 48 48">
+          <path d="M38 18 A15 15 0 0 0 10 20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"></path>
+          <path d="M38 8 V18 H28" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          <path d="M10 30 A15 15 0 0 0 38 28" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"></path>
+          <path d="M10 40 V30 H20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"></path>
+        </symbol>
+        <!-- 硬貨 (費用) -->
+        <symbol id="ic-coin" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="17" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></circle>
+          <circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"></circle>
+          <path d="M18 16 L24 24 L30 16 M24 24 V33 M19 25 H29 M19 29 H29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </symbol>
+        <!-- 脳 (LLM) -->
+        <symbol id="ic-brain" viewBox="0 0 48 48">
+          <path d="M24 9 C20 5, 12 7, 12 13 C7 14, 6 21, 10 24 C6 28, 9 35, 14 35 C15 41, 22 42, 24 38 C26 42, 33 41, 34 35 C39 35, 42 28, 38 24 C42 21, 41 14, 36 13 C36 7, 28 5, 24 9 Z" fill="#ffffff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M24 9 V38 M17 18 Q21 20 20 25 M31 18 Q27 20 28 25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+        </symbol>
+        <!-- 歯車 (仕組み) -->
+        <symbol id="ic-gear" viewBox="0 0 48 48">
+          <circle cx="24" cy="24" r="13" fill="none" stroke="currentColor" stroke-width="7" stroke-dasharray="5 4.2"></circle>
+          <circle cx="24" cy="24" r="10" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></circle>
+          <circle cx="24" cy="24" r="4" fill="currentColor"></circle>
+        </symbol>
+        <!-- 芽 (小さく始める) -->
+        <symbol id="ic-sprout" viewBox="0 0 48 48">
+          <path d="M24 44 V22" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"></path>
+          <path d="M24 26 C14 26, 9 19, 10 10 C19 10, 24 16, 24 26 Z" fill="#dafbe1" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M24 22 C32 22, 38 17, 38 9 C30 9, 24 14, 24 22 Z" fill="#dafbe1" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M14 44 H34" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"></path>
+        </symbol>
+        <!-- 手を挙げる人 (仲間) -->
+        <symbol id="ic-hand" viewBox="0 0 48 48">
+          <circle cx="22" cy="16" r="7" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></circle>
+          <path d="M8 44 C8 32, 34 32, 34 44 Z" fill="#ffffff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <path d="M28 35 C33 30, 36 22, 37 12" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"></path>
+          <path d="M28 35 C33 30, 36 22, 37 12" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M33.5 12 C33 6, 35 3, 37 3 C39.5 3, 41 6, 40.5 12 Z" fill="#ffffff" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"></path>
+          <circle cx="20" cy="16" r="1.1" fill="currentColor"></circle><circle cx="25" cy="16" r="1.1" fill="currentColor"></circle>
+          <path d="M19.5 19.5 Q22.5 22 25.5 19.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </symbol>
+        <!-- 電球 (ひらめき) -->
+        <symbol id="ic-bulb" viewBox="0 0 48 48">
+          <path d="M24 5 C15 5, 10 12, 12 20 C13 25, 18 28, 18 33 H30 C30 28, 35 25, 36 20 C38 12, 33 5, 24 5 Z" fill="#fff8c5" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+          <line x1="18" y1="38" x2="30" y2="38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></line>
+          <line x1="20" y1="43" x2="28" y2="43" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></line>
+        </symbol>
+        <!-- 封筒 (メッセージ) -->
+        <symbol id="ic-mail" viewBox="0 0 48 48">
+          <rect x="5" y="11" width="38" height="26" rx="3" fill="#ffffff" stroke="currentColor" stroke-width="2.5"></rect>
+          <path d="M6 13 L24 27 L42 13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"></path>
+        </symbol>
+      </defs>
+    </svg>
 
     <!-- ===== 第2章 ===== -->
     <div class="part-divider" id="chapter-2">
-      <h2>2. 例え: AIアプリに「総合受付」を(3分)</h2>
+      <h2>2. AI アプリに「総合受付」を</h2>
     </div>
 
     <section id="sec-2">
-      <p class="lead"><strong>この章で伝えること:</strong> 入口・受付・部署一覧・部署・申込用紙に分けると、それぞれを別のチームが作れる。部署は一覧に1行載せれば、どの入口から来た人にも対応できる。</p>
+      <div class="bg-box">
+        <strong class="box-title">ひとことで</strong>
+        <p>入口・受付・部署一覧・部署・申込用紙に分けると、それぞれを別のチームが作れる。部署は一覧に1行載せれば、どの入口から来た人にも対応できる。</p>
+      </div>
 
       <h3>2-1. 大きな建物の総合受付を思い浮かべる</h3>
       <p>大きな役所や病院には、入口がいくつもあります。どの入口から入っても、用件を伝える先は総合受付です。受付係は用件を聞き、部署一覧を見て担当の部署に取り次ぎます。部署は自分の申込用紙を窓口で渡し、来た人は内容を確かめて自分ではんこを押します。</p>
       <p>新しい部署ができたときに、入口を改装する必要はありません。受付の部署一覧に1行足すだけで、どの入口から来た人も新しい部署につながります。今回作った仕組みは、この形をそのままAIアプリで実現したものです。</p>
 
       <figure class="diagram" aria-label="総合受付の例え">
-        <svg viewBox="0 0 820 420" role="img">
-          <!-- 建物 -->
-          <rect x="150" y="20" width="650" height="360" rx="14" fill="#f6f8fa" stroke="#6a737d" stroke-width="1.2"></rect>
-          <text x="166" y="42" font-size="12" fill="#6a737d">社内のAI基盤 (建物)</text>
-          <!-- 入口 -->
-          <rect x="20" y="70" width="110" height="60" rx="8" fill="#ffffff" stroke="#005a9c" stroke-width="1.5"></rect>
-          <text x="75" y="96" font-size="12" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">入口 A</tspan></text>
-          <text x="75" y="114" font-size="11" text-anchor="middle" fill="#6a737d">社内アシスタント</text>
-          <rect x="20" y="170" width="110" height="60" rx="8" fill="#ffffff" stroke="#005a9c" stroke-width="1.5"></rect>
-          <text x="75" y="196" font-size="12" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">入口 B</tspan></text>
-          <text x="75" y="214" font-size="11" text-anchor="middle" fill="#6a737d">業務ポータル</text>
-          <rect x="20" y="270" width="110" height="60" rx="8" fill="#ffffff" stroke="#005a9c" stroke-width="1.5" stroke-dasharray="4 3"></rect>
-          <text x="75" y="296" font-size="12" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">入口 C</tspan></text>
-          <text x="75" y="314" font-size="11" text-anchor="middle" fill="#6a737d">公式チャット (将来)</text>
-          <!-- 取り次ぎルール -->
-          <line x1="130" y1="100" x2="236" y2="178" stroke="#005a9c" stroke-width="1.8" marker-end="url(#ar-blue)"></line>
-          <line x1="130" y1="200" x2="236" y2="200" stroke="#005a9c" stroke-width="1.8" marker-end="url(#ar-blue)"></line>
-          <line x1="130" y1="300" x2="236" y2="222" stroke="#005a9c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ar-blue)"></line>
-          <rect x="150" y="236" width="80" height="34" rx="6" fill="#ddf4ff" stroke="#005a9c"></rect>
-          <text x="190" y="250" font-size="10" text-anchor="middle" fill="#005a9c">取り次ぎの</text>
-          <text x="190" y="263" font-size="10" text-anchor="middle" fill="#005a9c">ルール</text>
-          <!-- 受付 -->
-          <rect x="240" y="120" width="210" height="160" rx="12" fill="#fbefff" stroke="#8250df" stroke-width="1.5"></rect>
-          <text x="345" y="144" font-size="13" text-anchor="middle" fill="#8250df"><tspan font-weight="700">総合受付</tspan></text>
-          <rect x="256" y="156" width="178" height="40" rx="6" fill="#ffffff" stroke="#8250df"></rect>
-          <text x="345" y="173" font-size="12" text-anchor="middle" fill="#1a1a1a">受付係</text>
-          <text x="345" y="189" font-size="11" text-anchor="middle" fill="#6a737d">用件を聞き、担当を判断する</text>
-          <rect x="256" y="206" width="178" height="60" rx="6" fill="#ffffff" stroke="#8250df"></rect>
-          <text x="345" y="223" font-size="12" text-anchor="middle" fill="#1a1a1a">部署一覧</text>
-          <text x="270" y="241" font-size="10" fill="#1a7f37">● 経理 ● 総務</text>
-          <text x="270" y="256" font-size="10" fill="#1a7f37">● 情シス  <tspan fill="#6a737d">＋1行で追加</tspan></text>
+        <svg viewBox="0 0 820 440" role="img">
+          <!-- 建物の床 -->
+          <rect x="170" y="20" width="630" height="330" rx="16" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+          <text x="186" y="44" font-size="12" fill="#6a737d">社内の AI 基盤 (建物)</text>
+          <!-- 入口と来客 -->
+          <use href="#ic-person" x="18" y="46" width="44" height="44" color="#005a9c"></use>
+          <use href="#ic-door" x="66" y="40" width="56" height="56" color="#005a9c"></use>
+          <text x="94" y="112" font-size="11" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">入口 A</tspan></text>
+          <text x="94" y="126" font-size="10" text-anchor="middle" fill="#6a737d">社内アシスタント</text>
+          <use href="#ic-person" x="18" y="156" width="44" height="44" color="#005a9c"></use>
+          <use href="#ic-door" x="66" y="150" width="56" height="56" color="#005a9c"></use>
+          <text x="94" y="222" font-size="11" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">入口 B</tspan></text>
+          <text x="94" y="236" font-size="10" text-anchor="middle" fill="#6a737d">業務ポータル</text>
+          <use href="#ic-person" x="18" y="266" width="44" height="44" color="#6a737d"></use>
+          <use href="#ic-door" x="66" y="260" width="56" height="56" color="#6a737d"></use>
+          <text x="94" y="332" font-size="11" text-anchor="middle" fill="#6a737d"><tspan font-weight="700">入口 C</tspan></text>
+          <text x="94" y="346" font-size="10" text-anchor="middle" fill="#6a737d">公式チャット (将来)</text>
+          <!-- 入口から受付へ -->
+          <path d="M 124 70 C 200 80, 230 140, 268 170" fill="none" stroke="#005a9c" stroke-width="2" marker-end="url(#ar-blue)"></path>
+          <path d="M 124 180 L 266 185" fill="none" stroke="#005a9c" stroke-width="2" marker-end="url(#ar-blue)"></path>
+          <path d="M 124 290 C 200 280, 230 230, 268 200" fill="none" stroke="#6a737d" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar-gray)"></path>
+          <rect x="180" y="240" width="96" height="40" rx="20" fill="#ddf4ff" stroke="#005a9c"></rect>
+          <text x="228" y="257" font-size="10" text-anchor="middle" fill="#005a9c">取り次ぎのルール</text>
+          <text x="228" y="271" font-size="10" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">= AG-UI</tspan></text>
+          <!-- 受付カウンター -->
+          <use href="#ic-robot" x="300" y="96" width="76" height="76" color="#8250df"></use>
+          <rect x="276" y="168" width="196" height="54" rx="10" fill="#fbefff" stroke="#8250df" stroke-width="2"></rect>
+          <text x="374" y="192" font-size="13" text-anchor="middle" fill="#8250df"><tspan font-weight="700">総合受付</tspan></text>
+          <text x="374" y="210" font-size="10" text-anchor="middle" fill="#6a737d">受付係 = MAF のエージェント + LLM</text>
+          <rect x="384" y="64" width="112" height="44" rx="12" fill="#ffffff" stroke="#8250df"></rect>
+          <path d="M 392 104 L 380 116 L 400 106 Z" fill="#ffffff" stroke="#8250df"></path>
+          <text x="440" y="83" font-size="11" text-anchor="middle" fill="#1a1a1a">ご用件は?</text>
+          <text x="440" y="99" font-size="10" text-anchor="middle" fill="#6a737d">担当にお回しします</text>
+          <!-- 部署一覧 -->
+          <use href="#ic-list" x="316" y="234" width="64" height="64" color="#8250df"></use>
+          <text x="400" y="256" font-size="11" fill="#8250df"><tspan font-weight="700">部署一覧</tspan></text>
+          <text x="400" y="272" font-size="10" fill="#6a737d">mcp-servers.json</text>
+          <text x="400" y="288" font-size="10" fill="#1a7f37">＋1行で部署が増える</text>
+          <!-- 受付から部署へ -->
+          <path d="M 472 180 C 520 160, 540 100, 584 92" fill="none" stroke="#1a7f37" stroke-width="2" marker-end="url(#ar-green)"></path>
+          <path d="M 472 196 L 582 190" fill="none" stroke="#1a7f37" stroke-width="2" marker-end="url(#ar-green)"></path>
+          <path d="M 472 210 C 520 230, 540 280, 584 288" fill="none" stroke="#1a7f37" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar-green)"></path>
+          <rect x="488" y="300" width="96" height="40" rx="20" fill="#dafbe1" stroke="#1a7f37"></rect>
+          <text x="536" y="317" font-size="10" text-anchor="middle" fill="#1a7f37">窓口の共通ルール</text>
+          <text x="536" y="331" font-size="10" text-anchor="middle" fill="#1a7f37"><tspan font-weight="700">= MCP</tspan></text>
           <!-- 部署 -->
-          <rect x="540" y="50" width="240" height="300" rx="12" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"></rect>
-          <text x="660" y="74" font-size="13" text-anchor="middle" fill="#1a7f37"><tspan font-weight="700">各部署 (各チームが運営)</tspan></text>
-          <rect x="556" y="88" width="208" height="64" rx="8" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="572" y="110" font-size="12" fill="#1a1a1a">経理: 申請の窓口</text>
-          <rect x="572" y="120" width="72" height="24" rx="3" fill="#fff8c5" stroke="#9a6700"></rect>
-          <text x="608" y="136" font-size="10" text-anchor="middle" fill="#9a6700">申込用紙</text>
-          <text x="656" y="136" font-size="10" fill="#6a737d">はんこ欄あり</text>
-          <rect x="556" y="164" width="208" height="64" rx="8" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="572" y="186" font-size="12" fill="#1a1a1a">総務: 会議室予約の窓口</text>
-          <rect x="572" y="196" width="72" height="24" rx="3" fill="#fff8c5" stroke="#9a6700"></rect>
-          <text x="608" y="212" font-size="10" text-anchor="middle" fill="#9a6700">空室一覧</text>
-          <rect x="556" y="240" width="208" height="64" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-dasharray="5 4"></rect>
-          <text x="572" y="262" font-size="12" fill="#1a7f37">情シス: 問い合わせの窓口</text>
-          <text x="572" y="282" font-size="10" fill="#6a737d">デモ中に一覧へ1行足して開設</text>
-          <text x="660" y="326" font-size="11" text-anchor="middle" fill="#6a737d">業務システム連携は</text>
-          <text x="660" y="341" font-size="11" text-anchor="middle" fill="#6a737d">各チームの持ち物</text>
-          <!-- 取り次ぎ -->
-          <line x1="450" y1="170" x2="552" y2="122" stroke="#1a7f37" stroke-width="1.8" marker-end="url(#ar-green)"></line>
-          <line x1="450" y1="196" x2="552" y2="196" stroke="#1a7f37" stroke-width="1.8" marker-end="url(#ar-green)"></line>
-          <line x1="450" y1="222" x2="552" y2="270" stroke="#1a7f37" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ar-green)"></line>
-          <text x="496" y="178" font-size="10" text-anchor="middle" fill="#1a7f37">窓口の共通ルール</text>
-          <!-- 申込用紙の戻り -->
-          <path d="M 600 352 C 560 392, 210 392, 134 324" fill="none" stroke="#9a6700" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#ar-orange)"></path>
-          <text x="400" y="408" font-size="11" text-anchor="middle" fill="#9a6700">申込用紙は、来た人の入口までそのまま届く。本人が確かめてはんこを押す</text>
+          <rect x="588" y="56" width="196" height="76" rx="12" fill="#ffffff" stroke="#1a7f37" stroke-width="1.8"></rect>
+          <use href="#ic-form" x="596" y="66" width="52" height="52" color="#1a7f37"></use>
+          <text x="656" y="86" font-size="12" fill="#1a1a1a"><tspan font-weight="700">経理: 申請</tspan></text>
+          <text x="656" y="104" font-size="10" fill="#6a737d">申込用紙を渡す</text>
+          <text x="656" y="118" font-size="10" fill="#6a737d">(はんこ欄つき)</text>
+          <rect x="588" y="152" width="196" height="76" rx="12" fill="#ffffff" stroke="#1a7f37" stroke-width="1.8"></rect>
+          <use href="#ic-building" x="596" y="162" width="52" height="52" color="#1a7f37"></use>
+          <text x="656" y="182" font-size="12" fill="#1a1a1a"><tspan font-weight="700">総務: 会議室</tspan></text>
+          <text x="656" y="200" font-size="10" fill="#6a737d">空き部屋の一覧を渡す</text>
+          <rect x="588" y="248" width="196" height="80" rx="12" fill="#ffffff" stroke="#1a7f37" stroke-width="1.8" stroke-dasharray="6 4"></rect>
+          <use href="#ic-mail" x="596" y="260" width="52" height="52" color="#1a7f37"></use>
+          <text x="656" y="278" font-size="12" fill="#1a1a1a"><tspan font-weight="700">情シス: 問い合わせ</tspan></text>
+          <text x="656" y="296" font-size="10" fill="#6a737d">デモの途中で</text>
+          <text x="656" y="310" font-size="10" fill="#6a737d">一覧に足して開設</text>
+          <rect x="728" y="240" width="48" height="18" rx="9" fill="#1a7f37"></rect>
+          <text x="752" y="253" font-size="10" text-anchor="middle" fill="#ffffff">NEW</text>
+          <!-- 申込用紙とはんこ -->
+          <path d="M 640 334 C 600 400, 260 410, 172 392" fill="none" stroke="#9a6700" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ar-orange)"></path>
+          <use href="#ic-person" x="40" y="356" width="56" height="56" color="#005a9c"></use>
+          <use href="#ic-form" x="92" y="372" width="40" height="40" color="#9a6700"></use>
+          <use href="#ic-stamp" x="128" y="370" width="40" height="40" color="#1a1a1a"></use>
+          <text x="470" y="430" font-size="11" text-anchor="middle" fill="#9a6700">申込用紙は、来た人の入口までそのまま届く。中身を確かめて、はんこを押すのは本人</text>
         </svg>
         <figcaption>図2-1-1: 総合受付と各部署の例え</figcaption>
       </figure>
@@ -1401,11 +1600,14 @@
 
     <!-- ===== 第3章 ===== -->
     <div class="part-divider" id="chapter-3">
-      <h2>3. 全体アーキテクチャ(3分)</h2>
+      <h2>3. 全体像: 3つの規格でつなぐ</h2>
     </div>
 
     <section id="sec-3">
-      <p class="lead"><strong>この章で伝えること:</strong> 3つの公開規格(AG-UI・MCP・MCP Apps)で、画面・エージェント・機能を切り離している。各チームの業務のコードを除けば、つなぐために書いたのは中継サーバーと画面の共通部品だけ。</p>
+      <div class="bg-box">
+        <strong class="box-title">ひとことで</strong>
+        <p>3つの公開規格(AG-UI・MCP・MCP Apps)で、画面・エージェント・機能を切り離している。各チームの業務のコードを除けば、つなぐために書いたのは中継サーバーと画面の共通部品だけ。</p>
+      </div>
 
       <h3>3-1. デモの構成</h3>
       <p>デモは6つのプロセスで動いています。画面(1プロセスで2つのアプリを配信)、中継サーバー、エージェント、部署の MCP サーバー3つです。プロセスの間は、すべて公開されている規格でつながっています。</p>
@@ -1522,33 +1724,44 @@
       <figure class="diagram" aria-label="3つの規格の位置づけ">
         <svg viewBox="0 0 820 300" role="img">
           <!-- 中心のエージェント -->
-          <circle cx="410" cy="150" r="62" fill="#fbefff" stroke="#8250df" stroke-width="1.5"></circle>
-          <text x="410" y="146" font-size="13" text-anchor="middle" fill="#8250df"><tspan font-weight="700">エージェント</tspan></text>
-          <text x="410" y="164" font-size="11" text-anchor="middle" fill="#6a737d">MAF</text>
+          <circle cx="410" cy="150" r="70" fill="#fbefff" stroke="#8250df" stroke-width="2"></circle>
+          <use href="#ic-robot" x="378" y="104" width="64" height="64" color="#8250df"></use>
+          <text x="410" y="186" font-size="13" text-anchor="middle" fill="#8250df"><tspan font-weight="700">エージェント</tspan></text>
+          <text x="410" y="202" font-size="11" text-anchor="middle" fill="#6a737d">受付係 (MAF)</text>
           <!-- 利用者 -->
-          <rect x="30" y="110" width="170" height="80" rx="10" fill="#ddf4ff" stroke="#005a9c" stroke-width="1.5"></rect>
-          <text x="115" y="140" font-size="12" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">利用者と画面</tspan></text>
-          <text x="115" y="160" font-size="11" text-anchor="middle" fill="#6a737d">チャット・業務アプリ</text>
-          <line x1="200" y1="150" x2="344" y2="150" stroke="#005a9c" stroke-width="2.2" marker-start="url(#ar-blue)" marker-end="url(#ar-blue)"></line>
-          <rect x="222" y="118" width="100" height="22" rx="11" fill="#ffffff" stroke="#005a9c"></rect>
-          <text x="272" y="133" font-size="11" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">AG-UI</tspan></text>
-          <text x="272" y="176" font-size="10" text-anchor="middle" fill="#6a737d">会話・途中経過・承認</text>
+          <rect x="20" y="100" width="190" height="100" rx="14" fill="#ddf4ff" stroke="#005a9c" stroke-width="1.8"></rect>
+          <use href="#ic-person" x="30" y="118" width="56" height="56" color="#005a9c"></use>
+          <use href="#ic-screen" x="80" y="120" width="52" height="52" color="#005a9c"></use>
+          <text x="140" y="134" font-size="12" fill="#005a9c"><tspan font-weight="700">利用者</tspan></text>
+          <text x="140" y="152" font-size="12" fill="#005a9c"><tspan font-weight="700">と画面</tspan></text>
+          <text x="115" y="190" font-size="10" text-anchor="middle" fill="#6a737d">チャット・業務アプリ</text>
+          <line x1="210" y1="150" x2="336" y2="150" stroke="#005a9c" stroke-width="2.5" marker-start="url(#ar-blue)" marker-end="url(#ar-blue)"></line>
+          <rect x="222" y="116" width="100" height="24" rx="12" fill="#ffffff" stroke="#005a9c"></rect>
+          <text x="272" y="132" font-size="12" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">AG-UI</tspan></text>
+          <text x="272" y="174" font-size="10" text-anchor="middle" fill="#6a737d">会話・途中経過</text>
+          <text x="272" y="188" font-size="10" text-anchor="middle" fill="#6a737d">・承認</text>
           <!-- ツール -->
-          <rect x="620" y="40" width="180" height="90" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"></rect>
-          <text x="710" y="68" font-size="12" text-anchor="middle" fill="#1a7f37"><tspan font-weight="700">ツール・データ</tspan></text>
-          <text x="710" y="88" font-size="11" text-anchor="middle" fill="#6a737d">業務機能・社内データ</text>
-          <text x="710" y="106" font-size="11" text-anchor="middle" fill="#9a6700">+ 画面部品 (MCP Apps)</text>
-          <line x1="468" y1="124" x2="616" y2="88" stroke="#1a7f37" stroke-width="2.2" marker-end="url(#ar-green)"></line>
-          <rect x="500" y="80" width="80" height="22" rx="11" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="540" y="95" font-size="11" text-anchor="middle" fill="#1a7f37"><tspan font-weight="700">MCP</tspan></text>
+          <rect x="610" y="24" width="190" height="110" rx="14" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.8"></rect>
+          <use href="#ic-toolbox" x="620" y="36" width="52" height="52" color="#1a7f37"></use>
+          <use href="#ic-form" x="668" y="38" width="46" height="46" color="#9a6700"></use>
+          <text x="722" y="56" font-size="12" fill="#1a7f37"><tspan font-weight="700">道具と</tspan></text>
+          <text x="722" y="72" font-size="12" fill="#1a7f37"><tspan font-weight="700">データ</tspan></text>
+          <text x="705" y="106" font-size="10" text-anchor="middle" fill="#6a737d">業務機能・社内データ</text>
+          <text x="705" y="122" font-size="10" text-anchor="middle" fill="#9a6700">+ 申込用紙 (MCP Apps)</text>
+          <line x1="476" y1="120" x2="606" y2="82" stroke="#1a7f37" stroke-width="2.5" marker-end="url(#ar-green)"></line>
+          <rect x="500" y="74" width="72" height="24" rx="12" fill="#ffffff" stroke="#1a7f37"></rect>
+          <text x="536" y="90" font-size="12" text-anchor="middle" fill="#1a7f37"><tspan font-weight="700">MCP</tspan></text>
           <!-- 他エージェント -->
-          <rect x="620" y="180" width="180" height="90" rx="10" fill="#f6f8fa" stroke="#6a737d" stroke-dasharray="5 4"></rect>
-          <text x="710" y="208" font-size="12" text-anchor="middle" fill="#6a737d"><tspan font-weight="700">ほかのエージェント</tspan></text>
-          <text x="710" y="228" font-size="11" text-anchor="middle" fill="#6a737d">別チーム・別社のエージェント</text>
-          <text x="710" y="246" font-size="11" text-anchor="middle" fill="#6a737d">(今回は範囲外)</text>
-          <line x1="468" y1="176" x2="616" y2="222" stroke="#6a737d" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#ar-gray)"></line>
-          <rect x="500" y="196" width="80" height="22" rx="11" fill="#ffffff" stroke="#6a737d"></rect>
-          <text x="540" y="211" font-size="11" text-anchor="middle" fill="#6a737d"><tspan font-weight="700">A2A</tspan></text>
+          <rect x="610" y="170" width="190" height="110" rx="14" fill="#f6f8fa" stroke="#6a737d" stroke-dasharray="5 4"></rect>
+          <use href="#ic-robot" x="622" y="184" width="44" height="44" color="#6a737d"></use>
+          <use href="#ic-robot" x="660" y="190" width="38" height="38" color="#8c959f"></use>
+          <text x="706" y="204" font-size="12" fill="#6a737d"><tspan font-weight="700">ほかの</tspan></text>
+          <text x="706" y="220" font-size="12" fill="#6a737d"><tspan font-weight="700">エージェント</tspan></text>
+          <text x="705" y="252" font-size="10" text-anchor="middle" fill="#6a737d">別チーム・別社のエージェント</text>
+          <text x="705" y="268" font-size="10" text-anchor="middle" fill="#6a737d">(今回は範囲外)</text>
+          <line x1="476" y1="180" x2="606" y2="222" stroke="#6a737d" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ar-gray)"></line>
+          <rect x="500" y="194" width="72" height="24" rx="12" fill="#ffffff" stroke="#6a737d"></rect>
+          <text x="536" y="210" font-size="12" text-anchor="middle" fill="#6a737d"><tspan font-weight="700">A2A</tspan></text>
           <text x="410" y="270" font-size="11" text-anchor="middle" fill="#6a737d">1つのエージェントが3つを同時に使うこともよくある</text>
         </svg>
         <figcaption>図3-2-1: AG-UI・MCP・A2A の位置づけ</figcaption>
@@ -1567,52 +1780,61 @@
 
     <!-- ===== 第4章 ===== -->
     <div class="part-divider" id="chapter-4">
-      <h2>4. デモ(7分)</h2>
+      <h2>4. デモ: 部署を1つ増やしてみる</h2>
     </div>
 
     <section id="sec-4">
-      <p class="lead"><strong>この章で伝えること:</strong> 部署一覧に1行足すと、再起動も画面のコード変更もなしに、見た目の違う2つのアプリの両方で新しい機能が使える。</p>
+      <div class="bg-box">
+        <strong class="box-title">ひとことで</strong>
+        <p>部署一覧に1行足すと、再起動も画面のコード変更もなしに、見た目の違う2つのアプリの両方で新しい機能が使える。</p>
+      </div>
 
       <h3>4-1. デモの流れ</h3>
       <p>手元の画面で、次の3つの場面を順に操作します。申請・会議室予約・問い合わせは、すべて模擬の部署です。実際の社内システムにはつないでいません。</p>
 
       <figure class="diagram" aria-label="デモの3つの場面">
-        <svg viewBox="0 0 820 210" role="img">
-          <!-- 時間軸 -->
-          <line x1="30" y1="190" x2="790" y2="190" stroke="#d1d9e0" stroke-width="2"></line>
-          <text x="30" y="206" font-size="10" fill="#6a737d">0分</text>
-          <text x="790" y="206" font-size="10" text-anchor="end" fill="#6a737d">7分</text>
+        <svg viewBox="0 0 820 230" role="img">
           <!-- 場面1 -->
-          <rect x="30" y="20" width="240" height="155" rx="10" fill="#ffffff" stroke="#005a9c" stroke-width="1.5"></rect>
-          <rect x="30" y="20" width="240" height="30" rx="10" fill="#ddf4ff" stroke="#005a9c" stroke-width="1.5"></rect>
-          <text x="46" y="40" font-size="12" fill="#005a9c"><tspan font-weight="700">場面1</tspan> 2部署を1つの入口から (3分)</text>
-          <text x="46" y="72" font-size="11" fill="#1a1a1a">入口A: 社内アシスタント</text>
-          <text x="46" y="92" font-size="11" fill="#6a737d">① 出張を申請したい</text>
-          <text x="60" y="108" font-size="10" fill="#6a737d">→ 申込用紙 → 本人が申請</text>
-          <text x="46" y="128" font-size="11" fill="#6a737d">② 明日14時に6人で会議</text>
-          <text x="60" y="144" font-size="10" fill="#6a737d">→ 空室一覧 → 予約</text>
-          <text x="46" y="164" font-size="10" fill="#6a737d">(余裕があれば①②を1回で依頼)</text>
+          <rect x="20" y="20" width="250" height="190" rx="14" fill="#ffffff" stroke="#005a9c" stroke-width="1.8"></rect>
+          <rect x="20" y="20" width="250" height="34" rx="14" fill="#ddf4ff" stroke="#005a9c" stroke-width="1.8"></rect>
+          <text x="36" y="42" font-size="12" fill="#005a9c"><tspan font-weight="700">場面1</tspan> 1つの入口から2つの部署</text>
+          <use href="#ic-screen" x="34" y="64" width="56" height="56" color="#005a9c"></use>
+          <text x="62" y="134" font-size="10" text-anchor="middle" fill="#6a737d">社内アシスタント</text>
+          <use href="#ic-form" x="110" y="68" width="44" height="44" color="#1a7f37"></use>
+          <use href="#ic-stamp" x="150" y="70" width="40" height="40" color="#1a1a1a"></use>
+          <use href="#ic-building" x="200" y="68" width="44" height="44" color="#1a7f37"></use>
+          <text x="152" y="128" font-size="10" text-anchor="middle" fill="#1a1a1a">申請してはんこ</text>
+          <text x="222" y="128" font-size="10" text-anchor="middle" fill="#1a1a1a">会議室</text>
+          <text x="36" y="158" font-size="11" fill="#1a1a1a">「出張を申請したい」</text>
+          <text x="36" y="176" font-size="11" fill="#1a1a1a">「明日14時に6人で会議」</text>
+          <text x="36" y="198" font-size="10" fill="#6a737d">→ 2チームの用紙が同じ画面に</text>
           <!-- 場面2 -->
-          <rect x="290" y="20" width="220" height="155" rx="10" fill="#ffffff" stroke="#005a9c" stroke-width="1.5"></rect>
-          <rect x="290" y="20" width="220" height="30" rx="10" fill="#ddf4ff" stroke="#005a9c" stroke-width="1.5"></rect>
-          <text x="306" y="40" font-size="12" fill="#005a9c"><tspan font-weight="700">場面2</tspan> 一覧にない部署 (1分)</text>
-          <text x="306" y="72" font-size="11" fill="#1a1a1a">入口B: 業務ポータル</text>
-          <text x="306" y="92" font-size="11" fill="#6a737d">③ VPN につながらない</text>
-          <text x="320" y="108" font-size="10" fill="#6a737d">→ 一般論しか返らない</text>
-          <text x="306" y="136" font-size="10" fill="#cf222e">問い合わせの部署が</text>
-          <text x="306" y="150" font-size="10" fill="#cf222e">まだ一覧にない</text>
+          <rect x="290" y="20" width="230" height="190" rx="14" fill="#ffffff" stroke="#005a9c" stroke-width="1.8"></rect>
+          <rect x="290" y="20" width="230" height="34" rx="14" fill="#ddf4ff" stroke="#005a9c" stroke-width="1.8"></rect>
+          <text x="306" y="42" font-size="12" fill="#005a9c"><tspan font-weight="700">場面2</tspan> 一覧にない部署</text>
+          <use href="#ic-person-sad" x="306" y="64" width="56" height="56" color="#005a9c"></use>
+          <use href="#ic-robot" x="410" y="64" width="56" height="56" color="#8250df"></use>
+          <rect x="360" y="122" width="150" height="38" rx="10" fill="#ffffff" stroke="#8250df"></rect>
+          <text x="435" y="138" font-size="10" text-anchor="middle" fill="#1a1a1a">うーん、一般的には…</text>
+          <text x="435" y="152" font-size="10" text-anchor="middle" fill="#cf222e">担当の部署がいない</text>
+          <text x="306" y="182" font-size="11" fill="#1a1a1a">業務ポータルで</text>
+          <text x="306" y="198" font-size="11" fill="#1a1a1a">「VPN につながらない」</text>
           <!-- 場面3 -->
-          <rect x="530" y="20" width="260" height="155" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.8"></rect>
-          <rect x="530" y="20" width="260" height="30" rx="10" fill="#1a7f37" stroke="#1a7f37"></rect>
-          <text x="546" y="40" font-size="12" fill="#ffffff"><tspan font-weight="700">場面3 (見せ場)</tspan> 一覧に1行足す (3分)</text>
-          <text x="546" y="72" font-size="11" fill="#1a1a1a">エディタで mcp-servers.json に1行</text>
-          <text x="546" y="92" font-size="11" fill="#6a737d">④ 約2秒で一覧に「加わりました」</text>
-          <text x="546" y="112" font-size="11" fill="#6a737d">⑤ 入口Bで再質問 → 社内FAQの回答</text>
-          <text x="560" y="128" font-size="10" fill="#6a737d">→ 担当者へ起票</text>
-          <text x="546" y="148" font-size="11" fill="#6a737d">⑥ 入口Aにも同じ部署が加わっている</text>
-          <text x="546" y="166" font-size="10" fill="#1a7f37">再起動なし・画面のコード変更なし</text>
+          <rect x="540" y="20" width="260" height="190" rx="14" fill="#dafbe1" stroke="#1a7f37" stroke-width="2.2"></rect>
+          <rect x="540" y="20" width="260" height="34" rx="14" fill="#1a7f37" stroke="#1a7f37"></rect>
+          <text x="556" y="42" font-size="12" fill="#ffffff"><tspan font-weight="700">場面3 見せ場</tspan> 一覧に1行足す</text>
+          <use href="#ic-list" x="556" y="64" width="52" height="52" color="#1a7f37"></use>
+          <text x="610" y="96" font-size="14" fill="#1a7f37"><tspan font-weight="700">＋1行</tspan></text>
+          <use href="#ic-mail" x="660" y="66" width="48" height="48" color="#1a7f37"></use>
+          <use href="#ic-person" x="726" y="62" width="56" height="56" color="#005a9c"></use>
+          <text x="556" y="140" font-size="11" fill="#1a1a1a">約2秒で一覧に「加わりました」</text>
+          <text x="556" y="158" font-size="11" fill="#1a1a1a">同じ質問に社内 FAQ で回答</text>
+          <text x="556" y="176" font-size="11" fill="#1a1a1a">もう一方の入口でも使える</text>
+          <text x="556" y="198" font-size="10" fill="#1a7f37"><tspan font-weight="700">再起動なし・画面のコード変更なし</tspan></text>
+          <line x1="270" y1="115" x2="286" y2="115" stroke="#005a9c" stroke-width="2" marker-end="url(#ar-blue)"></line>
+          <line x1="520" y1="115" x2="536" y2="115" stroke="#005a9c" stroke-width="2" marker-end="url(#ar-blue)"></line>
         </svg>
-        <figcaption>図4-1-1: デモの3つの場面と時間配分</figcaption>
+        <figcaption>図4-1-1: デモの3つの場面</figcaption>
       </figure>
 
       <h3>4-2. 場面1: 1つの入口から2つの部署を使う</h3>
@@ -1674,11 +1896,14 @@
 
     <!-- ===== 第5章 ===== -->
     <div class="part-divider" id="chapter-5">
-      <h2>5. 仕組みの深掘り(9分)</h2>
+      <h2>5. 仕組みをのぞいてみる</h2>
     </div>
 
     <section id="sec-5">
-      <p class="lead"><strong>この章で伝えること:</strong> デモの裏では、公開された規格どおりのイベントとメッセージが流れている。安全の境界は iframe とツールの見え方で引かれている。つなぎ目には1か所、注意点があった。</p>
+      <div class="bg-box">
+        <strong class="box-title">ひとことで</strong>
+        <p>デモの裏では、公開された規格どおりのイベントとメッセージが流れている。安全の境界は iframe とツールの見え方で引かれている。つなぎ目には1か所、注意点があった。</p>
+      </div>
 
       <h3>5-1. AG-UI: 画面とエージェントの間で流れているもの</h3>
       <p>AG-UI は「画面が1回依頼を送ると、エージェントから型の決まったイベントが順番に流れてくる」という規格です<a class="cite-ref" href="https://docs.ag-ui.com/" target="_blank" rel="noopener noreferrer">[1]</a>。HTTP の場合、画面は依頼を JSON で POST し、応答は SSE(Server-Sent Events: サーバーから画面へ、1本の HTTP 応答で少しずつデータを送り続ける仕組み)で受け取ります<a class="cite-ref" href="https://docs.ag-ui.com/spec/1.0/basic/transports" target="_blank" rel="noopener noreferrer">[4]</a>。</p>
@@ -1995,6 +2220,7 @@ data: {"type":"RUN_FINISHED","threadId":"thread-demo","runId":"run-1"}</code></p
           <text x="544" y="236" font-size="11" fill="#1a1a1a">埋め込み元を確認</text>
           <text x="544" y="252" font-size="10" fill="#6a737d">frame-ancestors で許可した画面だけ</text>
           <line x1="500" y1="196" x2="526" y2="196" stroke="#8250df" stroke-width="1.8" marker-end="url(#ar-purple)"></line>
+                  <use href="#ic-shield" x="730" y="26" width="56" height="56" color="#cf222e"></use>
         </svg>
         <figcaption>図5-3-2: 画面部品の信頼の境界</figcaption>
       </figure>
@@ -2140,6 +2366,7 @@ def create_chat_client() -&gt; OpenAIChatCompletionClient:
           <text x="34" y="272" font-size="12" fill="#cf222e"><tspan font-weight="700">別の入口: 画面部品からの要求</tspan></text>
           <text x="34" y="292" font-size="11" fill="#1a1a1a">forwardedProps.__proxiedMCPRequest に {serverId, method, params} を入れた依頼は、エージェントへ送らず部署へ直接回す</text>
           <text x="34" y="308" font-size="10" fill="#6a737d">通す操作は tools/call・resources/read・notifications/message・ping だけ。結果は RUN_FINISHED の result に入れて返す</text>
+                  <use href="#ic-robot" x="760" y="186" width="40" height="40" color="#1a7f37"></use>
         </svg>
         <figcaption>図5-5-1: 中継部品の処理の流れ</figcaption>
       </figure>
@@ -2206,11 +2433,14 @@ const { messages, sendMessage, isLoading, error } = useChat({
 
     <!-- ===== 第6章 ===== -->
     <div class="part-divider" id="chapter-6">
-      <h2>6. 部署(機能)の作り方(1分)</h2>
+      <h2>6. 部署(機能)の作り方</h2>
     </div>
 
     <section id="sec-6">
-      <p class="lead"><strong>この章で伝えること:</strong> 各チームが書くのは MCP サーバー1つ(ツールの定義と画面部品)。画面・中継サーバー・エージェントには触らない。</p>
+      <div class="bg-box">
+        <strong class="box-title">ひとことで</strong>
+        <p>各チームが書くのは MCP サーバー1つ(ツールの定義と画面部品)。画面・中継サーバー・エージェントには触らない。</p>
+      </div>
 
       <h3>6-1. 会議室予約の部署のコード</h3>
       <p>会議室予約の部署は、サーバー86行・画面部品54行です。中心は、AI が呼ぶ検索ツールと、ボタンだけが呼ぶ予約ツールの2つの登録です。</p>
@@ -2290,41 +2520,50 @@ void app.connect();   // ui/initialize からのやり取りを始める</code><
 
       <h3>6-2. 新しい部署を開くまでの手順</h3>
       <figure class="diagram" aria-label="新しい部署を開く手順と担当">
-        <svg viewBox="0 0 820 200" role="img">
-          <rect x="20" y="20" width="600" height="160" rx="12" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"></rect>
-          <text x="36" y="42" font-size="12" fill="#1a7f37"><tspan font-weight="700">業務のチームがすること</tspan></text>
-          <rect x="36" y="56" width="134" height="104" rx="8" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="48" y="78" font-size="12" fill="#1a1a1a"><tspan font-weight="700">1 ツールを決める</tspan></text>
-          <text x="48" y="98" font-size="10" fill="#6a737d">AI が呼ぶもの</text>
-          <text x="48" y="112" font-size="10" fill="#6a737d">人が押すもの</text>
-          <text x="48" y="126" font-size="10" fill="#6a737d">に分ける</text>
-          <rect x="182" y="56" width="134" height="104" rx="8" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="194" y="78" font-size="12" fill="#1a1a1a"><tspan font-weight="700">2 説明文を書く</tspan></text>
-          <text x="194" y="98" font-size="10" fill="#6a737d">受付係が読む</text>
-          <text x="194" y="112" font-size="10" fill="#6a737d">業務説明書</text>
-          <text x="194" y="126" font-size="10" fill="#6a737d">(取り次ぎ精度)</text>
-          <rect x="328" y="56" width="134" height="104" rx="8" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="340" y="78" font-size="12" fill="#1a1a1a"><tspan font-weight="700">3 画面部品</tspan></text>
-          <text x="340" y="98" font-size="10" fill="#6a737d">必要なときだけ</text>
-          <text x="340" y="112" font-size="10" fill="#6a737d">HTML + App クラス</text>
-          <text x="340" y="126" font-size="10" fill="#6a737d">通信先は申告</text>
-          <rect x="474" y="56" width="134" height="104" rx="8" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="486" y="78" font-size="12" fill="#1a1a1a"><tspan font-weight="700">4 業務連携</tspan></text>
-          <text x="486" y="98" font-size="10" fill="#6a737d">既存の業務システム</text>
-          <text x="486" y="112" font-size="10" fill="#6a737d">への接続は</text>
-          <text x="486" y="126" font-size="10" fill="#6a737d">チームの持ち物</text>
-          <line x1="170" y1="108" x2="180" y2="108" stroke="#1a7f37" stroke-width="1.5" marker-end="url(#ar-green)"></line>
-          <line x1="316" y1="108" x2="326" y2="108" stroke="#1a7f37" stroke-width="1.5" marker-end="url(#ar-green)"></line>
-          <line x1="462" y1="108" x2="472" y2="108" stroke="#1a7f37" stroke-width="1.5" marker-end="url(#ar-green)"></line>
+        <svg viewBox="0 0 820 230" role="img">
+          <rect x="20" y="20" width="610" height="190" rx="14" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.6"></rect>
+          <text x="36" y="44" font-size="12" fill="#1a7f37"><tspan font-weight="700">業務のチームがすること</tspan></text>
+          <!-- 1 -->
+          <rect x="36" y="56" width="136" height="140" rx="10" fill="#ffffff" stroke="#1a7f37"></rect>
+          <use href="#ic-toolbox" x="78" y="62" width="52" height="52" color="#1a7f37"></use>
+          <text x="104" y="132" font-size="12" text-anchor="middle" fill="#1a1a1a"><tspan font-weight="700">1 道具を決める</tspan></text>
+          <text x="104" y="152" font-size="10" text-anchor="middle" fill="#6a737d">AI が使う道具と</text>
+          <text x="104" y="166" font-size="10" text-anchor="middle" fill="#6a737d">人が押すボタンに</text>
+          <text x="104" y="180" font-size="10" text-anchor="middle" fill="#6a737d">分ける</text>
+          <!-- 2 -->
+          <rect x="184" y="56" width="136" height="140" rx="10" fill="#ffffff" stroke="#1a7f37"></rect>
+          <use href="#ic-bulb" x="226" y="62" width="52" height="52" color="#9a6700"></use>
+          <text x="252" y="132" font-size="12" text-anchor="middle" fill="#1a1a1a"><tspan font-weight="700">2 説明を書く</tspan></text>
+          <text x="252" y="152" font-size="10" text-anchor="middle" fill="#6a737d">受付係が読む</text>
+          <text x="252" y="166" font-size="10" text-anchor="middle" fill="#6a737d">業務説明書</text>
+          <text x="252" y="180" font-size="10" text-anchor="middle" fill="#6a737d">(取り次ぎの精度)</text>
+          <!-- 3 -->
+          <rect x="332" y="56" width="136" height="140" rx="10" fill="#ffffff" stroke="#1a7f37"></rect>
+          <use href="#ic-form" x="374" y="62" width="52" height="52" color="#1a7f37"></use>
+          <text x="400" y="132" font-size="12" text-anchor="middle" fill="#1a1a1a"><tspan font-weight="700">3 申込用紙</tspan></text>
+          <text x="400" y="152" font-size="10" text-anchor="middle" fill="#6a737d">必要なときだけ</text>
+          <text x="400" y="166" font-size="10" text-anchor="middle" fill="#6a737d">HTML の画面部品</text>
+          <text x="400" y="180" font-size="10" text-anchor="middle" fill="#6a737d">通信先は申告する</text>
+          <!-- 4 -->
+          <rect x="480" y="56" width="136" height="140" rx="10" fill="#ffffff" stroke="#1a7f37"></rect>
+          <use href="#ic-gear" x="522" y="62" width="52" height="52" color="#bc4c00"></use>
+          <text x="548" y="132" font-size="12" text-anchor="middle" fill="#1a1a1a"><tspan font-weight="700">4 業務につなぐ</tspan></text>
+          <text x="548" y="152" font-size="10" text-anchor="middle" fill="#6a737d">既存の業務システム</text>
+          <text x="548" y="166" font-size="10" text-anchor="middle" fill="#6a737d">への接続は</text>
+          <text x="548" y="180" font-size="10" text-anchor="middle" fill="#6a737d">チームの持ち物</text>
+          <line x1="172" y1="126" x2="182" y2="126" stroke="#1a7f37" stroke-width="2" marker-end="url(#ar-green)"></line>
+          <line x1="320" y1="126" x2="330" y2="126" stroke="#1a7f37" stroke-width="2" marker-end="url(#ar-green)"></line>
+          <line x1="468" y1="126" x2="478" y2="126" stroke="#1a7f37" stroke-width="2" marker-end="url(#ar-green)"></line>
           <!-- 共通基盤 -->
-          <rect x="640" y="20" width="160" height="160" rx="12" fill="#fbefff" stroke="#8250df" stroke-width="1.5"></rect>
-          <text x="654" y="42" font-size="12" fill="#8250df"><tspan font-weight="700">共通基盤がすること</tspan></text>
-          <rect x="654" y="56" width="132" height="104" rx="8" fill="#ffffff" stroke="#8250df"></rect>
-          <text x="666" y="78" font-size="12" fill="#1a1a1a"><tspan font-weight="700">5 一覧に1行</tspan></text>
-          <text x="666" y="98" font-size="10" fill="#6a737d">審査して登録</text>
-          <text x="666" y="112" font-size="10" fill="#6a737d">(運用の決めごと)</text>
-          <text x="666" y="140" font-size="10" fill="#1a7f37">全アプリで使える</text>
-          <line x1="608" y1="108" x2="650" y2="108" stroke="#8250df" stroke-width="1.8" marker-end="url(#ar-purple)"></line>
+          <rect x="650" y="20" width="150" height="190" rx="14" fill="#fbefff" stroke="#8250df" stroke-width="1.6"></rect>
+          <text x="664" y="44" font-size="12" fill="#8250df"><tspan font-weight="700">受付がすること</tspan></text>
+          <rect x="664" y="56" width="122" height="140" rx="10" fill="#ffffff" stroke="#8250df"></rect>
+          <use href="#ic-list" x="699" y="62" width="52" height="52" color="#8250df"></use>
+          <text x="725" y="132" font-size="12" text-anchor="middle" fill="#1a1a1a"><tspan font-weight="700">5 一覧に1行</tspan></text>
+          <text x="725" y="152" font-size="10" text-anchor="middle" fill="#6a737d">確かめてから</text>
+          <text x="725" y="166" font-size="10" text-anchor="middle" fill="#6a737d">登録する</text>
+          <text x="725" y="186" font-size="10" text-anchor="middle" fill="#1a7f37">全アプリで使える</text>
+          <line x1="616" y1="126" x2="660" y2="126" stroke="#8250df" stroke-width="2.2" marker-end="url(#ar-purple)"></line>
         </svg>
         <figcaption>図6-2-1: 新しい部署を開く手順と担当</figcaption>
       </figure>
@@ -2346,11 +2585,14 @@ void app.connect();   // ui/initialize からのやり取りを始める</code><
 
     <!-- ===== 第7章 ===== -->
     <div class="part-divider" id="chapter-7">
-      <h2>7. 設計判断と代替案(1分)</h2>
+      <h2>7. ほかの選択肢と、この形を選んだ理由</h2>
     </div>
 
     <section id="sec-7">
-      <p class="lead"><strong>この章で伝えること:</strong> 「MAF を受付係に使い、画面部品も出したい」という条件では、公式の中継部品を挟む今の構成が素直。条件が変われば別の選択肢もある。</p>
+      <div class="bg-box">
+        <strong class="box-title">ひとことで</strong>
+        <p>「MAF を受付係に使い、画面部品も出したい」という条件では、公式の中継部品を挟む今の構成が素直。条件が変われば別の選択肢もある。</p>
+      </div>
 
       <h3>7-1. ほかの組み合わせとの比較</h3>
       <div class="table-block"><div class="table-scroll"><table>
@@ -2386,53 +2628,62 @@ void app.connect();   // ui/initialize からのやり取りを始める</code><
 
     <!-- ===== 第8章 ===== -->
     <div class="part-divider" id="chapter-8">
-      <h2>8. 本番化に向けた論点(2分)</h2>
+      <h2>8. 社内で使うには</h2>
     </div>
 
     <section id="sec-8">
-      <p class="lead"><strong>この章で伝えること:</strong> 技術は手元で動いた。社内で使うには、置き場所・認証・部署の審査・規格の変化への備えを決める必要がある。どれもまだ決まっていない。</p>
+      <div class="bg-box">
+        <strong class="box-title">ひとことで</strong>
+        <p>技術は手元で動いた。社内で使うには、置き場所・認証・部署の審査・規格の変化への備えを決める必要がある。どれもまだ決まっていない。</p>
+      </div>
 
       <h3>8-1. 決める必要があること</h3>
       <figure class="diagram" aria-label="本番構成で決めること">
         <svg viewBox="0 0 820 300" role="img">
-          <!-- 利用者 -->
-          <rect x="20" y="110" width="120" height="70" rx="10" fill="#ddf4ff" stroke="#005a9c"></rect>
-          <text x="80" y="140" font-size="12" text-anchor="middle" fill="#005a9c"><tspan font-weight="700">利用者</tspan></text>
-          <text x="80" y="158" font-size="10" text-anchor="middle" fill="#6a737d">各アプリの画面</text>
-          <!-- 共通基盤 -->
-          <rect x="190" y="40" width="330" height="220" rx="12" fill="#fbefff" stroke="#8250df" stroke-width="1.5" stroke-dasharray="6 4"></rect>
-          <text x="206" y="62" font-size="12" fill="#8250df"><tspan font-weight="700">共通の受付 (社内のどこに置くか)</tspan></text>
-          <rect x="206" y="76" width="140" height="50" rx="6" fill="#ffffff" stroke="#8250df"></rect>
-          <text x="276" y="98" font-size="11" text-anchor="middle" fill="#1a1a1a">中継サーバー</text>
-          <text x="276" y="114" font-size="10" text-anchor="middle" fill="#6a737d">関所・部署一覧</text>
-          <rect x="364" y="76" width="140" height="50" rx="6" fill="#ffffff" stroke="#8250df"></rect>
-          <text x="434" y="98" font-size="11" text-anchor="middle" fill="#1a1a1a">エージェント</text>
-          <text x="434" y="114" font-size="10" text-anchor="middle" fill="#6a737d">MAF</text>
-          <rect x="206" y="140" width="298" height="40" rx="6" fill="#ffffff" stroke="#8250df"></rect>
-          <text x="355" y="165" font-size="11" text-anchor="middle" fill="#1a1a1a">記録・監視 (誰が・どの部署を・いつ使ったか)</text>
-          <rect x="206" y="194" width="298" height="50" rx="6" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="355" y="216" font-size="11" text-anchor="middle" fill="#1a1a1a">社内 LLM ゲートウェイ</text>
-          <text x="355" y="232" font-size="10" text-anchor="middle" fill="#6a737d">利用量・費用の見える化</text>
-          <!-- 部署 -->
-          <rect x="590" y="40" width="210" height="220" rx="12" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="6 4"></rect>
-          <text x="606" y="62" font-size="12" fill="#1a7f37"><tspan font-weight="700">各チームの部署</tspan></text>
-          <rect x="606" y="76" width="178" height="40" rx="6" fill="#ffffff" stroke="#1a7f37"></rect>
-          <text x="695" y="100" font-size="11" text-anchor="middle" fill="#1a1a1a">MCP サーバー</text>
-          <rect x="606" y="130" width="178" height="56" rx="6" fill="#fff1e5" stroke="#bc4c00"></rect>
-          <text x="695" y="152" font-size="11" text-anchor="middle" fill="#1a1a1a">業務システム</text>
-          <text x="695" y="170" font-size="10" text-anchor="middle" fill="#6a737d">利用者の権限で操作する</text>
-          <!-- 論点の番号 -->
-          <line x1="140" y1="145" x2="186" y2="110" stroke="#005a9c" stroke-width="1.8" marker-end="url(#ar-blue)"></line>
-          <line x1="504" y1="101" x2="602" y2="96" stroke="#1a7f37" stroke-width="1.8" marker-end="url(#ar-green)"></line>
-          <circle cx="162" cy="112" r="11" fill="#cf222e"></circle><text x="162" y="116" font-size="11" text-anchor="middle" fill="#ffffff">1</text>
-          <circle cx="552" cy="84" r="11" fill="#cf222e"></circle><text x="552" y="88" font-size="11" text-anchor="middle" fill="#ffffff">1</text>
-          <circle cx="190" cy="40" r="11" fill="#cf222e"></circle><text x="190" y="44" font-size="11" text-anchor="middle" fill="#ffffff">2</text>
-          <circle cx="590" cy="40" r="11" fill="#cf222e"></circle><text x="590" y="44" font-size="11" text-anchor="middle" fill="#ffffff">3</text>
-          <circle cx="520" cy="160" r="11" fill="#cf222e"></circle><text x="520" y="164" font-size="11" text-anchor="middle" fill="#ffffff">4</text>
-          <circle cx="520" cy="219" r="11" fill="#cf222e"></circle><text x="520" y="223" font-size="11" text-anchor="middle" fill="#ffffff">6</text>
-          <text x="20" y="290" font-size="11" fill="#cf222e">赤い番号は表8-1-1の論点 (5 の規格の変化は全体にかかる)</text>
+          <!-- 1 認証 -->
+          <rect x="20" y="20" width="250" height="122" rx="14" fill="#ffffff" stroke="#cf222e" stroke-width="1.6"></rect>
+          <use href="#ic-key" x="32" y="36" width="56" height="56" color="#cf222e"></use>
+          <text x="98" y="52" font-size="12" fill="#cf222e"><tspan font-weight="700">1 だれが使っている?</tspan></text>
+          <text x="98" y="72" font-size="11" fill="#1a1a1a">認証と、利用者の権限を</text>
+          <text x="98" y="88" font-size="11" fill="#1a1a1a">部署まで渡す方法</text>
+          <text x="34" y="124" font-size="10" fill="#6a737d">デモ: 認証なし (手元の PC だけ)</text>
+          <!-- 2 置き場所 -->
+          <rect x="285" y="20" width="250" height="122" rx="14" fill="#ffffff" stroke="#cf222e" stroke-width="1.6"></rect>
+          <use href="#ic-building" x="297" y="36" width="56" height="56" color="#cf222e"></use>
+          <text x="363" y="52" font-size="12" fill="#cf222e"><tspan font-weight="700">2 どこに置く? だれが見る?</tspan></text>
+          <text x="363" y="72" font-size="11" fill="#1a1a1a">受付の置き場所と</text>
+          <text x="363" y="88" font-size="11" fill="#1a1a1a">運用の担当</text>
+          <text x="299" y="124" font-size="10" fill="#6a737d">デモ: 手元の PC で6プロセス</text>
+          <!-- 3 審査 -->
+          <rect x="550" y="20" width="250" height="122" rx="14" fill="#ffffff" stroke="#cf222e" stroke-width="1.6"></rect>
+          <use href="#ic-search" x="562" y="36" width="56" height="56" color="#cf222e"></use>
+          <text x="628" y="52" font-size="12" fill="#cf222e"><tspan font-weight="700">3 どの部署を載せる?</tspan></text>
+          <text x="628" y="72" font-size="11" fill="#1a1a1a">一覧に載せる前の審査</text>
+          <text x="628" y="88" font-size="11" fill="#1a1a1a">(説明文・通信先・データ)</text>
+          <text x="564" y="124" font-size="10" fill="#6a737d">デモ: 自分で書いた3部署だけ</text>
+          <!-- 4 記録 -->
+          <rect x="20" y="158" width="250" height="122" rx="14" fill="#ffffff" stroke="#cf222e" stroke-width="1.6"></rect>
+          <use href="#ic-chart" x="32" y="174" width="56" height="56" color="#cf222e"></use>
+          <text x="98" y="190" font-size="12" fill="#cf222e"><tspan font-weight="700">4 何が起きた?</tspan></text>
+          <text x="98" y="210" font-size="11" fill="#1a1a1a">だれが・どの部署を・いつ</text>
+          <text x="98" y="226" font-size="11" fill="#1a1a1a">使ったかの記録と監視</text>
+          <text x="34" y="262" font-size="10" fill="#6a737d">デモ: エラー時の照合 ID だけ</text>
+          <!-- 5 変化 -->
+          <rect x="285" y="158" width="250" height="122" rx="14" fill="#ffffff" stroke="#cf222e" stroke-width="1.6"></rect>
+          <use href="#ic-refresh" x="297" y="174" width="56" height="56" color="#cf222e"></use>
+          <text x="363" y="190" font-size="12" fill="#cf222e"><tspan font-weight="700">5 規格が変わったら?</tspan></text>
+          <text x="363" y="210" font-size="11" fill="#1a1a1a">MCP・AG-UI の改訂と</text>
+          <text x="363" y="226" font-size="11" fill="#1a1a1a">部品の更新への追従</text>
+          <text x="299" y="262" font-size="10" fill="#6a737d">デモ: MCP 2025-11-25、中継部品 0.1.3</text>
+          <!-- 6 費用 -->
+          <rect x="550" y="158" width="250" height="122" rx="14" fill="#ffffff" stroke="#cf222e" stroke-width="1.6"></rect>
+          <use href="#ic-coin" x="562" y="174" width="56" height="56" color="#cf222e"></use>
+          <text x="628" y="190" font-size="12" fill="#cf222e"><tspan font-weight="700">6 いくらかかる?</tspan></text>
+          <text x="628" y="210" font-size="11" fill="#1a1a1a">LLM の接続先と</text>
+          <text x="628" y="226" font-size="11" fill="#1a1a1a">利用量・費用の見方</text>
+          <text x="564" y="262" font-size="10" fill="#6a737d">デモ: 試験環境 (Foundry)</text>
         </svg>
-        <figcaption>図8-1-1: 本番構成と論点の位置</figcaption>
+        <figcaption>図8-1-1: 社内で使うために決めること</figcaption>
       </figure>
 
       <div class="table-block"><div class="table-scroll"><table>
@@ -2456,51 +2707,54 @@ void app.connect();   // ui/initialize からのやり取りを始める</code><
 
     <!-- ===== 第9章 ===== -->
     <div class="part-divider" id="chapter-9">
-      <h2>9. これからと、お願い(1分)</h2>
+      <h2>9. これからと、お願い</h2>
     </div>
 
     <section id="sec-9">
-      <p class="lead"><strong>この章で伝えること:</strong> まず1〜2部署と1つのアプリで小さく試したい。困りごとと、一緒に試す仲間を募集している。</p>
+      <div class="bg-box">
+        <strong class="box-title">ひとことで</strong>
+        <p>まず1〜2部署と1つのアプリで小さく試したい。困りごとと、一緒に試す仲間を募集している。</p>
+      </div>
 
       <h3>9-1. 小さく試して広げる流れ (案)</h3>
       <figure class="diagram" aria-label="段階的に広げる流れ">
-        <svg viewBox="0 0 820 220" role="img">
-          <line x1="30" y1="190" x2="790" y2="190" stroke="#d1d9e0" stroke-width="2" marker-end="url(#ar-gray)"></line>
+        <svg viewBox="0 0 820 280" role="img">
+          <!-- 階段 -->
+          <path d="M 20 250 H 210 V 200 H 410 V 150 H 610 V 100 H 800" fill="none" stroke="#d1d9e0" stroke-width="6" stroke-linejoin="round"></path>
           <!-- 段階0 -->
-          <rect x="30" y="30" width="170" height="140" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"></rect>
-          <text x="46" y="54" font-size="12" fill="#1a7f37"><tspan font-weight="700">段階0 (今日)</tspan></text>
-          <text x="46" y="78" font-size="11" fill="#1a1a1a">手元で動くデモ</text>
-          <text x="46" y="98" font-size="10" fill="#6a737d">模擬の3部署</text>
-          <text x="46" y="114" font-size="10" fill="#6a737d">2つの入口</text>
-          <text x="46" y="130" font-size="10" fill="#6a737d">認証なし</text>
-          <text x="46" y="156" font-size="10" fill="#1a7f37">済</text>
+          <use href="#ic-sprout" x="70" y="186" width="56" height="56" color="#1a7f37"></use>
+          <text x="30" y="40" font-size="12" fill="#1a7f37"><tspan font-weight="700">段階0 (今日)</tspan></text>
+          <text x="30" y="60" font-size="11" fill="#1a1a1a">手元で動くデモ</text>
+          <text x="30" y="78" font-size="10" fill="#6a737d">模擬の3部署・2つの入口</text>
+          <text x="30" y="94" font-size="10" fill="#6a737d">認証なし</text>
+          <rect x="30" y="104" width="36" height="18" rx="9" fill="#1a7f37"></rect>
+          <text x="48" y="117" font-size="10" text-anchor="middle" fill="#ffffff">済</text>
           <!-- 段階1 -->
-          <rect x="220" y="30" width="180" height="140" rx="10" fill="#ffffff" stroke="#005a9c" stroke-width="1.5"></rect>
-          <text x="236" y="54" font-size="12" fill="#005a9c"><tspan font-weight="700">段階1 PoC</tspan></text>
-          <text x="236" y="78" font-size="11" fill="#1a1a1a">本物の部署を1〜2つ</text>
-          <text x="236" y="98" font-size="10" fill="#6a737d">参加チームの業務で</text>
-          <text x="236" y="114" font-size="10" fill="#6a737d">既存アプリ1つを接続</text>
-          <text x="236" y="130" font-size="10" fill="#6a737d">社内 LLM ゲートウェイ</text>
-          <text x="236" y="156" font-size="10" fill="#005a9c">仲間を募集中</text>
+          <use href="#ic-hand" x="240" y="140" width="52" height="52" color="#005a9c"></use>
+          <use href="#ic-hand" x="282" y="144" width="48" height="48" color="#0969da"></use>
+          <use href="#ic-dev" x="324" y="142" width="50" height="50" color="#005a9c"></use>
+          <text x="230" y="40" font-size="12" fill="#005a9c"><tspan font-weight="700">段階1 PoC</tspan></text>
+          <text x="230" y="60" font-size="11" fill="#1a1a1a">本物の部署を1〜2つ</text>
+          <text x="230" y="78" font-size="10" fill="#6a737d">参加チームの業務で作る</text>
+          <text x="230" y="94" font-size="10" fill="#6a737d">既存アプリ1つをつなぐ</text>
+          <rect x="230" y="104" width="84" height="18" rx="9" fill="#005a9c"></rect>
+          <text x="272" y="117" font-size="10" text-anchor="middle" fill="#ffffff">仲間を募集中</text>
           <!-- 段階2 -->
-          <rect x="420" y="30" width="180" height="140" rx="10" fill="#ffffff" stroke="#8250df" stroke-width="1.5" stroke-dasharray="6 4"></rect>
-          <text x="436" y="54" font-size="12" fill="#8250df"><tspan font-weight="700">段階2 共通の受付</tspan></text>
-          <text x="436" y="78" font-size="11" fill="#1a1a1a">社内に受付を置く</text>
-          <text x="436" y="98" font-size="10" fill="#6a737d">認証・記録・審査</text>
-          <text x="436" y="114" font-size="10" fill="#6a737d">運用担当を決める</text>
-          <text x="436" y="130" font-size="10" fill="#6a737d">(8章の論点)</text>
+          <use href="#ic-building" x="440" y="94" width="52" height="52" color="#8250df"></use>
+          <use href="#ic-shield" x="490" y="98" width="46" height="46" color="#8250df"></use>
+          <use href="#ic-robot" x="534" y="94" width="50" height="50" color="#8250df"></use>
+          <text x="430" y="40" font-size="12" fill="#8250df"><tspan font-weight="700">段階2 社内に受付を置く</tspan></text>
+          <text x="430" y="60" font-size="11" fill="#1a1a1a">認証・記録・審査をそろえる</text>
+          <text x="430" y="78" font-size="10" fill="#6a737d">運用の担当を決める (8章)</text>
           <!-- 段階3 -->
-          <rect x="620" y="30" width="170" height="140" rx="10" fill="#ffffff" stroke="#bc4c00" stroke-width="1.5" stroke-dasharray="6 4"></rect>
-          <text x="636" y="54" font-size="12" fill="#bc4c00"><tspan font-weight="700">段階3 広げる</tspan></text>
-          <text x="636" y="78" font-size="11" fill="#1a1a1a">入口と部署を増やす</text>
-          <text x="636" y="98" font-size="10" fill="#6a737d">公式チャットとの接続</text>
-          <text x="636" y="114" font-size="10" fill="#6a737d">を担当の方と検討</text>
-          <text x="636" y="130" font-size="10" fill="#6a737d">開発ハーネスの雛形に</text>
-          <text x="636" y="144" font-size="10" fill="#6a737d">この構成を入れる</text>
-          <line x1="200" y1="100" x2="216" y2="100" stroke="#005a9c" stroke-width="1.8" marker-end="url(#ar-blue)"></line>
-          <line x1="400" y1="100" x2="416" y2="100" stroke="#005a9c" stroke-width="1.8" marker-end="url(#ar-blue)"></line>
-          <line x1="600" y1="100" x2="616" y2="100" stroke="#005a9c" stroke-width="1.8" marker-end="url(#ar-blue)"></line>
-          <text x="410" y="210" font-size="11" text-anchor="middle" fill="#6a737d">段階1以降は案。時期と範囲は参加してくれる方と相談して決める</text>
+          <use href="#ic-screen" x="630" y="128" width="46" height="46" color="#bc4c00"></use>
+          <use href="#ic-screen" x="672" y="128" width="46" height="46" color="#bc4c00"></use>
+          <use href="#ic-screen" x="714" y="128" width="46" height="46" color="#bc4c00"></use>
+          <text x="630" y="190" font-size="12" fill="#bc4c00"><tspan font-weight="700">段階3 広げる</tspan></text>
+          <text x="630" y="210" font-size="11" fill="#1a1a1a">入口と部署を増やす</text>
+          <text x="630" y="228" font-size="10" fill="#6a737d">公式チャットとの接続を検討</text>
+          <text x="630" y="244" font-size="10" fill="#6a737d">開発ハーネスの雛形に入れる</text>
+          <text x="410" y="272" font-size="11" text-anchor="middle" fill="#6a737d">段階1から先は案。時期と範囲は、参加してくれる方と相談して決める</text>
         </svg>
         <figcaption>図9-1-1: 小さく試して広げる流れ (案)</figcaption>
       </figure>

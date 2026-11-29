@@ -85,3 +85,5 @@ gateway を `GATEWAY_DEBUG=1` 付きで起動すると、エージェントへ�
 ## デモの台本
 
 [docs/demo-script.md](docs/demo-script.md)
+
+発表資料は [docs/presentation/reception-presentation.html](docs/presentation/reception-presentation.html)、時間配分などの発表者用メモは [docs/presentation/speaker-notes.md](docs/presentation/speaker-notes.md)。
