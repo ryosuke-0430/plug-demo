@@ -9,12 +9,18 @@ import express from "express";
 import { HttpAgent, type RunAgentInput } from "@ag-ui/client";
 import { EventEncoder } from "@ag-ui/encoder";
 import { MCPAppsMiddleware } from "@ag-ui/mcp-apps-middleware";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
 const PORT = Number(process.env.GATEWAY_PORT ?? 3000);
 const AGENT_URL = process.env.AGENT_URL ?? "http://127.0.0.1:8888/";
 const CONFIG = new URL("./mcp-servers.json", import.meta.url);
 
-type ServerEntry = { serverId: string; url: string };
+/** mcp-servers.json の 1 行。label・owner は画面の表示用で、middleware には渡さない。 */
+type ServerEntry = { serverId: string; url: string; label?: string; owner?: string };
+
+/** 画面のコンセント一覧に出す、挿さっているサーバーと公開ツールの状態。 */
+type PlugStatus = ServerEntry & { online: boolean; tools: { name: string; title: string; ui: boolean }[] };
 
 /** why: リクエストごとに読み直し、設定ファイルに 1 行足すだけで再起動なしにツールが増えるようにする */
 async function loadServers(): Promise<ServerEntry[]> {
@@ -28,7 +34,9 @@ app.use(express.json({ limit: "8mb" }));
 app.post("/agent", async (req, res) => {
   const input = req.body as RunAgentInput;
   const servers = await loadServers();
-  const middleware = new MCPAppsMiddleware({ mcpServers: servers.map((s) => ({ type: "http" as const, ...s })) });
+  const middleware = new MCPAppsMiddleware({
+    mcpServers: servers.map(({ serverId, url }) => ({ type: "http" as const, serverId, url })),
+  });
   const encoder = new EventEncoder({ accept: req.headers.accept });
 
   res.writeHead(200, { "content-type": encoder.getContentType(), "cache-control": "no-cache", connection: "keep-alive" });
@@ -58,8 +66,29 @@ app.get("/sandbox.html", (_req, res) => {
   res.sendFile(fileURLToPath(new URL("./sandbox.html", import.meta.url)));
 });
 
+/** サーバーに接続してツール一覧を取る。つながらなければ online: false (抜けている扱い) にする。 */
+async function inspect(entry: ServerEntry): Promise<PlugStatus> {
+  const client = new Client({ name: "plug-demo-gateway", version: "0.1.0" });
+  try {
+    await client.connect(new StreamableHTTPClientTransport(new URL(entry.url)));
+    const { tools } = await client.listTools();
+    return {
+      ...entry,
+      online: true,
+      tools: tools
+        // why: visibility が app だけのツール (確定ボタン用) はモデルに見えないので、コンセント一覧にも出さない
+        .filter((t) => (t._meta?.ui as { visibility?: string[] } | undefined)?.visibility?.includes("model") ?? true)
+        .map((t) => ({ name: t.name, title: t.title ?? t.name, ui: Boolean((t._meta?.ui as { resourceUri?: string } | undefined)?.resourceUri) })),
+    };
+  } catch {
+    return { ...entry, online: false, tools: [] };
+  } finally {
+    await client.close().catch(() => {});
+  }
+}
+
 app.get("/servers", async (_req, res) => {
-  res.json(await loadServers());
+  res.json(await Promise.all((await loadServers()).map(inspect)));
 });
 
 app.listen(PORT, "127.0.0.1", () => console.log(`[gateway] http://127.0.0.1:${PORT}/agent -> ${AGENT_URL}`));
