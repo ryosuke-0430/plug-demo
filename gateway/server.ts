@@ -92,7 +92,17 @@ app.post("/agent", async (req, res) => {
     }) as typeof agent.fetch;
   }
   const sub = middleware.run(input, agent).subscribe({
-    next: (event) => res.write(encoder.encodeSSE(event)),
+    next: (event) => {
+      // why: LLM の接続失敗などはエージェントが RUN_ERROR を通常のイベントとして返すため、ここでも照合 ID を付けて記録し、
+      // 画面へは gateway の例外と同じ固定文で流す (発表中に見るウィンドウを gateway に一本化する)
+      if (event.type === "RUN_ERROR") {
+        const errorId = randomUUID().slice(0, 8);
+        console.error(`[gateway] agent error (${errorId})`, (event as { message?: string }).message);
+        res.write(encoder.encodeSSE({ ...event, message: `エージェントの応答でエラーが起きました (${errorId})` } as never));
+        return;
+      }
+      res.write(encoder.encodeSSE(event));
+    },
     error: fail,
     complete: () => res.end(),
   });
