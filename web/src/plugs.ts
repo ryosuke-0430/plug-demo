@@ -36,7 +36,7 @@ export function usePlugs(): { plugs: Plug[]; fresh: Set<string> } {
           for (const id of ids) {
             if (known.current.has(id)) continue;
             setFresh((s) => new Set(s).add(id));
-            setTimeout(() => setFresh((s) => { const n = new Set(s); n.delete(id); return n; }), NEW_MS);
+            unmarkAfterSeen(() => setFresh((s) => { const n = new Set(s); n.delete(id); return n; }));
           }
         }
         known.current = ids;
@@ -51,6 +51,23 @@ export function usePlugs(): { plugs: Plug[]; fresh: Set<string> } {
   }, []);
 
   return { plugs, fresh };
+}
+
+/**
+ * why: 発表者が別タブで操作している間に強調が消えないよう、タブが表示されてから NEW_MS 後に外す。
+ * 背景タブで検知した場合は、表示に切り替わった時点から数える。
+ */
+function unmarkAfterSeen(unmark: () => void): void {
+  if (document.visibilityState === "visible") {
+    setTimeout(unmark, NEW_MS);
+    return;
+  }
+  const onVisible = () => {
+    if (document.visibilityState !== "visible") return;
+    document.removeEventListener("visibilitychange", onVisible);
+    setTimeout(unmark, NEW_MS);
+  };
+  document.addEventListener("visibilitychange", onVisible);
 }
 
 /** ツール名 → 表示名 (例: draft_request → 「申請の下書き」) と、そのツールを持つサーバーの表示名。 */
