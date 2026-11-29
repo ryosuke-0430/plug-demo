@@ -12,8 +12,10 @@
 <body>
 <script>
   const HOST_ORIGIN = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/;
-  // why: 埋め込み元を確かめずに中継すると、任意のページが画面部品とやり取りできてしまう
-  const parentOrigin = document.referrer ? new URL(document.referrer).origin : "";
+  // why: 埋め込み元を確かめずに中継すると、任意のページが画面部品とやり取りできてしまう。
+  // Chromium 系は ancestorOrigins を優先し、ホストが no-referrer でも埋め込み元を取れるようにする
+  const parentOrigin =
+    (location.ancestorOrigins && location.ancestorOrigins[0]) || (document.referrer ? new URL(document.referrer).origin : "");
   const SAFE_SOURCE = /^[a-z0-9.*:/-]+$/i;
 
   /** MCP Apps の csp 宣言 (connectDomains など) から、内側の iframe に課す CSP を組み立てる。既定は外部通信なし。 */
@@ -38,11 +40,15 @@
 
   function withCsp(html, csp) {
     const meta = `<meta http-equiv="Content-Security-Policy" content="${buildCsp(csp)}">`;
-    // why: CSP の meta は、どの script・style よりも前にないと効かない
-    return /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, (m) => m + meta) : meta + html;
+    // why: meta の CSP はパーサーが到達した時点から効くため、<head> を探さず文書の先頭に置く。
+    // doctype より前に置くと標準モードが崩れるので、doctype があればその直後にする
+    const doctype = /^\s*<!doctype[^>]*>/i.exec(html);
+    return doctype ? doctype[0] + meta + html.slice(doctype[0].length) : meta + html;
   }
 
-  if (HOST_ORIGIN.test(parentOrigin)) {
+  if (!HOST_ORIGIN.test(parentOrigin)) {
+    console.warn("[sandbox] 埋め込み元を確認できない、または許可していないオリジンのため中継しません:", parentOrigin || "(不明)");
+  } else {
     let inner = null;
     window.addEventListener("message", (e) => {
       const msg = e.data;
