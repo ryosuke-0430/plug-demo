@@ -1,0 +1,129 @@
+
+    <!-- ===== 付録 ===== -->
+    <div class="part-divider" id="chapter-a" data-toc-label="付録">
+      <h2>付録: 用語・想定問答・デモの構成</h2>
+    </div>
+
+    <section id="sec-a">
+      <h3>A-1. 用語</h3>
+      <div class="table-block"><div class="table-scroll"><table>
+        <caption>表A-1-1: 用語</caption>
+        <thead><tr><th>用語</th><th>意味</th></tr></thead>
+        <tbody>
+          <tr><td>エージェント</td><td>LLM に考えさせ、必要に応じてツールを呼びながら依頼をこなすプログラム。今回の受付係</td></tr>
+          <tr><td>ツール</td><td>エージェントが呼べる関数。名前・説明・引数の形を持つ。LLM は説明を読んで使うかどうかを決める</td></tr>
+          <tr><td>MAF</td><td>Microsoft Agent Framework。Semantic Kernel と AutoGen の後継となる、Microsoft のエージェント開発基盤</td></tr>
+          <tr><td>AG-UI</td><td>Agent-User Interaction Protocol。画面とエージェントの間の通信規格。依頼1回に対してイベントの列を返す</td></tr>
+          <tr><td>MCP</td><td>Model Context Protocol。エージェントにツールやデータを渡すための規格</td></tr>
+          <tr><td>MCP Apps</td><td>MCP の公式拡張。ツールが画面部品 (HTML) を配れるようにする</td></tr>
+          <tr><td>A2A</td><td>Agent2Agent。エージェントどうしが仕事を頼み合うための規格。今回は範囲外</td></tr>
+          <tr><td>SSE</td><td>Server-Sent Events。1本の HTTP 応答で、サーバーから画面へ少しずつデータを送り続ける仕組み</td></tr>
+          <tr><td>JSON-RPC 2.0</td><td>要求・応答・通知を JSON で表す決まり。MCP と MCP Apps の画面部品の通信で使う</td></tr>
+          <tr><td>iframe / サンドボックス</td><td>画面の中に別の画面を埋め込む仕組みと、その中でできることを制限する設定</td></tr>
+          <tr><td>オリジン</td><td>「スキーム + ホスト名 + ポート」の組。ブラウザはオリジンが違う画面どうしの読み書きを制限する</td></tr>
+          <tr><td>CSP</td><td>Content Security Policy。画面がどこと通信し、どこから部品を読み込んでよいかをブラウザに指示する仕組み</td></tr>
+          <tr><td>PoC</td><td>Proof of Concept。本格導入の前に、小さく作って効果と課題を確かめること</td></tr>
+        </tbody>
+      </table></div></div>
+
+      <h3>A-2. 想定問答</h3>
+      <details>
+        <summary>Q. 各アプリで関数ツール (function calling) を書くのと何が違うのか</summary>
+        <div class="details-body">
+          <p>関数ツールは、そのアプリのコードの中に書きます。別のアプリで同じ機能を使うには、コードを写すか作り直すことになります(困りごと A・B)。MCP の部署にすると、機能は1か所で動き、どのアプリの受付からも同じものを呼べます。画面部品も一緒に配れるので、フォームや一覧の画面もアプリごとに作らずに済みます。</p>
+          <p>一方、そのアプリだけで使う小さな機能なら、関数ツールのほうが簡単です。全部を部署にする必要はありません(表7-1-1)。</p>
+        </div>
+      </details>
+      <details>
+        <summary>Q. Copilot Studio や既製の AI 製品ではだめなのか</summary>
+        <div class="details-body">
+          <p>この発表は、既製品と比べてどちらが良いかを決めるものではありません。今回の形の特徴は、受付・入口・部署をすべて公開された規格でつないでいることです。MCP には多くの AI 製品が対応しており、MCP Apps も Claude・ChatGPT・VS Code などが対応しています<a class="cite-ref" href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/" target="_blank" rel="noopener noreferrer">[10]</a>。社内で MCP の部署を作っておけば、将来ほかの製品から使う道も残ります。製品の選定は別の場で検討する前提です。</p>
+        </div>
+      </details>
+      <details>
+        <summary>Q. AI が勝手に申請や予約をしてしまわないか</summary>
+        <div class="details-body">
+          <p>デモでは、確定のツールを <code>visibility: ["app"]</code> にしています。このツールは AI のツール一覧に載らないため、AI は呼べません。中継部品も、AI に渡すツールからこれを除いています(5-5節の②)。AI ができるのは下書きと検索までで、確定は利用者が画面部品のボタンを押したときだけです。</p>
+          <p>ただし、これは「部署がこの印を正しく付ける」ことが前提です。部署の審査で確かめる項目に入れる必要があります(8章の論点3)。</p>
+        </div>
+      </details>
+      <details>
+        <summary>Q. 他チームの画面部品に悪いコードが入っていたらどうなるか</summary>
+        <div class="details-body">
+          <p>画面部品は、オリジンを持たない内側の iframe で動き、CSP で外部への通信を禁止しています。ホストの画面の情報(会話や Cookie)には触れず、できるのは中継役を通じたツールの呼び出しとリソースの読み出しだけです。その中継も、送り先は一覧に載った部署に限られます(図5-3-2)。</p>
+          <p>それでも、画面部品が表示した内容で利用者をだますことは、技術だけでは防げません。社内で使うなら、部署を一覧に載せる前の審査が必要です。</p>
+        </div>
+      </details>
+      <details>
+        <summary>Q. 応答の速さと費用はどのくらいか</summary>
+        <div class="details-body">
+          <p>デモでは、画面部品の表示まで含めて1回の依頼が約3〜6秒でした。ツールを使う依頼では LLM を2回呼び(ツールの選択と、結果を受けた返答)、それぞれ約600〜800トークンでした。部署のツールが増えると、ツールの説明文が毎回 LLM に送られるため、入力のトークンも増えます。社内で使う前に、部署の数と利用回数を仮に置いて費用を見積もる必要があります。</p>
+        </div>
+      </details>
+      <details>
+        <summary>Q. 社内公式のチャットアプリはどうなるのか</summary>
+        <div class="details-body">
+          <p>この資料では、公式チャットアプリの中の作りを前提にしていません。「将来、入口の1つとしてつなげる候補」と考えています。つなぎ方は、担当の方と相談しながら検討します。</p>
+        </div>
+      </details>
+      <details>
+        <summary>Q. MAF でなく LangChain などでも同じことができるか</summary>
+        <div class="details-body">
+          <p>AG-UI は多くのエージェント基盤に対応しています。公式の一覧には LangChain、Google ADK、AWS Strands Agents、Mastra、CrewAI、OpenAI Agents SDK などと並んで MAF が載っています<a class="cite-ref" href="https://docs.ag-ui.com/integrations" target="_blank" rel="noopener noreferrer">[23]</a>。受付係を別の基盤で作っても、AG-UI を話せれば、入口と部署はそのまま使えます。今回 MAF を使ったのは、社内で MAF を共通基盤にする話が出ているためです。</p>
+        </div>
+      </details>
+
+      <h3>A-3. デモのリポジトリの構成</h3>
+      <div class="table-block"><div class="table-scroll"><table>
+        <caption>表A-3-1: リポジトリの構成</caption>
+        <thead><tr><th>場所</th><th>中身</th><th>言語</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap">web/</td><td>2つの入口 (社内アシスタント <code>index.html</code>、業務ポータル <code>portal.html</code>) と共通部品</td><td>TypeScript (React)</td></tr>
+          <tr><td class="nowrap">gateway/</td><td>中継サーバー、部署一覧 <code>mcp-servers.json</code>、画面部品の中継役 <code>sandbox.html</code></td><td>TypeScript (Node.js)</td></tr>
+          <tr><td class="nowrap">agent/</td><td>受付係のエージェント、LLM の接続先の切り替え</td><td>Python (MAF)</td></tr>
+          <tr><td class="nowrap">mcp-servers/</td><td>3つの部署 (approval・rooms・helpdesk) と共通の起動部品</td><td>TypeScript</td></tr>
+          <tr><td class="nowrap">scripts/</td><td>6プロセスをまとめて起動するスクリプト</td><td>PowerShell</td></tr>
+          <tr><td class="nowrap">docs/</td><td>デモの台本、この資料</td><td>Markdown・HTML</td></tr>
+        </tbody>
+      </table></div></div>
+      <p>ソースコード、起動手順、台本は GitHub で公開しています<a class="cite-ref" href="https://github.com/ryosuke-0430/plug-demo" target="_blank" rel="noopener noreferrer">[20]</a>。</p>
+    </section>
+
+    <!-- ===== 参考文献 ===== -->
+    <section class="sources-section" id="sources">
+      <h2>参考文献</h2>
+      <p class="small">参照日は2026年11月29日です。最新仕様や製品機能は変更される可能性があるため、運用時には再確認してください。</p>
+      <ol>
+        <li class="source-item" id="src-1"><span class="source-marker">1.</span><a href="https://docs.ag-ui.com/" target="_blank" rel="noopener noreferrer">AG-UI Documentation</a>。画面とエージェントをつなぐイベント方式の規格の公式ドキュメント</li>
+        <li class="source-item" id="src-2"><span class="source-marker">2.</span><a href="https://docs.ag-ui.com/concepts/events" target="_blank" rel="noopener noreferrer">AG-UI: Events</a>。イベントの系統と、開始・中身・終了の形</li>
+        <li class="source-item" id="src-3"><span class="source-marker">3.</span><a href="https://docs.ag-ui.com/spec/1.0/basic/run-input" target="_blank" rel="noopener noreferrer">AG-UI 1.0: RunAgentInput</a>。依頼の各項目の意味</li>
+        <li class="source-item" id="src-4"><span class="source-marker">4.</span><a href="https://docs.ag-ui.com/spec/1.0/basic/transports" target="_blank" rel="noopener noreferrer">AG-UI 1.0: Transports</a>。HTTP + SSE (必須) と HTTP + Protobuf (任意)</li>
+        <li class="source-item" id="src-5"><span class="source-marker">5.</span><a href="https://docs.ag-ui.com/concepts/interrupts" target="_blank" rel="noopener noreferrer">AG-UI: Interrupts</a>。人の判断を待つための中断と再開</li>
+        <li class="source-item" id="src-6"><span class="source-marker">6.</span><a href="https://docs.ag-ui.com/agentic-protocols" target="_blank" rel="noopener noreferrer">AG-UI: Agentic Protocols</a>。MCP・A2A・AG-UI を補い合う3つの規格として整理</li>
+        <li class="source-item" id="src-7"><span class="source-marker">7.</span><a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener noreferrer">MCP: Architecture overview</a>。ホスト・クライアント・サーバー、データ層と転送層、提供できるもの</li>
+        <li class="source-item" id="src-8"><span class="source-marker">8.</span><a href="https://modelcontextprotocol.io/specification/latest" target="_blank" rel="noopener noreferrer">MCP Specification (latest: 2026-07-28)</a>。最新の改訂。接続時のやり取りとセッションの廃止</li>
+        <li class="source-item" id="src-9"><span class="source-marker">9.</span><a href="https://modelcontextprotocol.io/specification/latest/basic/authorization" target="_blank" rel="noopener noreferrer">MCP: Authorization</a>。OAuth 2.1 に基づく HTTP での認可の手順</li>
+        <li class="source-item" id="src-10"><span class="source-marker">10.</span><a href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/" target="_blank" rel="noopener noreferrer">MCP Blog: MCP Apps (2026-01-26)</a>。最初の公式拡張としての公開、先行した取り組み、対応したクライアント</li>
+        <li class="source-item" id="src-11"><span class="source-marker">11.</span><a href="https://github.com/modelcontextprotocol/ext-apps/blob/main/specification/2026-01-26/apps.mdx" target="_blank" rel="noopener noreferrer">MCP Apps Specification (2026-01-26, Stable)</a>。ui:// リソース、visibility、postMessage のメッセージ、サンドボックスと CSP</li>
+        <li class="source-item" id="src-12"><span class="source-marker">12.</span><a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank" rel="noopener noreferrer">Microsoft Learn: Agent Framework overview</a>。対応言語、Semantic Kernel と AutoGen の後継、主な部品</li>
+        <li class="source-item" id="src-13"><span class="source-marker">13.</span><a href="https://learn.microsoft.com/agent-framework/integrations/ag-ui" target="_blank" rel="noopener noreferrer">Microsoft Learn: AG-UI Integration</a>。Python・.NET・Go でエージェントを AG-UI として公開する方法</li>
+        <li class="source-item" id="src-14"><span class="source-marker">14.</span><a href="https://learn.microsoft.com/agent-framework/integrations/ag-ui/mcp-apps" target="_blank" rel="noopener noreferrer">Microsoft Learn: MCP Apps</a>。TypeScript の中継部品を挟む構成と、Python 側で行わないこと</li>
+        <li class="source-item" id="src-15"><span class="source-marker">15.</span><a href="https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools" target="_blank" rel="noopener noreferrer">Microsoft Learn: Local MCP tools</a>。MAF から MCP サーバーのツールを直接使う方法</li>
+        <li class="source-item" id="src-16"><span class="source-marker">16.</span><a href="https://tanstack.com/ai/latest/docs/api/ai-client" target="_blank" rel="noopener noreferrer">TanStack AI: @tanstack/ai-client</a>。チャットのクライアント、接続方式、メッセージの部品</li>
+        <li class="source-item" id="src-17"><span class="source-marker">17.</span><a href="https://tanstack.com/ai/latest/docs/mcp/apps" target="_blank" rel="noopener noreferrer">TanStack AI: MCP Apps</a>。TanStack 自身のサーバーで MCP Apps を扱う方法</li>
+        <li class="source-item" id="src-18"><span class="source-marker">18.</span><a href="https://www.npmjs.com/package/@ag-ui/mcp-apps-middleware" target="_blank" rel="noopener noreferrer">npm: @ag-ui/mcp-apps-middleware</a>。MCP サーバーの画面部品付きツールを AG-UI へ流す中継部品</li>
+        <li class="source-item" id="src-19"><span class="source-marker">19.</span><a href="https://docs.ag-ui.com/concepts/middleware" target="_blank" rel="noopener noreferrer">AG-UI: Middleware</a>。イベントの流れに割り込む部品の考え方</li>
+        <li class="source-item" id="src-20"><span class="source-marker">20.</span><a href="https://github.com/ryosuke-0430/plug-demo" target="_blank" rel="noopener noreferrer">plug-demo</a>。今回のデモのソースコード、起動手順、台本</li>
+        <li class="source-item" id="src-21"><span class="source-marker">21.</span><a href="https://modelcontextprotocol.io/docs/2025-06-18/getting-started/intro" target="_blank" rel="noopener noreferrer">MCP: Introduction (2025-06-18 版)</a>。MCP を USB-C ポートに例えた説明 (最新版のページでは削除)</li>
+        <li class="source-item" id="src-22"><span class="source-marker">22.</span><a href="https://docs.ag-ui.com/spec/1.0/events/activity" target="_blank" rel="noopener noreferrer">AG-UI 1.0: Activity events</a>。画面に表示するためだけの材料を会話に置くイベント</li>
+        <li class="source-item" id="src-23"><span class="source-marker">23.</span><a href="https://docs.ag-ui.com/integrations" target="_blank" rel="noopener noreferrer">AG-UI: Integrations</a>。対応しているエージェント基盤の一覧</li>
+        <li class="source-item" id="src-24"><span class="source-marker">24.</span><a href="https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-version-1-0/" target="_blank" rel="noopener noreferrer">Microsoft Agent Framework Version 1.0</a>。2026年4月3日。.NET と Python で 1.0。Semantic Kernel と AutoGen の統合</li>
+        <li class="source-item" id="src-25"><span class="source-marker">25.</span><a href="https://docs.ag-ui.com/introduction" target="_blank" rel="noopener noreferrer">AG-UI: Introduction</a>。AG-UI の定義と成り立ち、主な機能</li>
+        <li class="source-item" id="src-26"><span class="source-marker">26.</span><a href="https://mcpui.dev/" target="_blank" rel="noopener noreferrer">MCP-UI</a>。MCP Apps に標準化されたコミュニティの実装と、その部品集</li>
+        <li class="source-item" id="src-27"><span class="source-marker">27.</span><a href="https://tanstack.com/blog/tanstack-ai-1-0" target="_blank" rel="noopener noreferrer">TanStack AI 1.0</a>。2026年10月の 1.0 リリース。対応する画面の枠組みと機能</li>
+        <li class="source-item" id="src-28"><span class="source-marker">28.</span><a href="https://tanstack.com/blog/ag-ui-compliance" target="_blank" rel="noopener noreferrer">TanStack AI: AG-UI compliance</a>。2026年5月。依頼の形を AG-UI の RunAgentInput にそろえた</li>
+        <li class="source-item" id="src-29"><span class="source-marker">29.</span><a href="https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Linux Foundation: Agentic AI Foundation の設立</a>。2025年12月。MCP などが寄贈された</li>
+      </ol>
+    </section>
+
+    <p class="footer-note">困りごと、部署の候補、PoC への参加希望は、発表者まで気軽に連絡してください。</p>

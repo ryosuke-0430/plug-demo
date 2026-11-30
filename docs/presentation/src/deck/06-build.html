@@ -1,0 +1,269 @@
+
+    <!-- ===== 第6章 ===== -->
+    <div class="part-divider" id="chapter-6">
+      <h2>6. 部署(機能)の作り方</h2>
+    </div>
+
+    <section id="sec-6">
+      <p>各チームが書くのは MCP サーバー1つ(ツールの定義と画面部品)です。画面・中継サーバー・エージェントには手を入れません。</p>
+
+      <h3>6-1. 会議室予約の部署のコード</h3>
+      <p>会議室予約の部署は、サーバー86行・画面部品54行です。中心は、AI が呼ぶ検索ツールと、ボタンだけが呼ぶ予約ツールの2つの登録です。</p>
+      <div class="code-wrap">
+<pre class="language-typescript"><code class="language-typescript">// mcp-servers/src/rooms/server.ts (抜粋)
+import { registerAppResource, registerAppTool, RESOURCE_MIME_TYPE }
+  from "@modelcontextprotocol/ext-apps/server";
+
+const VIEW_URI = "ui://rooms/list.html";   // この部署の申込用紙 (画面部品) の住所
+
+serveMcp("rooms", PORT, (server) =&gt; {
+  // AI が呼ぶツール: 空き会議室を探し、結果を画面部品で見せる
+  registerAppTool(server, "search_rooms", {
+    title: "空き会議室の検索",
+    description: "日時と人数から空いている会議室を探し、利用者に候補の一覧を表示する。"
+      + "予約の確定は利用者が一覧で行う。",
+    inputSchema: z.object({
+      ...slot, attendees: z.number().int().min(1).describe("参加人数"),
+    }),
+    _meta: { ui: { resourceUri: VIEW_URI } },   // 結果はこの画面部品で表示する
+  }, async (args) =&gt; {
+    // 人数が入り、時間が重なる予約のない部屋
+    const rooms = ROOMS.filter((r) =&gt; r.capacity &gt;= args.attendees
+      &amp;&amp; !bookings.some((b) =&gt; b.roomId === r.id
+        &amp;&amp; overlaps(b, args.date, args.start, args.end)));
+    const names = rooms.map((r) =&gt; r.name).join("、") || "なし";
+    return {
+      // AI が読む文章
+      content: [{ type: "text", text: `空き会議室の候補を表示しました(${names})。…` }],
+      // 画面部品が読む構造化データ
+      structuredContent: { ...args, rooms },
+    };
+  });
+
+  // ボタンだけが呼ぶツール: 予約の確定 (本人のはんこ)
+  registerAppTool(server, "book_room", {
+    title: "会議室の予約",
+    description: "空き会議室の一覧で選ばれた会議室を予約する。",
+    inputSchema: z.object({ ...slot, roomId: z.string(), title: z.string().optional() }),
+    // AI のツール一覧に出さない
+    _meta: { ui: { resourceUri: VIEW_URI, visibility: ["app"] } },
+  }, async (args) =&gt; { /* 重複を確かめて予約し、予約番号を返す */ });
+
+  // 画面部品の HTML を ui:// のリソースとして配る
+  registerAppResource(server, "空き会議室の一覧", VIEW_URI,
+    { mimeType: RESOURCE_MIME_TYPE },
+    async () =&gt; ({
+      contents: [{ uri: VIEW_URI, mimeType: RESOURCE_MIME_TYPE, text: html }],
+    }));
+});</code></pre>
+      </div>
+      <div class="code-wrap">
+<pre class="language-typescript"><code class="language-typescript">// mcp-servers/src/rooms/view.ts (抜粋・ボタンの無効化やエラー処理は省略)
+// iframe の中で動く画面部品
+import { App } from "@modelcontextprotocol/ext-apps";
+
+const app = new App({ name: "rooms-list", version: "0.1.0" });
+
+// ホストからツールの結果が届いたら一覧を描く
+app.ontoolresult = (result) =&gt; {
+  const r = result.structuredContent as SearchResult;
+  for (const room of r.rooms) list.append(card(room, r));
+};
+
+// 「予約する」が押されたら、ホスト (と中継サーバー) 経由で部署のツールを呼ぶ
+async function book(room: Room, r: SearchResult) {
+  const res = await app.callServerTool({
+    name: "book_room",
+    arguments: { roomId: room.id, date: r.date, start: r.start, end: r.end },
+  });
+  const text = res.content?.find((c) =&gt; c.type === "text");
+  status.textContent = text &amp;&amp; "text" in text ? text.text : "予約しました";
+}
+
+void app.connect();   // ui/initialize からのやり取りを始める</code></pre>
+      </div>
+
+      <h3>6-2. 新しい部署を開くまでの手順</h3>
+      <figure class="diagram" aria-label="新しい部署を開く手順と担当">
+        <svg viewBox="0 0 820 220" role="img">
+          <text x="20" y="22" font-size="12" fill="#1a1a1a"><tspan font-weight="700">業務のチームがすること</tspan></text>
+          <g font-size="12" fill="#1a1a1a">
+            <rect x="20" y="34" width="140" height="150" rx="8" fill="#ffffff" stroke="#d1d9e0"></rect>
+            <text x="34" y="60" font-size="22" fill="#8c959f">1</text>
+            <text x="34" y="88"><tspan font-weight="700">道具を決める</tspan></text>
+            <text x="34" y="110" font-size="10" fill="#6a737d">AI が呼ぶツールと、</text>
+            <text x="34" y="125" font-size="10" fill="#6a737d">人のボタンだけが</text>
+            <text x="34" y="140" font-size="10" fill="#6a737d">呼ぶツールに分ける</text>
+            <rect x="172" y="34" width="140" height="150" rx="8" fill="#ffffff" stroke="#d1d9e0"></rect>
+            <text x="186" y="60" font-size="22" fill="#8c959f">2</text>
+            <text x="186" y="88"><tspan font-weight="700">説明文を書く</tspan></text>
+            <text x="186" y="110" font-size="10" fill="#6a737d">受付係(LLM)は</text>
+            <text x="186" y="125" font-size="10" fill="#6a737d">この文を読んで</text>
+            <text x="186" y="140" font-size="10" fill="#6a737d">取り次ぎ先を選ぶ</text>
+            <rect x="324" y="34" width="140" height="150" rx="8" fill="#ffffff" stroke="#d1d9e0"></rect>
+            <text x="338" y="60" font-size="22" fill="#8c959f">3</text>
+            <text x="338" y="88"><tspan font-weight="700">画面部品を作る</tspan></text>
+            <text x="338" y="110" font-size="10" fill="#6a737d">必要なときだけ。</text>
+            <text x="338" y="125" font-size="10" fill="#6a737d">HTML 1枚。通信先は</text>
+            <text x="338" y="140" font-size="10" fill="#6a737d">CSP として申告する</text>
+            <rect x="476" y="34" width="140" height="150" rx="8" fill="#ffffff" stroke="#d1d9e0"></rect>
+            <text x="490" y="60" font-size="22" fill="#8c959f">4</text>
+            <text x="490" y="88"><tspan font-weight="700">業務につなぐ</tspan></text>
+            <text x="490" y="110" font-size="10" fill="#6a737d">既存の業務システム</text>
+            <text x="490" y="125" font-size="10" fill="#6a737d">への接続は</text>
+            <text x="490" y="140" font-size="10" fill="#6a737d">チームのコード</text>
+          </g>
+          <text x="650" y="22" font-size="12" fill="#005a9c"><tspan font-weight="700">共通基盤側ですること</tspan></text>
+          <rect x="650" y="34" width="150" height="150" rx="8" fill="#ffffff" stroke="#005a9c" stroke-width="1.6"></rect>
+          <text x="664" y="60" font-size="22" fill="#005a9c">5</text>
+          <text x="664" y="88" font-size="12" fill="#1a1a1a"><tspan font-weight="700">一覧に1行足す</tspan></text>
+          <text x="664" y="110" font-size="10" fill="#6a737d">中身を確かめてから</text>
+          <text x="664" y="125" font-size="10" fill="#6a737d">mcp-servers.json に</text>
+          <text x="664" y="140" font-size="10" fill="#6a737d">登録する</text>
+          <text x="664" y="166" font-size="10" fill="#005a9c">これで全アプリから使える</text>
+          <line x1="618" y1="109" x2="646" y2="109" stroke="#005a9c" stroke-width="2" marker-end="url(#ar-blue)"></line>
+          <text x="20" y="210" font-size="11" fill="#6a737d">5 は、4章のデモで足した1行と同じ作業</text>
+        </svg>
+        <figcaption>図6-2-1: 新しい部署を開く手順と担当</figcaption>
+      </figure>
+
+      <details>
+        <summary>補足: 取り次ぎの精度を上げるためのツール設計</summary>
+        <div class="details-body">
+          <p>受付係(LLM)は、ツールの名前・説明・引数の説明だけを見て、どのツールを使うかを決めます。デモで効果があった書き方をまとめます。</p>
+          <ul>
+            <li><strong>説明文に「何をするか」と「何をしないか」を書く</strong>: 「候補を表示する。予約の確定は利用者が一覧で行う」と書くと、AI は確定まで進めようとしなくなる。</li>
+            <li><strong>引数の形式を書く</strong>: 「日付 (YYYY-MM-DD)」「開始時刻 (HH:MM、24時間表記)」のように書くと、「明日の14時」を正しい値に直してくれる。今日の日付はエージェントの指示文で渡している。</li>
+            <li><strong>結果は2つに分けて返す</strong>: AI が読む短い文章 (<code>content</code>) と、画面部品が読む構造化データ (<code>structuredContent</code>)。AI に長い一覧を読ませずに済む。</li>
+            <li><strong>確定操作は AI に見せない</strong>: <code>visibility: ["app"]</code> にすると、AI が勝手に申請・予約することは起きない。</li>
+          </ul>
+          <p>部署が増えるほど、似た説明のツールが並んで取り次ぎを誤りやすくなります。社内で使うときは、説明文の書き方の指針と、取り次ぎが正しいかを確かめる評価の用意が必要です。</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== 第7章 ===== -->
+    <div class="part-divider" id="chapter-7">
+      <h2>7. ほかの選択肢と、この形を選んだ理由</h2>
+    </div>
+
+    <section id="sec-7">
+      <p>MAF を受付係に使い、画面部品も出したいという条件なら、公式の中継部品を挟む今の構成がいちばん手数が少なくなります。条件が変われば、別の選択肢もあります。</p>
+
+      <h3>7-1. ほかの組み合わせとの比較</h3>
+      <div class="table-block"><div class="table-scroll"><table>
+        <caption>表7-1-1: 構成の選択肢</caption>
+        <thead><tr><th>構成</th><th>受付係</th><th>画面部品 (MCP Apps)</th><th>画面の自由度</th><th>向いている場面</th></tr></thead>
+        <tbody>
+          <tr><td><strong>今回</strong>: MAF + AG-UI 公式の中継部品 + TanStack AI</td><td>MAF (Python)</td><td>出せる</td><td>高い。画面ライブラリは AG-UI を話せれば何でもよい</td><td>MAF を共通基盤にし、画面は各アプリで作る</td></tr>
+          <tr><td>MAF + CopilotKit の実行環境</td><td>MAF</td><td>出せる (MAF 公式ドキュメントの構成<a class="cite-ref" href="https://learn.microsoft.com/agent-framework/integrations/ag-ui/mcp-apps" target="_blank" rel="noopener noreferrer">[14]</a>)</td><td>CopilotKit の部品に寄る</td><td>React で、CopilotKit の UI 部品をそのまま使いたい</td></tr>
+          <tr><td>TanStack AI だけで完結</td><td>TanStack の <code>chat()</code> (TypeScript)</td><td>出せる (<code>createMcpAppBridge</code> など<a class="cite-ref" href="https://tanstack.com/ai/latest/docs/mcp/apps" target="_blank" rel="noopener noreferrer">[17]</a>)</td><td>高い</td><td>受付係も TypeScript で書く。MAF は使わない</td></tr>
+          <tr><td>MAF が直接 MCP を使う</td><td>MAF</td><td>出せない (文字の結果だけ)</td><td>高い</td><td>画面部品が要らない検索・照会の部署</td></tr>
+          <tr><td>各アプリに関数ツールを書く (今まで)</td><td>アプリごと</td><td>アプリごとに自作</td><td>高い</td><td>そのアプリだけで使う機能</td></tr>
+        </tbody>
+      </table></div></div>
+
+      <details>
+        <summary>補足: 今回の構成を選んだ理由と、残る弱点</summary>
+        <div class="details-body">
+          <p><strong>選んだ理由</strong></p>
+          <ul>
+            <li>社内では MAF を共通基盤にする話が出ており、受付係は MAF で書きたい。</li>
+            <li>MAF の公式ドキュメントが、MCP Apps には TypeScript の中継部品を挟む構成を示している。部品はすべて公開されたもので、自作は中継サーバーと画面の共通部品に限られた。</li>
+            <li>画面と中継サーバーの間は AG-UI なので、画面ライブラリを TanStack AI 以外に替えても受付係と部署はそのまま使える。</li>
+          </ul>
+          <p><strong>残る弱点</strong></p>
+          <ul>
+            <li>中継部品 (<code>@ag-ui/mcp-apps-middleware</code>) はまだ 0.1 系で、CopilotKit の実行環境での利用が前提。単独で使うと、5-5節のようなつなぎ目の注意点がある。</li>
+            <li>Python (MAF) と TypeScript (中継サーバー) の2つの実行環境を運用することになる。</li>
+            <li>中継サーバーは画面部品からの要求の関所も兼ねるため、ここに認証と記録を集める設計が必要 (8章)。</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <!-- ===== 第8章 ===== -->
+    <div class="part-divider" id="chapter-8">
+      <h2>8. 社内で使うには</h2>
+    </div>
+
+    <section id="sec-8">
+      <p>ここまでの仕組みは手元の PC で動いています。社内で使うには、置き場所・認証・部署の審査・規格の変化への備えを決める必要があり、どれもまだ決まっていません。</p>
+
+      <h3>8-1. 決める必要があること</h3>
+      <div class="table-block"><div class="table-scroll"><table>
+        <caption>表8-1-1: 本番化の論点</caption>
+        <thead><tr><th>No.</th><th>論点</th><th>デモではどうしたか</th><th>決めること</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>認証と、利用者の権限の受け渡し</td><td>認証なし (手元の PC だけ)</td><td>画面から受付、受付から部署まで「誰が使っているか」をどう渡すか。MCP の認可は OAuth 2.1 が前提<a class="cite-ref" href="https://modelcontextprotocol.io/specification/latest/basic/authorization" target="_blank" rel="noopener noreferrer">[9]</a>。社内の認証基盤とどうつなぐか</td></tr>
+          <tr><td>2</td><td>置き場所と運用担当</td><td>手元の PC で6プロセス</td><td>受付 (中継サーバーとエージェント) をどこで動かし、誰が面倒を見るか。障害時の連絡先</td></tr>
+          <tr><td>3</td><td>部署の審査</td><td>自分で書いた3部署だけ</td><td>新しい部署を一覧に載せる基準。ツールの説明文、画面部品の通信先 (CSP の申告)、扱うデータの確認</td></tr>
+          <tr><td>4</td><td>記録と監視</td><td>エラー時に照合 ID をログへ出すだけ</td><td>どの利用者が、どの部署の、どのツールを使ったかの記録。LLM の取り次ぎ誤りの検知</td></tr>
+          <tr><td>5</td><td>規格と部品の変化への備え</td><td>MCP 2025-11-25、中継部品 0.1.3</td><td>MCP は 2026-07-28 で接続の仕組みが変わった (5-2節)。AG-UI にもドラフトの機能がある。版の追従を誰がいつ行うか</td></tr>
+          <tr><td>6</td><td>LLM の接続先と費用</td><td>試験環境 (Foundry)</td><td>社内ゲートウェイの利用を前提に、1回の依頼で約2回 LLM を呼ぶ費用感をどう見積もり、どこで見るか</td></tr>
+        </tbody>
+      </table></div></div>
+
+      <div class="bg-box">
+        <strong class="box-title">位置づけ</strong>
+        <p>ここに挙げた論点は、まだ何も決まっていません。社内公式のチャットアプリの中の作りについても、この資料では前提にしていません。担当の方と話しながら、つなぎ方を考えていく想定です。</p>
+      </div>
+    </section>
+
+    <!-- ===== 第9章 ===== -->
+    <div class="part-divider" id="chapter-9">
+      <h2>9. これからと、お願い</h2>
+    </div>
+
+    <section id="sec-9">
+      <p>まずは1〜2部署と1つのアプリで小さく試したいと考えています。困りごとを教えてくれる方と、一緒に試してくれるチームを探しています。</p>
+
+      <h3>9-1. 小さく試して広げる流れ (案)</h3>
+      <figure class="diagram" aria-label="段階的に広げる流れ">
+        <svg viewBox="0 0 820 230" role="img">
+          <line x1="40" y1="60" x2="780" y2="60" stroke="#d1d9e0" stroke-width="3"></line>
+          <!-- 段階0 -->
+          <circle cx="40" cy="60" r="9" fill="#1a1a1a"></circle>
+          <text x="20" y="30" font-size="12" fill="#1a1a1a"><tspan font-weight="700">段階0 今日</tspan></text>
+          <text x="20" y="96" font-size="11" fill="#1a1a1a">手元で動くデモ</text>
+          <text x="20" y="114" font-size="10" fill="#6a737d">模擬の3部署と2つの入口</text>
+          <text x="20" y="130" font-size="10" fill="#6a737d">認証なし</text>
+          <!-- 段階1 -->
+          <circle cx="240" cy="60" r="11" fill="#ffffff" stroke="#005a9c" stroke-width="3"></circle>
+          <text x="220" y="30" font-size="12" fill="#005a9c"><tspan font-weight="700">段階1 PoC</tspan></text>
+          <rect x="212" y="84" width="200" height="104" rx="8" fill="#ddf4ff" stroke="#005a9c"></rect>
+          <text x="224" y="106" font-size="11" fill="#1a1a1a"><tspan font-weight="700">本物の部署を1〜2つ作る</tspan></text>
+          <text x="224" y="124" font-size="10" fill="#1a1a1a">参加するチームの実際の業務で</text>
+          <text x="224" y="140" font-size="10" fill="#1a1a1a">既存のアプリ1つにつなぐ</text>
+          <text x="224" y="172" font-size="11" fill="#005a9c"><tspan font-weight="700">一緒に試すチームを募集中</tspan></text>
+          <!-- 段階2 -->
+          <circle cx="470" cy="60" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="2.5"></circle>
+          <text x="450" y="30" font-size="12" fill="#6a737d"><tspan font-weight="700">段階2 社内に受付を置く</tspan></text>
+          <text x="450" y="96" font-size="11" fill="#1a1a1a">認証・記録・審査をそろえる</text>
+          <text x="450" y="114" font-size="10" fill="#6a737d">運用の担当を決める (8章)</text>
+          <!-- 段階3 -->
+          <circle cx="660" cy="60" r="9" fill="#ffffff" stroke="#8c959f" stroke-width="2.5"></circle>
+          <text x="640" y="30" font-size="12" fill="#6a737d"><tspan font-weight="700">段階3 広げる</tspan></text>
+          <text x="640" y="96" font-size="11" fill="#1a1a1a">入口と部署を増やす</text>
+          <text x="640" y="114" font-size="10" fill="#6a737d">公式チャットとの接続を検討</text>
+          <text x="640" y="130" font-size="10" fill="#6a737d">開発ハーネスの雛形に入れる</text>
+          <text x="20" y="220" font-size="11" fill="#6a737d">段階1から先は案。時期と範囲は、参加してくれるチームと相談して決める</text>
+        </svg>
+        <figcaption>図9-1-1: 小さく試して広げる流れ (案)</figcaption>
+      </figure>
+
+      <h3>9-2. お願い</h3>
+      <div class="table-block"><div class="table-scroll"><table>
+        <caption>表9-2-1: 教えてほしいこと</caption>
+        <thead><tr><th>お願い</th><th>具体的には</th></tr></thead>
+        <tbody>
+          <tr><td>困りごとを教えてください</td><td>「アプリごとに毎回作っている機能」「他のアプリにも欲しい機能」「デモから本番へ移すときに困ったこと」</td></tr>
+          <tr><td>部署の候補を教えてください</td><td>自分のチームの業務で、受付の部署一覧に載せたら便利そうなもの。すでに個別に作っている議事録・整形・レビューなどの道具も候補です</td></tr>
+          <tr><td>一緒に試しませんか</td><td>段階1 (PoC) の仲間を募集しています。部署を1つ作ってみる、自分のアプリを受付につないでみる、どちらでも歓迎です</td></tr>
+        </tbody>
+      </table></div></div>
+      <div class="bg-box">
+        <strong class="box-title">この後の時間</strong>
+        <p>質疑と議論の時間です。「うちのアプリだとどうなるか」「この部署なら作れそう」といった話を、ぜひ聞かせてください。よくありそうな質問は付録にまとめています。</p>
+      </div>
+    </section>

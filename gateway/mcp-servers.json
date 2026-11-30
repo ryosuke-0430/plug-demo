@@ -1,0 +1,4 @@
+[
+  { "serverId": "approval", "url": "http://127.0.0.1:3101/mcp", "label": "申請", "owner": "経理チーム" },
+  { "serverId": "rooms", "url": "http://127.0.0.1:3102/mcp", "label": "会議室予約", "owner": "総務チーム" }
+]

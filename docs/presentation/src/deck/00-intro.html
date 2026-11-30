@@ -1,0 +1,215 @@
+    <!-- ===== 導入 ===== -->
+    <div class="part-divider" id="chapter-0" data-toc-label="0. 今日の話">
+      <h2>0. 今日の話</h2>
+    </div>
+
+    <section id="sec-0">
+      <h3>0-1. 今日見てもらうもの</h3>
+      <p>今日の主役は、社内の AI アプリづくりの困りごとに効きそうな5つの技術(MAF・AG-UI・MCP・MCP Apps・TanStack AI)です。これらを組み合わせると、設定ファイルに1行足すだけで、見た目の違う2つの社内アプリに同じ新しい機能が同時に増えます。デモはその様子を見てもらうためのものです。</p>
+
+      <figure class="diagram" aria-label="今日見てもらうもの">
+        <svg viewBox="0 0 820 250" role="img">
+          <text x="20" y="22" font-size="12" fill="#1a1a1a"><tspan font-weight="700">gateway/mcp-servers.json</tspan></text>
+          <rect x="20" y="32" width="420" height="168" rx="8" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+          <g font-size="11" fill="#1a1a1a" font-family="ui-monospace, Consolas, monospace">
+            <text x="34" y="56">[</text>
+            <text x="46" y="76">{ "serverId": "approval", … "label": "申請" },</text>
+            <text x="46" y="96">{ "serverId": "rooms", … "label": "会議室予約" },</text>
+          </g>
+          <rect x="26" y="106" width="408" height="48" fill="#dafbe1"></rect>
+          <g font-size="11" fill="#1a7f37" font-family="ui-monospace, Consolas, monospace">
+            <text x="34" y="125"><tspan font-weight="700">+</tspan></text>
+            <text x="46" y="125">{ "serverId": "helpdesk", "url": "…:3103/mcp",</text>
+            <text x="70" y="145">"label": "問い合わせ", "owner": "情報システム部" }</text>
+          </g>
+          <text x="34" y="176" font-size="11" fill="#1a1a1a" font-family="ui-monospace, Consolas, monospace">]</text>
+          <text x="20" y="224" font-size="11" fill="#6a737d">足したのはこの1行だけ。画面のコードも受付のコードも変えていない</text>
+          <line x1="448" y1="116" x2="476" y2="116" stroke="#1a7f37" stroke-width="2.2" marker-end="url(#ar-green)"></line>
+          <image href="{{IMG:t-strip}}" x="484" y="60" width="316" height="111"></image>
+          <rect x="484" y="60" width="316" height="111" fill="none" stroke="#d1d9e0"></rect>
+          <text x="484" y="194" font-size="11" fill="#1a1a1a">約2秒後、画面の部署一覧に</text>
+          <text x="484" y="212" font-size="11" fill="#1a1a1a">「問い合わせ」が加わる</text>
+          <text x="484" y="234" font-size="10" fill="#6a737d">社内アシスタントと業務ポータルの両方で (4章)</text>
+        </svg>
+        <figcaption>図0-1-1: 今日見てもらうもの</figcaption>
+      </figure>
+
+      <p>話の順番は次のとおりです。困りごと(1章)と目指す形(2章)を確かめ、それに効く技術を紹介し(3章)、組み合わせた実物を動かします(4章)。後半(5〜9章)で、中身と社内での使い方を考えます。</p>
+
+      <div class="table-block"><div class="table-scroll"><table>
+        <caption>表0-1-1: 章ごとに持ち帰ってほしいこと</caption>
+        <thead><tr><th>章</th><th>持ち帰ってほしいこと</th></tr></thead>
+        <tbody>
+          <tr><td>1. 同じものを何度も作っている</td><td>AI アプリや小さな AI の道具が増えるほど、同じ機能の作り直しと、ほかのアプリで使えない機能が増えていく</td></tr>
+          <tr><td>2. AI アプリに総合受付を置く</td><td>入口・受付・部署・申込用紙に分ければ、それぞれ別のチームが作れる。議事録やレビューのような道具も部署になれる</td></tr>
+          <tr><td>3. 悩みに効く技術</td><td>TanStack AI・AG-UI・MAF・MCP・MCP Apps が、それぞれ総合受付の形のどこを受け持ち、どの困りごとに効くか</td></tr>
+          <tr><td>4. デモ</td><td>5つの技術を組み合わせると、部署一覧に1行足すだけで、見た目の違う2つのアプリの両方で新しい機能が使える</td></tr>
+          <tr><td>5. 仕組み</td><td>裏で実際に流れているもの、安全のしかけ、つなぎ目の落とし穴</td></tr>
+          <tr><td>6. 部署の作り方</td><td>各チームが書くのは MCP サーバー1つ。画面とエージェントは触らない</td></tr>
+          <tr><td>7. ほかの選択肢</td><td>なぜこの組み合わせにしたか</td></tr>
+          <tr><td>8. 社内で使うには</td><td>まだ決まっていないこと (認証・置き場所・審査など)</td></tr>
+          <tr><td>9. これから</td><td>小さく試す計画と、一緒に試すチームの募集</td></tr>
+        </tbody>
+      </table></div></div>
+
+      <div class="bg-box">
+        <strong class="box-title">今日の話の位置づけ</strong>
+        <p>決まったことの説明や、導入の提案ではありません。MAF(Microsoft Agent Framework)を社内の共通基盤にしていく話の最初の一歩として、社内の AI アプリをこういう形でそろえられないか、という案を見てもらう場です。動くものを見て、自分のチームでも使えそうか考えてもらえれば十分です。</p>
+      </div>
+    </section>
+
+    <!-- ===== 第1章 ===== -->
+    <div class="part-divider" id="chapter-1">
+      <h2>1. 同じものを何度も作っている</h2>
+    </div>
+
+    <section id="sec-1">
+      <h3>1-1. アプリごとに一から作っている</h3>
+      <p>業務ごとに AI のチャットアプリが作られています。中身はだいたい同じ形です。利用者の話を聞き、LLM(大規模言語モデル)に考えてもらい、必要なら業務システムを呼んで、結果を画面に出します。形は同じなのに、アプリごとに一から作っています。たとえば3つのチームがそれぞれアプリを作ると、次のようになります。</p>
+
+      <figure class="diagram" aria-label="あちこちで同じものを作っている様子">
+        <svg viewBox="0 0 820 260" role="img">
+          <!-- 見出し行 -->
+          <g font-size="12" fill="#1a1a1a" text-anchor="middle">
+            <text x="275" y="30"><tspan font-weight="700">申請</tspan></text>
+            <text x="425" y="30"><tspan font-weight="700">会議室予約</tspan></text>
+            <text x="575" y="30"><tspan font-weight="700">問い合わせ</tspan></text>
+            <text x="725" y="30"><tspan font-weight="700">LLM への接続</tspan></text>
+          </g>
+          <line x1="20" y1="42" x2="800" y2="42" stroke="#d1d9e0"></line>
+          <g font-size="12" fill="#1a1a1a">
+            <text x="24" y="74">経費精算アプリ</text>
+            <text x="24" y="126">総務アプリ</text>
+            <text x="24" y="178">情シスアプリ</text>
+          </g>
+          <g font-size="10" fill="#6a737d">
+            <text x="24" y="90">最初に作ったチーム</text>
+          </g>
+          <line x1="20" y1="100" x2="800" y2="100" stroke="#eaeef2"></line>
+          <line x1="20" y1="152" x2="800" y2="152" stroke="#eaeef2"></line>
+          <line x1="20" y1="204" x2="800" y2="204" stroke="#d1d9e0"></line>
+          <!-- 経費精算アプリ -->
+          <rect x="210" y="56" width="130" height="32" rx="6" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+          <text x="275" y="77" font-size="11" text-anchor="middle" fill="#1a1a1a">作った</text>
+          <rect x="510" y="56" width="130" height="32" rx="6" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+          <text x="575" y="77" font-size="11" text-anchor="middle" fill="#1a1a1a">作った</text>
+          <text x="725" y="77" font-size="11" text-anchor="middle" fill="#6a737d">自前で接続</text>
+          <!-- 総務アプリ -->
+          <rect x="210" y="108" width="130" height="32" rx="6" fill="#ffebe9" stroke="#cf222e"></rect>
+          <text x="275" y="129" font-size="11" text-anchor="middle" fill="#cf222e"><tspan font-weight="700">もう一度作った</tspan></text>
+          <rect x="360" y="108" width="130" height="32" rx="6" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+          <text x="425" y="129" font-size="11" text-anchor="middle" fill="#1a1a1a">作った</text>
+          <text x="725" y="129" font-size="11" text-anchor="middle" fill="#6a737d">自前で接続</text>
+          <!-- 情シスアプリ -->
+          <rect x="510" y="160" width="130" height="32" rx="6" fill="#ffebe9" stroke="#cf222e"></rect>
+          <text x="575" y="181" font-size="11" text-anchor="middle" fill="#cf222e"><tspan font-weight="700">もう一度作った</tspan></text>
+          <text x="725" y="181" font-size="11" text-anchor="middle" fill="#6a737d">自前で接続</text>
+          <!-- 共通の業務システム -->
+          <text x="20" y="232" font-size="11" fill="#1a1a1a">つなぐ先の業務システム(ワークフロー・施設予約・IT サービス管理)は3つとも同じ。</text>
+          <text x="20" y="250" font-size="11" fill="#1a1a1a">それでも連携のコードは、アプリごとに書いている。</text>
+        </svg>
+        <figcaption>図1-1-1: 3つのチームがそれぞれ作ったもの (例)</figcaption>
+      </figure>
+
+      <div class="table-block"><div class="table-scroll"><table>
+        <caption>表1-1-1: 今日扱う困りごと</caption>
+        <thead><tr><th>記号</th><th>困りごと</th><th>よくある場面</th><th>積み上がるもの</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>同じ機能を毎回作っている</td><td>申請を出す、会議室を探す、といった機能を、アプリごとに LLM 向けの関数定義・画面・業務システム連携まで作り直す</td><td>開発の手間。品質のばらつき</td></tr>
+          <tr><td>B</td><td>作った機能を別のアプリで使えない</td><td>あるアプリの便利な機能を別のアプリへ持っていくと、作り直しになる</td><td>同じ業務への複数の実装。保守の窓口が散らばる</td></tr>
+          <tr><td>D</td><td>デモから本番へ移すときに作り直す</td><td>試作で使った LLM の接続先や画面のつなぎ方が本番と違い、移すたびに手が入る</td><td>移行の手間。試作が本番に乗らない</td></tr>
+        </tbody>
+      </table></div></div>
+
+
+      <h3>1-2. 小さな AI の道具も、それぞれ別のアプリになっている</h3>
+      <p>業務の窓口だけではありません。議事録をまとめる、文章から項目を抜き出して表にする、社内の書式に整える、レビューする、といった小さな AI の道具も、必要になった人がその都度、個別のアプリとして作っています。会議のあとにこれらを続けて使おうとすると、利用者が結果をコピーして次のアプリに貼り直すことになります。</p>
+
+      <figure class="diagram" aria-label="小さな道具ごとの別アプリ">
+        <svg viewBox="0 0 820 260" role="img">
+          <text x="20" y="22" font-size="11" fill="#6a737d">例: 会議のあとにやりたいこと</text>
+          <g font-size="12" fill="#1a1a1a">
+            <rect x="20" y="34" width="180" height="146" rx="8" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+            <text x="34" y="56"><tspan font-weight="700">議事録アプリ</tspan></text>
+            <rect x="32" y="66" width="156" height="30" rx="4" fill="#ffffff" stroke="#1a1a1a"></rect>
+            <text x="110" y="86" font-size="11" text-anchor="middle">メモ → 議事録</text>
+            <rect x="220" y="34" width="180" height="146" rx="8" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+            <text x="234" y="56"><tspan font-weight="700">構造化アプリ</tspan></text>
+            <rect x="232" y="66" width="156" height="30" rx="4" fill="#ffffff" stroke="#1a1a1a"></rect>
+            <text x="310" y="86" font-size="11" text-anchor="middle">文章 → 項目の表</text>
+            <rect x="420" y="34" width="180" height="146" rx="8" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+            <text x="434" y="56"><tspan font-weight="700">書式整形アプリ</tspan></text>
+            <rect x="432" y="66" width="156" height="30" rx="4" fill="#ffffff" stroke="#1a1a1a"></rect>
+            <text x="510" y="86" font-size="11" text-anchor="middle">文章 → 社内の書式</text>
+            <rect x="620" y="34" width="180" height="146" rx="8" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+            <text x="634" y="56"><tspan font-weight="700">レビューアプリ</tspan></text>
+            <rect x="632" y="66" width="156" height="30" rx="4" fill="#ffffff" stroke="#1a1a1a"></rect>
+            <text x="710" y="86" font-size="11" text-anchor="middle">文章 → 指摘の一覧</text>
+          </g>
+          <g font-size="10" fill="#6a737d">
+            <text x="34" y="120">自前の画面</text><text x="34" y="138">自前のログイン</text><text x="34" y="156">自前の LLM 接続</text>
+            <text x="234" y="120">自前の画面</text><text x="234" y="138">自前のログイン</text><text x="234" y="156">自前の LLM 接続</text>
+            <text x="434" y="120">自前の画面</text><text x="434" y="138">自前のログイン</text><text x="434" y="156">自前の LLM 接続</text>
+            <text x="634" y="120">自前の画面</text><text x="634" y="138">自前のログイン</text><text x="634" y="156">自前の LLM 接続</text>
+          </g>
+          <path d="M 110 184 C 110 204, 210 204, 306 186" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar-red)"></path>
+          <path d="M 310 184 C 310 204, 410 204, 506 186" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar-red)"></path>
+          <path d="M 510 184 C 510 204, 610 204, 706 186" fill="none" stroke="#cf222e" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#ar-red)"></path>
+          <text x="410" y="222" font-size="11" text-anchor="middle" fill="#cf222e">結果をコピーして、次のアプリに貼り直す</text>
+          <text x="20" y="250" font-size="11" fill="#1a1a1a">中身はどれも、文章を受け取り LLM で変換して返すだけ。その周りの画面・ログイン・LLM 接続を道具ごとに作っている</text>
+        </svg>
+        <figcaption>図1-2-1: 小さな AI の道具が、それぞれ別のアプリになっている様子 (例)</figcaption>
+      </figure>
+
+      <p>窓口の機能(表1-1-1 の A・B)と同じ困りごとが、ここでも起きています。今日の仕組みでは、この小さな道具も同じやり方で受付につなげます(2-4節)。</p>
+
+      <h3>1-3. 目指す形: 横に切って、層ごとに共通にする</h3>
+      <p>アプリごとに縦に作り込むのをやめて、層ごとに横へ切り分けます。画面・エージェント・機能のあいだは、公開された規格でつなぎます。各チームは自分の業務の機能だけを作って一覧に登録すれば、どのアプリからでも使えます。</p>
+
+      <figure class="diagram" aria-label="層で切り分けた形">
+        <svg viewBox="0 0 820 290" role="img">
+          <!-- 画面層 -->
+          <rect x="20" y="20" width="780" height="64" rx="8" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+          <text x="36" y="46" font-size="12" fill="#1a1a1a"><tspan font-weight="700">入口 (画面)</tspan></text>
+          <text x="36" y="64" font-size="10" fill="#6a737d">アプリごとに自由に作る</text>
+          <g font-size="11" fill="#1a1a1a" text-anchor="middle">
+            <rect x="200" y="36" width="130" height="32" rx="6" fill="#ffffff" stroke="#d1d9e0"></rect>
+            <text x="265" y="57">社内アシスタント</text>
+            <rect x="345" y="36" width="130" height="32" rx="6" fill="#ffffff" stroke="#d1d9e0"></rect>
+            <text x="410" y="57">業務ポータル</text>
+            <rect x="490" y="36" width="130" height="32" rx="6" fill="#ffffff" stroke="#d1d9e0" stroke-dasharray="4 3"></rect>
+            <text x="555" y="57" fill="#6a737d">公式チャット (将来)</text>
+            <rect x="635" y="36" width="130" height="32" rx="6" fill="#ffffff" stroke="#d1d9e0" stroke-dasharray="4 3"></rect>
+            <text x="700" y="57" fill="#6a737d">次のアプリ</text>
+          </g>
+          <!-- 規格1 -->
+          <line x1="410" y1="84" x2="410" y2="122" stroke="#005a9c" stroke-width="2"></line>
+          <rect x="430" y="92" width="250" height="22" rx="4" fill="#ffffff" stroke="#005a9c"></rect>
+          <text x="440" y="107" font-size="11" fill="#005a9c"><tspan font-weight="700">AG-UI</tspan>  入口と受付のあいだの規格</text>
+          <!-- エージェント層 -->
+          <rect x="20" y="122" width="780" height="56" rx="8" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+          <text x="36" y="146" font-size="12" fill="#1a1a1a"><tspan font-weight="700">受付 (エージェント)</tspan></text>
+          <text x="36" y="164" font-size="10" fill="#6a737d">全アプリで1つを共有</text>
+          <text x="200" y="155" font-size="11" fill="#1a1a1a">MAF のエージェント + LLM + 部署一覧 (mcp-servers.json)</text>
+          <!-- 規格2 -->
+          <line x1="410" y1="178" x2="410" y2="216" stroke="#005a9c" stroke-width="2"></line>
+          <rect x="430" y="186" width="310" height="22" rx="4" fill="#ffffff" stroke="#005a9c"></rect>
+          <text x="440" y="201" font-size="11" fill="#005a9c"><tspan font-weight="700">MCP + MCP Apps</tspan>  受付と部署のあいだの規格</text>
+          <!-- 機能層 -->
+          <rect x="20" y="216" width="780" height="64" rx="8" fill="#f6f8fa" stroke="#d1d9e0"></rect>
+          <text x="36" y="242" font-size="12" fill="#1a1a1a"><tspan font-weight="700">部署 (機能)</tspan></text>
+          <text x="36" y="260" font-size="10" fill="#6a737d">業務や道具のチームが作る</text>
+          <g font-size="11" fill="#1a1a1a" text-anchor="middle">
+            <rect x="200" y="232" width="130" height="32" rx="6" fill="#ffffff" stroke="#d1d9e0"></rect>
+            <text x="265" y="253">申請 (経理)</text>
+            <rect x="345" y="232" width="130" height="32" rx="6" fill="#ffffff" stroke="#d1d9e0"></rect>
+            <text x="410" y="253">会議室予約 (総務)</text>
+            <rect x="490" y="232" width="130" height="32" rx="6" fill="#ffffff" stroke="#d1d9e0"></rect>
+            <text x="555" y="253">問い合わせ (情シス)</text>
+            <rect x="635" y="232" width="130" height="32" rx="6" fill="#ffffff" stroke="#d1d9e0" stroke-dasharray="4 3"></rect>
+            <text x="700" y="253" fill="#6a737d">議事録・レビューなど</text>
+          </g>
+        </svg>
+        <figcaption>図1-3-1: 層で切り分けて規格でつなぐ形</figcaption>
+      </figure>
+    </section>

@@ -1,0 +1,23 @@
+[project]
+name = "plug-demo-agent"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "iristia_developer", email = "iristia.ai@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "agent-framework-ag-ui==1.8.1",
+    "agent-framework-core==1.26.0",
+    "agent-framework-openai>=1.18.2",
+    "azure-identity>=1.27.0",
+    "python-dotenv>=1.2.4",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+plug-demo-agent = "plug_demo_agent:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"

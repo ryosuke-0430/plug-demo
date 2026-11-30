@@ -1,0 +1,6 @@
+/* アプリ 1 (社内アシスタント) の配置 */
+.chat { max-width: 860px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; height: 100vh; box-sizing: border-box; }
+header { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 8px; flex-wrap: wrap; }
+h1 { font-size: 20px; margin: 0; }
+.spacer { flex: 1; }
+.link { color: var(--accent); font-size: 13px; }
