@@ -1,27 +1,27 @@
 
     <!-- ===== 第4章 ===== -->
     <div class="part-divider" id="chapter-4">
-      <h2>4. デモ: 部署を1つ増やしてみる</h2>
+      <h2>4. デモ: ツールを1つ増やしてみる</h2>
     </div>
 
     <section id="sec-4">
-      <p>3章の5つの技術を組み合わせて、実際に動かします。見てほしいのは、部署一覧に1行足すと、再起動も画面のコード変更もなしに、見た目の違う2つのアプリの両方で新しい機能が使えるようになるところです。</p>
+      <p>3章の5つの技術を組み合わせて、実際に動かします。見てほしいのは、道具箱に1行足すと、再起動も画面のコード変更もなしに、見た目の違う2つのアプリの両方で新しいツールが使えるようになるところです。</p>
 
       <h3>4-1. デモの構成</h3>
-      <p>デモは6つのプロセスで動いています。画面(1プロセスで2つのアプリを配信)、中継サーバー、エージェント、部署の MCP サーバー3つです。プロセスの間は、すべて3章で紹介した公開の規格でつながっています。自分たちで書いたのは、つなぎ目の中継サーバーと画面の共通部品、それに部署の業務の部分だけです。</p>
+      <p>デモは6つのプロセスで動いています。画面(1プロセスで2つのアプリを配信)、中継サーバー、エージェント、ツールを提供する MCP サーバー3つです。プロセスの間は、すべて3章で紹介した公開の規格でつながっています。自分たちで書いたのは、つなぎ目の中継サーバーと画面の共通部品、それにツールの業務の部分だけです。</p>
 
       <figure class="diagram" aria-label="デモの構成図">
         <svg viewBox="0 0 820 470" role="img">
           <!-- ブラウザ -->
           <rect x="20" y="20" width="250" height="442" rx="12" fill="#ddf4ff" stroke="#005a9c" stroke-width="1.5"></rect>
-          <text x="36" y="42" font-size="13" fill="#005a9c"><tspan font-weight="700">ブラウザ (入口)</tspan></text>
+          <text x="36" y="42" font-size="13" fill="#005a9c"><tspan font-weight="700">ブラウザ (アプリ)</tspan></text>
           <text x="36" y="58" font-size="11" fill="#6a737d">web/ ・ Vite + React ・ :5173</text>
           <rect x="36" y="70" width="218" height="150" rx="8" fill="#ffffff" stroke="#005a9c"></rect>
           <text x="48" y="90" font-size="12" fill="#1a1a1a"><tspan font-weight="700">社内アシスタント</tspan> / 業務ポータル</text>
           <rect x="48" y="100" width="194" height="30" rx="5" fill="#f6f8fa" stroke="#d1d9e0"></rect>
           <text x="145" y="119" font-size="11" text-anchor="middle" fill="#1a1a1a">ChatPanel (TanStack AI useChat)</text>
           <rect x="48" y="136" width="194" height="30" rx="5" fill="#f6f8fa" stroke="#d1d9e0"></rect>
-          <text x="145" y="155" font-size="11" text-anchor="middle" fill="#1a1a1a">部署一覧 (GET /servers を2秒ごと)</text>
+          <text x="145" y="155" font-size="11" text-anchor="middle" fill="#1a1a1a">ツール一覧 (GET /servers を2秒ごと)</text>
           <rect x="48" y="172" width="194" height="38" rx="5" fill="#f6f8fa" stroke="#d1d9e0"></rect>
           <text x="145" y="188" font-size="11" text-anchor="middle" fill="#1a1a1a">McpAppView</text>
           <text x="145" y="202" font-size="10" text-anchor="middle" fill="#6a737d">@mcp-ui/client AppRenderer</text>
@@ -36,11 +36,11 @@
           <text x="70" y="342" font-size="10" fill="#6a737d">申請フォームなど</text>
           <text x="70" y="358" font-size="10" fill="#6a737d">オリジンなし (opaque)</text>
           <text x="70" y="374" font-size="10" fill="#6a737d">CSP で外部通信を禁止</text>
-          <text x="70" y="398" font-size="10" fill="#9a6700">部署のチームが書いた HTML</text>
+          <text x="70" y="398" font-size="10" fill="#9a6700">ツールの作者が書いた HTML</text>
           <line x1="145" y1="210" x2="145" y2="262" stroke="#cf222e" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#ar-red)"></line>
           <!-- gateway -->
           <rect x="330" y="20" width="200" height="250" rx="12" fill="#fbefff" stroke="#8250df" stroke-width="1.5"></rect>
-          <text x="346" y="42" font-size="13" fill="#8250df"><tspan font-weight="700">中継サーバー (部署一覧)</tspan></text>
+          <text x="346" y="42" font-size="13" fill="#8250df"><tspan font-weight="700">中継サーバー (道具箱)</tspan></text>
           <text x="346" y="58" font-size="11" fill="#6a737d">gateway/ ・ Node.js ・ :3000</text>
           <rect x="346" y="70" width="168" height="44" rx="6" fill="#ffffff" stroke="#8250df"></rect>
           <text x="430" y="88" font-size="11" text-anchor="middle" fill="#1a1a1a">MCPAppsMiddleware</text>
@@ -51,10 +51,10 @@
           <rect x="346" y="174" width="168" height="40" rx="6" fill="#ffffff" stroke="#8250df"></rect>
           <text x="430" y="198" font-size="11" text-anchor="middle" fill="#1a1a1a">mcp-servers.json</text>
           <text x="430" y="232" font-size="10" text-anchor="middle" fill="#6a737d">要求ごとに読み直す</text>
-          <text x="430" y="248" font-size="10" text-anchor="middle" fill="#6a737d">→ 再起動なしで部署が増える</text>
+          <text x="430" y="248" font-size="10" text-anchor="middle" fill="#6a737d">→ 再起動なしでツールが増える</text>
           <!-- agent -->
           <rect x="330" y="300" width="200" height="150" rx="12" fill="#fbefff" stroke="#8250df" stroke-width="1.5"></rect>
-          <text x="346" y="322" font-size="13" fill="#8250df"><tspan font-weight="700">エージェント (受付係)</tspan></text>
+          <text x="346" y="322" font-size="13" fill="#8250df"><tspan font-weight="700">エージェント (道具を選ぶ AI)</tspan></text>
           <text x="346" y="338" font-size="11" fill="#6a737d">agent/ ・ Python ・ :8888</text>
           <rect x="346" y="350" width="168" height="40" rx="6" fill="#ffffff" stroke="#8250df"></rect>
           <text x="430" y="374" font-size="11" text-anchor="middle" fill="#1a1a1a">MAF Agent + AG-UI 公開</text>
@@ -68,7 +68,7 @@
           <text x="690" y="438" font-size="11" text-anchor="middle" fill="#6a737d">本番: 社内 OpenAI 互換ゲートウェイ</text>
           <!-- MCP servers -->
           <rect x="580" y="20" width="220" height="330" rx="12" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"></rect>
-          <text x="596" y="42" font-size="13" fill="#1a7f37"><tspan font-weight="700">部署 (MCP サーバー)</tspan></text>
+          <text x="596" y="42" font-size="13" fill="#1a7f37"><tspan font-weight="700">ツール (MCP サーバー)</tspan></text>
           <text x="596" y="58" font-size="11" fill="#6a737d">mcp-servers/ ・ TypeScript</text>
           <rect x="596" y="70" width="188" height="76" rx="6" fill="#ffffff" stroke="#1a7f37"></rect>
           <text x="608" y="90" font-size="11" fill="#1a1a1a">申請 :3101</text>
@@ -100,7 +100,7 @@
           <line x1="514" y1="418" x2="576" y2="418" stroke="#1a7f37" stroke-width="2" marker-end="url(#ar-green)"></line>
           <text x="545" y="410" font-size="10" text-anchor="middle" fill="#1a7f37">HTTPS</text>
           <path d="M 230 340 C 290 330, 300 250, 340 236" fill="none" stroke="#cf222e" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ar-red)"></path>
-          <text x="145" y="453" font-size="10" text-anchor="middle" fill="#cf222e">画面部品の要求は中継サーバー経由で部署へ</text>
+          <text x="145" y="453" font-size="10" text-anchor="middle" fill="#cf222e">画面部品の要求は中継サーバー経由でツールへ</text>
         </svg>
         <figcaption>図4-1-1: デモの構成と通信の規格</figcaption>
       </figure>
@@ -109,28 +109,28 @@
         <caption>表4-1-1: 部品と出どころ</caption>
         <thead><tr><th>部品</th><th>使ったもの</th><th>自作した量</th></tr></thead>
         <tbody>
-          <tr><td>画面</td><td>TanStack AI (<code>@tanstack/ai-react</code>)、<code>@mcp-ui/client</code> の AppRenderer</td><td>会話・部署一覧・画面部品の表示の共通部品。どの部署の画面部品も同じ部品で表示する</td></tr>
+          <tr><td>画面</td><td>TanStack AI (<code>@tanstack/ai-react</code>)、<code>@mcp-ui/client</code> の AppRenderer</td><td>会話・ツール一覧・画面部品の表示の共通部品。どのツールの画面部品も同じ部品で表示する</td></tr>
           <tr><td>中継サーバー</td><td><code>@ag-ui/mcp-apps-middleware</code>、<code>@ag-ui/client</code></td><td>約150行 + sandbox 約70行。設定の読み直しと検証、エラーの扱い、画面部品の隔離</td></tr>
           <tr><td>エージェント</td><td>MAF (<code>agent-framework</code>、<code>agent-framework-ag-ui</code>)</td><td>約70行。指示文と LLM の接続先の切り替え</td></tr>
-          <tr><td>部署</td><td>MCP SDK、MCP Apps SDK (<code>@modelcontextprotocol/ext-apps</code>)</td><td>部署ごとに約100〜140行 (サーバー + 画面部品)</td></tr>
+          <tr><td>ツール</td><td>MCP SDK、MCP Apps SDK (<code>@modelcontextprotocol/ext-apps</code>)</td><td>MCP サーバーごとに約100〜140行 (サーバー + 画面部品)</td></tr>
         </tbody>
       </table></div></div>
 
       <h3>4-2. デモの流れ</h3>
-      <p>手元の画面で、次の3つの場面を順に操作します。申請・会議室予約・問い合わせは、すべて模擬の部署です。実際の社内システムにはつないでいません。</p>
+      <p>手元の画面で、次の3つの場面を順に操作します。申請・会議室予約・問い合わせは、すべて模擬のツールです。実際の社内システムにはつないでいません。</p>
 
       <figure class="diagram" aria-label="デモの3つの場面">
         <svg viewBox="0 0 820 290" role="img">
           <!-- 場面1 -->
-          <text x="20" y="22" font-size="12" fill="#1a1a1a"><tspan font-weight="700">場面1</tspan> 1つの入口から2つの部署</text>
+          <text x="20" y="22" font-size="12" fill="#1a1a1a"><tspan font-weight="700">場面1</tspan> 1つのアプリから2つのツール</text>
           <image href="{{IMG:t-form}}" x="20" y="34" width="240" height="130"></image>
           <rect x="20" y="34" width="240" height="130" fill="none" stroke="#d1d9e0"></rect>
           <text x="20" y="186" font-size="11" fill="#1a1a1a">社内アシスタントで</text>
           <text x="20" y="203" font-size="11" fill="#1a1a1a">出張の申請と会議室探しを頼む。</text>
-          <text x="20" y="220" font-size="11" fill="#1a1a1a">経理と総務、2つのチームの</text>
+          <text x="20" y="220" font-size="11" fill="#1a1a1a">申請と会議室予約、2つのツールの</text>
           <text x="20" y="237" font-size="11" fill="#1a1a1a">画面部品が同じ会話に出る</text>
           <!-- 場面2 -->
-          <text x="290" y="22" font-size="12" fill="#1a1a1a"><tspan font-weight="700">場面2</tspan> 一覧にない部署</text>
+          <text x="290" y="22" font-size="12" fill="#1a1a1a"><tspan font-weight="700">場面2</tspan> 道具箱にないツール</text>
           <rect x="290" y="34" width="240" height="130" fill="#f6f8fa" stroke="#d1d9e0"></rect>
           <rect x="306" y="50" width="190" height="28" rx="6" fill="#ffffff" stroke="#d1d9e0"></rect>
           <text x="316" y="68" font-size="11" fill="#1a1a1a">在宅勤務で VPN につながらない</text>
@@ -139,70 +139,69 @@
           <text x="350" y="126" font-size="10" fill="#6a737d">ルーターの再起動や…</text>
           <text x="350" y="142" font-size="10" fill="#cf222e">(社内の手順は出てこない)</text>
           <text x="290" y="186" font-size="11" fill="#1a1a1a">業務ポータルで VPN の不調を相談する。</text>
-          <text x="290" y="203" font-size="11" fill="#1a1a1a">担当の部署が一覧にないので、</text>
+          <text x="290" y="203" font-size="11" fill="#1a1a1a">合うツールが道具箱にないので、</text>
           <text x="290" y="220" font-size="11" fill="#1a1a1a">LLM が一般論で答えるだけ</text>
           <!-- 場面3 -->
           <rect x="556" y="8" width="252" height="274" rx="8" fill="#ffffff" stroke="#1a7f37" stroke-width="1.8"></rect>
-          <text x="568" y="26" font-size="12" fill="#1a7f37"><tspan font-weight="700">場面3</tspan> 一覧に1行足す (見せ場)</text>
-          <image href="{{IMG:t-strip}}" x="568" y="38" width="228" height="80"></image>
-          <rect x="568" y="38" width="228" height="80" fill="none" stroke="#d1d9e0"></rect>
+          <text x="568" y="26" font-size="12" fill="#1a7f37"><tspan font-weight="700">場面3</tspan> 道具箱に1行足す (見せ場)</text>
+          <image href="{{IMG:t-strip}}" x="568" y="48" width="228" height="60"></image>
+          <rect x="568" y="48" width="228" height="60" fill="none" stroke="#d1d9e0"></rect>
           <text x="568" y="140" font-size="11" fill="#1a1a1a">mcp-servers.json に問い合わせの</text>
-          <text x="568" y="157" font-size="11" fill="#1a1a1a">1行を足す。約2秒で両方の入口の</text>
-          <text x="568" y="174" font-size="11" fill="#1a1a1a">部署一覧に「加わりました」と出る。</text>
+          <text x="568" y="157" font-size="11" fill="#1a1a1a">1行を足す。約2秒で両方のアプリの</text>
+          <text x="568" y="174" font-size="11" fill="#1a1a1a">ツール一覧に「加わりました」と出る。</text>
           <text x="568" y="198" font-size="11" fill="#1a1a1a">同じ質問をもう一度すると、</text>
           <text x="568" y="215" font-size="11" fill="#1a1a1a">今度は社内 FAQ の手順で答える</text>
           <text x="568" y="246" font-size="11" fill="#1a7f37"><tspan font-weight="700">再起動なし</tspan></text>
-          <text x="568" y="264" font-size="11" fill="#1a7f37"><tspan font-weight="700">画面と受付のコードは変更なし</tspan></text>
+          <text x="568" y="264" font-size="11" fill="#1a7f37"><tspan font-weight="700">画面とエージェントのコードは変更なし</tspan></text>
           <line x1="264" y1="100" x2="284" y2="100" stroke="#8c959f" stroke-width="2" marker-end="url(#ar-gray)"></line>
           <line x1="534" y1="100" x2="552" y2="100" stroke="#8c959f" stroke-width="2" marker-end="url(#ar-gray)"></line>
         </svg>
         <figcaption>図4-2-1: デモの3つの場面 (画像はデモの実際の画面)</figcaption>
       </figure>
 
-      <h3>4-3. 場面1: 1つの入口から2つの部署を使う</h3>
-      <p>社内アシスタントの上部には「受付の部署一覧」が出ています。いまは経理チームの申請と、総務チームの会議室予約の2つが登録されています。最後の点線の枠は、次に加わる部署の場所です。</p>
-      <figure class="image-block"><img src="{{IMG:s0-app-empty}}" alt="社内アシスタントの初期画面。上部に受付の部署一覧、下部に例文ボタン"><figcaption>図4-3-1: 社内アシスタントの初期画面</figcaption></figure>
+      <h3>4-3. 場面1: 1つのアプリから2つのツールを使う</h3>
+      <p>社内アシスタントの上部には「使えるツール一覧」が出ています。いまは申請と会議室予約の2つが登録されています。最後の点線の枠は、次に加わるツールの場所です。</p>
+      <figure class="image-block"><img src="{{IMG:s0-app-empty}}" alt="社内アシスタントの初期画面。上部に使えるツール一覧、下部に例文ボタン"><figcaption>図4-3-1: 社内アシスタントの初期画面</figcaption></figure>
 
-      <p>「来週の大阪出張を申請したい。交通費は3万円くらい」と頼むと、受付係(エージェント)が申請の部署を選び、AI が下書きを作ります。画面には、経理チームが作った申込用紙(画面部品)が表示されます。件名・金額・理由は AI が埋めた値です。</p>
-      <figure class="image-block"><img src="{{IMG:s1-approval}}" alt="経理チームの申請フォーム。件名、金額、理由が埋まっている" style="width: 620px;"><figcaption>図4-3-2: AI が下書きを埋めた申請フォーム</figcaption></figure>
+      <p>「来週の大阪出張を申請したい。交通費は3万円くらい」と頼むと、エージェントが申請のツールを選び、AI が下書きを作ります。画面には、申請ツールに付いている操作画面(画面部品)が表示されます。件名・金額・理由は AI が埋めた値です。</p>
+      <figure class="image-block"><img src="{{IMG:s1-approval}}" alt="申請フォーム。件名、金額、理由が埋まっている" style="width: 620px;"><figcaption>図4-3-2: AI が下書きを埋めた申請フォーム</figcaption></figure>
 
-      <p>「申請する」を押すのは人です。AI は下書きまでで、確定のツールは呼べないようにしてあります(はんこは本人が押す)。続けて「明日の14時から1時間、6人で打ち合わせできる会議室を探して」と頼むと、今度は総務チームの空き会議室の一覧が同じ画面に出ます。</p>
-      <figure class="image-block"><img src="{{IMG:s2-rooms}}" alt="総務チームの空き会議室一覧。会議室Bと大会議室が表示されている" style="width: 620px;"><figcaption>図4-3-3: 同じ画面に出た別チームの空き会議室一覧</figcaption></figure>
+      <p>「申請する」を押すのは人です。AI は下書きまでで、確定のツールは呼べないようにしてあります(確定ボタンは人が押す)。続けて「明日の14時から1時間、6人で打ち合わせできる会議室を探して」と頼むと、今度は会議室予約ツールの空き会議室の一覧が同じ画面に出ます。</p>
+      <figure class="image-block"><img src="{{IMG:s2-rooms}}" alt="空き会議室の一覧。会議室Bと大会議室が表示されている" style="width: 620px;"><figcaption>図4-3-3: 同じ画面に出た別のツールの空き会議室一覧</figcaption></figure>
 
-      <h3>4-4. 場面2: 一覧にない部署には取り次げない</h3>
-      <p>別のアプリ(入口B)の業務ポータルに切り替えます。見た目も用途も違いますが、右側のアシスタントは同じ受付につながっています。「在宅勤務で VPN につながらない」と相談すると、問い合わせの部署がまだ一覧にないため、受付係は一般論しか答えられません。</p>
-      <figure class="image-block"><img src="{{IMG:s3-portal-before}}" alt="業務ポータル。VPNの相談に一般論だけが返っている"><figcaption>図4-4-1: 部署を加える前の回答</figcaption></figure>
+      <h3>4-4. 場面2: 道具箱にないツールは使えない</h3>
+      <p>別のアプリ(アプリ B)の業務ポータルに切り替えます。見た目も用途も違いますが、右側のアシスタントは同じ道具箱を使っています。「在宅勤務で VPN につながらない」と相談すると、問い合わせのツールがまだ道具箱にないため、AI は一般論しか答えられません。</p>
+      <figure class="image-block"><img src="{{IMG:s3-portal-before}}" alt="業務ポータル。VPNの相談に一般論だけが返っている"><figcaption>図4-4-1: ツールを加える前の回答</figcaption></figure>
 
-      <h3>4-5. 場面3: 部署一覧に1行足す</h3>
-      <p>情報システム部の問い合わせ窓口を、部署一覧に1行足して加えます。エディタで次の1行を貼って保存するだけです。画面のコードには触れず、どのプロセスも再起動しません。</p>
+      <h3>4-5. 場面3: 道具箱に1行足す</h3>
+      <p>問い合わせのツールを、道具箱に1行足して加えます。エディタで次の1行を貼って保存するだけです。画面のコードには触れず、どのプロセスも再起動しません。</p>
       <div class="code-wrap">
 <pre class="language-json"><code class="language-json">[
   { "serverId": "approval", "url": "http://127.0.0.1:3101/mcp",
-    "label": "申請", "owner": "経理チーム" },
+    "label": "申請" },
   { "serverId": "rooms", "url": "http://127.0.0.1:3102/mcp",
-    "label": "会議室予約", "owner": "総務チーム" },
+    "label": "会議室予約" },
   { "serverId": "helpdesk", "url": "http://127.0.0.1:3103/mcp",
-    "label": "問い合わせ", "owner": "情報システム部" }
+    "label": "問い合わせ" }
 ]</code></pre>
       </div>
       <div class="table-block"><div class="table-scroll"><table>
-        <caption>表4-5-1: 部署一覧の1行の項目</caption>
+        <caption>表4-5-1: 道具箱の1行の項目</caption>
         <thead><tr><th>項目</th><th>意味</th><th>使う場所</th></tr></thead>
         <tbody>
-          <tr><td class="nowrap">serverId</td><td>部署の識別名。一覧の中で重複してはいけない</td><td>中継部品が、画面部品からの要求の送り先を決めるのに使う</td></tr>
-          <tr><td class="nowrap">url</td><td>部署 (MCP サーバー) の場所</td><td>中継部品が、ツールの一覧取得と呼び出しに使う</td></tr>
-          <tr><td class="nowrap">label</td><td>部署一覧に出す名前</td><td>画面の表示だけ (中継部品には渡さない)</td></tr>
-          <tr><td class="nowrap">owner</td><td>部署を作ったチーム</td><td>画面の表示だけ (中継部品には渡さない)</td></tr>
+          <tr><td class="nowrap">serverId</td><td>MCP サーバーの識別名。一覧の中で重複してはいけない</td><td>中継部品が、画面部品からの要求の送り先を決めるのに使う</td></tr>
+          <tr><td class="nowrap">url</td><td>MCP サーバーの場所</td><td>中継部品が、ツールの一覧取得と呼び出しに使う</td></tr>
+          <tr><td class="nowrap">label</td><td>ツール一覧に出す名前</td><td>画面の表示だけ (中継部品には渡さない)</td></tr>
         </tbody>
       </table></div></div>
-      <p>中継サーバーは要求のたびにこのファイルを読み直します。画面は2秒ごとに部署一覧を問い合わせているため、保存から約2秒で「加わりました」と表示されます。</p>
-      <figure class="image-block"><img src="{{IMG:s4-strip-added}}" alt="部署一覧に問い合わせ(情報システム部)が加わった" style="width: 420px;"><figcaption>図4-5-1: 部署一覧に問い合わせが加わった直後</figcaption></figure>
+      <p>中継サーバーは要求のたびにこのファイルを読み直します。画面は2秒ごとにツール一覧を問い合わせているため、保存から約2秒で「加わりました」と表示されます。</p>
+      <figure class="image-block"><img src="{{IMG:s4-strip-added}}" alt="ツール一覧に問い合わせが加わった" style="width: 420px;"><figcaption>図4-5-1: ツール一覧に問い合わせが加わった直後</figcaption></figure>
 
       <p>新しい会話で同じ質問をすると、今度は社内 FAQ の回答カードと「担当者に問い合わせる」ボタンが出ます。ボタンを押すと起票され、受付番号が返ります。</p>
-      <figure class="image-block"><img src="{{IMG:s5-portal-after}}" alt="業務ポータル。社内FAQの回答カードと起票結果が表示されている"><figcaption>図4-5-2: 部署を加えた後の回答と起票</figcaption></figure>
+      <figure class="image-block"><img src="{{IMG:s5-portal-after}}" alt="業務ポータル。社内FAQの回答カードと起票結果が表示されている"><figcaption>図4-5-2: ツールを加えた後の回答と起票</figcaption></figure>
 
-      <p>最初のアプリ(社内アシスタント)に戻ると、こちらの部署一覧にも問い合わせが加わっています。一覧に1回足しただけで、どの入口からも使えるようになりました。</p>
-      <figure class="image-block"><img src="{{IMG:s6-app-strip}}" alt="社内アシスタント側の部署一覧にも問い合わせが加わっている" style="width: 620px;"><figcaption>図4-5-3: もう一方のアプリの部署一覧</figcaption></figure>
+      <p>最初のアプリ(社内アシスタント)に戻ると、こちらのツール一覧にも問い合わせが加わっています。道具箱に1回足しただけで、どのアプリからも使えるようになりました。</p>
+      <figure class="image-block"><img src="{{IMG:s6-app-strip}}" alt="社内アシスタント側のツール一覧にも問い合わせが加わっている" style="width: 620px;"><figcaption>図4-5-3: もう一方のアプリのツール一覧</figcaption></figure>
 
       <div class="table-block"><div class="table-scroll"><table>
         <caption>表4-5-2: デモで計測した値</caption>
@@ -210,7 +209,7 @@
         <tbody>
           <tr><td>1回の依頼の応答時間</td><td>約3〜6秒</td><td>試験環境 (Azure の Foundry 上のモデル)、手元の PC。画面部品の表示まで含む</td></tr>
           <tr><td>1回の LLM 呼び出しのトークン数</td><td>約600〜800</td><td>申請の依頼。ツールの選択で1回、結果を受けた返答で1回の計2回呼ぶ</td></tr>
-          <tr><td>部署を加えてから表示まで</td><td>約2秒</td><td>画面のポーリング間隔 (2秒) で決まる</td></tr>
+          <tr><td>ツールを加えてから表示まで</td><td>約2秒</td><td>画面のポーリング間隔 (2秒) で決まる</td></tr>
           <tr><td>1回の依頼で流れたイベント数</td><td>123個</td><td>申請の依頼。内訳は5-1節</td></tr>
         </tbody>
       </table></div></div>

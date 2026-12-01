@@ -54,7 +54,7 @@ export function ChatPanel({ threadId, plugs, suggestions, placeholder }: Props) 
               if (p.type === "activity" && p.activityType === "mcp-apps") {
                 const content = p.content as unknown as McpAppsContent;
                 const plug = plugs.find((x) => x.serverId === content.serverId);
-                return <McpAppView key={i} content={content} label={plug ? `${plug.label ?? plug.serverId}(${plug.owner ?? ""})` : content.serverId} />;
+                return <McpAppView key={i} content={content} label={plug?.label ?? content.serverId} />;
               }
               return null;
             })}

@@ -25,7 +25,7 @@
     { "id": "m1", "role": "user",
       "content": "来週の大阪出張を申請したい。交通費は3万円くらい" }
   ],
-  // 画面側で実行するツール (今回は空。部署のツールは中継部品が足す)
+  // 画面側で実行するツール (今回は空。MCP のツールは中継部品が足す)
   "tools": [],
   // モデルに渡したい補足情報 (説明と値の組)
   "context": [],
@@ -52,7 +52,7 @@ data: {"type":"CUSTOM","name":"usage",
 data: {"type":"TOOL_CALL_END","toolCallId":"call_6tkD…"}
 data: {"type":"TEXT_MESSAGE_END","messageId":"02d9…"}
 data: {"type":"MESSAGES_SNAPSHOT","messages":[…]}
-// 中継部品が部署を呼んだ結果
+// 中継部品が MCP サーバーを呼んだ結果
 data: {"type":"TOOL_CALL_RESULT","toolCallId":"call_6tkD…",
        "content":"{\"content\":[{\"type\":\"text\",…"}
 // 画面部品を出す指示
@@ -91,7 +91,7 @@ data: {"type":"RUN_FINISHED","threadId":"thread-demo","runId":"run-1"}</code></p
           <text x="245" y="188" font-size="10" text-anchor="middle" fill="#6a737d">TOOL_CALL_* ・ 549→57 トークン</text>
           <!-- 中継部品がツール実行 -->
           <rect x="370" y="96" width="170" height="40" rx="6" fill="#fbefff" stroke="#8250df"></rect>
-          <text x="455" y="113" font-size="11" text-anchor="middle" fill="#1a1a1a">部署のツールを実行</text>
+          <text x="455" y="113" font-size="11" text-anchor="middle" fill="#1a1a1a">MCP のツールを実行</text>
           <text x="455" y="128" font-size="10" text-anchor="middle" fill="#6a737d">TOOL_CALL_RESULT ・ ACTIVITY_SNAPSHOT</text>
           <!-- エージェントの2回目 -->
           <rect x="550" y="156" width="230" height="40" rx="6" fill="#dafbe1" stroke="#1a7f37"></rect>
@@ -131,8 +131,8 @@ data: {"type":"RUN_FINISHED","threadId":"thread-demo","runId":"run-1"}</code></p
           <p>アクティビティは「画面に表示するためだけの材料」を会話の中に置くためのイベントです<a class="cite-ref" href="https://docs.ag-ui.com/spec/1.0/events/activity" target="_blank" rel="noopener noreferrer">[22]</a>。<code>activityType</code>(種類の名前。自由な文字列)と <code>content</code>(中身の JSON)を持ち、画面はこれを <code>role: "activity"</code> のメッセージとして会話に並べます。</p>
           <ul>
             <li>エージェントへ送り返す履歴からは取り除く決まりです。画面のためだけのもので、LLM には見せません。</li>
-            <li>デモでは中継部品が <code>activityType: "mcp-apps"</code> で送り、中身に「どの部署の、どの画面部品を、どの入力値で出すか」を入れています。</li>
-            <li>画面(TanStack AI)はこれを <code>activity</code> という部品として受け取ります。デモの画面は、種類が <code>mcp-apps</code> のものを見つけたら画面部品の表示部品(McpAppView)に渡すだけで、どの部署の部品かは区別しません。</li>
+            <li>デモでは中継部品が <code>activityType: "mcp-apps"</code> で送り、中身に「どの MCP サーバーの、どの画面部品を、どの入力値で出すか」を入れています。</li>
+            <li>画面(TanStack AI)はこれを <code>activity</code> という部品として受け取ります。デモの画面は、種類が <code>mcp-apps</code> のものを見つけたら画面部品の表示部品(McpAppView)に渡すだけで、どのツールの部品かは区別しません。</li>
           </ul>
         </div>
       </details>
@@ -145,20 +145,20 @@ data: {"type":"RUN_FINISHED","threadId":"thread-demo","runId":"run-1"}</code></p
         </div>
       </details>
 
-      <h3>5-2. MCP: エージェントと部署の間の決まり</h3>
-      <p>MCP では、AI アプリ側を「ホスト」、ホストの中で1つのサーバーとの接続を受け持つ部品を「クライアント」、機能を提供する側を「サーバー」と呼びます。ホストはサーバーごとにクライアントを1つ作り、クライアントとサーバーは1対1でつながります<a class="cite-ref" href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener noreferrer">[7]</a>。デモでは中継部品がホストにあたり、部署ごとにクライアントを作っています。</p>
+      <h3>5-2. MCP: エージェントとツールの間の決まり</h3>
+      <p>MCP では、AI アプリ側を「ホスト」、ホストの中で1つのサーバーとの接続を受け持つ部品を「クライアント」、機能を提供する側を「サーバー」と呼びます。ホストはサーバーごとにクライアントを1つ作り、クライアントとサーバーは1対1でつながります<a class="cite-ref" href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener noreferrer">[7]</a>。デモでは中継部品がホストにあたり、MCP サーバーごとにクライアントを作っています。</p>
 
       <figure class="diagram" aria-label="MCPのホスト・クライアント・サーバー">
         <svg viewBox="0 0 820 260" role="img">
           <rect x="20" y="30" width="330" height="200" rx="12" fill="#fbefff" stroke="#8250df" stroke-width="1.5"></rect>
           <text x="36" y="52" font-size="13" fill="#8250df"><tspan font-weight="700">ホスト</tspan> = 中継部品 (MCPAppsMiddleware)</text>
           <rect x="36" y="66" width="120" height="150" rx="8" fill="#ffffff" stroke="#8250df"></rect>
-          <text x="96" y="90" font-size="11" text-anchor="middle" fill="#1a1a1a">部署一覧を読む</text>
+          <text x="96" y="90" font-size="11" text-anchor="middle" fill="#1a1a1a">設定を読む</text>
           <text x="96" y="110" font-size="10" text-anchor="middle" fill="#6a737d">mcp-servers.json</text>
           <text x="96" y="140" font-size="10" text-anchor="middle" fill="#6a737d">ツールをまとめて</text>
           <text x="96" y="154" font-size="10" text-anchor="middle" fill="#6a737d">エージェントへ渡す</text>
           <text x="96" y="184" font-size="10" text-anchor="middle" fill="#6a737d">呼び出しを</text>
-          <text x="96" y="198" font-size="10" text-anchor="middle" fill="#6a737d">担当の部署へ回す</text>
+          <text x="96" y="198" font-size="10" text-anchor="middle" fill="#6a737d">担当のサーバーへ回す</text>
           <rect x="176" y="70" width="158" height="38" rx="6" fill="#ffffff" stroke="#8250df"></rect>
           <text x="255" y="94" font-size="11" text-anchor="middle" fill="#1a1a1a">クライアント (申請用)</text>
           <rect x="176" y="122" width="158" height="38" rx="6" fill="#ffffff" stroke="#8250df"></rect>
@@ -167,11 +167,11 @@ data: {"type":"RUN_FINISHED","threadId":"thread-demo","runId":"run-1"}</code></p
           <text x="255" y="198" font-size="11" text-anchor="middle" fill="#1a1a1a">クライアント (問い合わせ用)</text>
           <!-- サーバー -->
           <rect x="560" y="66" width="240" height="38" rx="6" fill="#dafbe1" stroke="#1a7f37"></rect>
-          <text x="680" y="90" font-size="11" text-anchor="middle" fill="#1a1a1a">サーバー: 申請 (経理)</text>
+          <text x="680" y="90" font-size="11" text-anchor="middle" fill="#1a1a1a">サーバー: 申請</text>
           <rect x="560" y="118" width="240" height="38" rx="6" fill="#dafbe1" stroke="#1a7f37"></rect>
-          <text x="680" y="142" font-size="11" text-anchor="middle" fill="#1a1a1a">サーバー: 会議室予約 (総務)</text>
+          <text x="680" y="142" font-size="11" text-anchor="middle" fill="#1a1a1a">サーバー: 会議室予約</text>
           <rect x="560" y="170" width="240" height="38" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-dasharray="4 3"></rect>
-          <text x="680" y="194" font-size="11" text-anchor="middle" fill="#1a1a1a">サーバー: 問い合わせ (情シス)</text>
+          <text x="680" y="194" font-size="11" text-anchor="middle" fill="#1a1a1a">サーバー: 問い合わせ</text>
           <line x1="334" y1="89" x2="556" y2="85" stroke="#1a7f37" stroke-width="1.8" marker-end="url(#ar-green)"></line>
           <line x1="334" y1="141" x2="556" y2="137" stroke="#1a7f37" stroke-width="1.8" marker-end="url(#ar-green)"></line>
           <line x1="334" y1="193" x2="556" y2="189" stroke="#1a7f37" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#ar-green)"></line>
@@ -192,9 +192,9 @@ data: {"type":"RUN_FINISHED","threadId":"thread-demo","runId":"run-1"}</code></p
         </tbody>
       </table></div></div>
 
-      <p>会議室の部署に「どんなツールがある?」と問い合わせたときの、実際の応答の一部です。<code>_meta.ui</code> が MCP Apps の拡張部分で、ツールと画面部品を結び付けています。</p>
+      <p>会議室予約の MCP サーバーに「どんなツールがある?」と問い合わせたときの、実際の応答の一部です。<code>_meta.ui</code> が MCP Apps の拡張部分で、ツールと画面部品を結び付けています。</p>
       <div class="code-wrap">
-<pre class="language-javascript"><code class="language-javascript">// 中継部品 → 会議室の部署: tools/list の応答 (抜粋)
+<pre class="language-javascript"><code class="language-javascript">// 中継部品 → 会議室予約の MCP サーバー: tools/list の応答 (抜粋)
 [
   {
     "name": "search_rooms",
@@ -215,7 +215,7 @@ data: {"type":"RUN_FINISHED","threadId":"thread-demo","runId":"run-1"}</code></p
   }
 ]</code></pre>
       </div>
-      <p>LLM はこの <code>description</code> を読んで、どのツールを使うかを判断します。説明文はそのまま受付係への業務説明書になるため、各チームが丁寧に書くことが取り次ぎの精度に直結します。</p>
+      <p>LLM はこの <code>description</code> を読んで、どのツールを使うかを判断します。説明文はそのまま AI への道具の説明書になるため、作る人が丁寧に書くことが道具選びの精度に直結します。</p>
 
       <details>
         <summary>補足: 通信のやり方と、仕様の改訂 (2025-11-25 と 2026-07-28)</summary>
@@ -241,6 +241,6 @@ data: {"type":"RUN_FINISHED","threadId":"thread-demo","runId":"run-1"}</code></p
             <li>クライアントは認可サーバーからトークンを取り、<code>Authorization: Bearer</code> ヘッダーで送る。URL のクエリには入れない。</li>
             <li>サーバーは、自分宛てに発行されたトークン以外を拒否する(宛先の確認)。</li>
           </ul>
-          <p>社内で使う場合は、社内の認証基盤(Entra ID など)を認可サーバーにし、「誰が使っているか」を部署まで正しく伝える設計が必要です。デモでは認可を入れていません(8章)。</p>
+          <p>社内で使う場合は、社内の認証基盤(Entra ID など)を認可サーバーにし、「誰が使っているか」をツール側まで正しく伝える設計が必要です。デモでは認可を入れていません(8章)。</p>
         </div>
       </details>

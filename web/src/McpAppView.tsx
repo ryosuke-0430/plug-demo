@@ -8,7 +8,7 @@ import { GATEWAY, proxiedMcpRequest, type McpAppsContent } from "./mcpProxy";
 
 const SANDBOX_URL = new URL(`${GATEWAY}/sandbox.html`);
 
-/** label は画面部品の上に出す提供元の表示名 (例: 申請(経理チーム))。 */
+/** label は画面部品の上に出す提供元の表示名 (例: 申請)。 */
 export function McpAppView({ content, label }: { content: McpAppsContent; label?: string }) {
   const [html, setHtml] = useState<string>();
   const [error, setError] = useState<string>();

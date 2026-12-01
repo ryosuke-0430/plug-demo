@@ -10,7 +10,7 @@
         <caption>表A-1-1: 用語</caption>
         <thead><tr><th>用語</th><th>意味</th></tr></thead>
         <tbody>
-          <tr><td>エージェント</td><td>LLM に考えさせ、必要に応じてツールを呼びながら依頼をこなすプログラム。今回の受付係</td></tr>
+          <tr><td>エージェント</td><td>LLM に考えさせ、必要に応じてツールを呼びながら依頼をこなすプログラム。今回の「道具を選ぶ AI」</td></tr>
           <tr><td>ツール</td><td>エージェントが呼べる関数。名前・説明・引数の形を持つ。LLM は説明を読んで使うかどうかを決める</td></tr>
           <tr><td>MAF</td><td>Microsoft Agent Framework。Semantic Kernel と AutoGen の後継となる、Microsoft のエージェント開発基盤</td></tr>
           <tr><td>AG-UI</td><td>Agent-User Interaction Protocol。画面とエージェントの間の通信規格。依頼1回に対してイベントの列を返す</td></tr>
@@ -30,46 +30,46 @@
       <details>
         <summary>Q. 各アプリで関数ツール (function calling) を書くのと何が違うのか</summary>
         <div class="details-body">
-          <p>関数ツールは、そのアプリのコードの中に書きます。別のアプリで同じ機能を使うには、コードを写すか作り直すことになります(困りごと A・B)。MCP の部署にすると、機能は1か所で動き、どのアプリの受付からも同じものを呼べます。画面部品も一緒に配れるので、フォームや一覧の画面もアプリごとに作らずに済みます。</p>
-          <p>一方、そのアプリだけで使う小さな機能なら、関数ツールのほうが簡単です。全部を部署にする必要はありません(表7-1-1)。</p>
+          <p>関数ツールは、そのアプリのコードの中に書きます。別のアプリで同じ機能を使うには、コードを写すか作り直すことになります(困りごと A・B)。MCP サーバーのツールにすると、機能は1か所で動き、どのアプリからも同じものを呼べます。画面部品も一緒に配れるので、フォームや一覧の画面もアプリごとに作らずに済みます。</p>
+          <p>一方、そのアプリだけで使う小さな機能なら、関数ツールのほうが簡単です。全部を MCP サーバーにする必要はありません(表7-1-1)。</p>
         </div>
       </details>
       <details>
         <summary>Q. Copilot Studio や既製の AI 製品ではだめなのか</summary>
         <div class="details-body">
-          <p>この発表は、既製品と比べてどちらが良いかを決めるものではありません。今回の形の特徴は、受付・入口・部署をすべて公開された規格でつないでいることです。MCP には多くの AI 製品が対応しており、MCP Apps も Claude・ChatGPT・VS Code などが対応しています<a class="cite-ref" href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/" target="_blank" rel="noopener noreferrer">[10]</a>。社内で MCP の部署を作っておけば、将来ほかの製品から使う道も残ります。製品の選定は別の場で検討する前提です。</p>
+          <p>この発表は、既製品と比べてどちらが良いかを決めるものではありません。今回の形の特徴は、アプリ・エージェント・ツールをすべて公開された規格でつないでいることです。MCP には多くの AI 製品が対応しており、MCP Apps も Claude・ChatGPT・VS Code などが対応しています<a class="cite-ref" href="https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/" target="_blank" rel="noopener noreferrer">[10]</a>。社内で MCP のツールを作っておけば、将来ほかの製品から使う道も残ります。製品の選定は別の場で検討する前提です。</p>
         </div>
       </details>
       <details>
         <summary>Q. AI が勝手に申請や予約をしてしまわないか</summary>
         <div class="details-body">
           <p>デモでは、確定のツールを <code>visibility: ["app"]</code> にしています。このツールは AI のツール一覧に載らないため、AI は呼べません。中継部品も、AI に渡すツールからこれを除いています(5-5節の②)。AI ができるのは下書きと検索までで、確定は利用者が画面部品のボタンを押したときだけです。</p>
-          <p>ただし、これは「部署がこの印を正しく付ける」ことが前提です。部署の審査で確かめる項目に入れる必要があります(8章の論点3)。</p>
+          <p>ただし、これは「ツールを作る人がこの印を正しく付ける」ことが前提です。ツールの審査で確かめる項目に入れる必要があります(8章の論点3)。</p>
         </div>
       </details>
       <details>
-        <summary>Q. 他チームの画面部品に悪いコードが入っていたらどうなるか</summary>
+        <summary>Q. ほかの人が作った画面部品に悪いコードが入っていたらどうなるか</summary>
         <div class="details-body">
-          <p>画面部品は、オリジンを持たない内側の iframe で動き、CSP で外部への通信を禁止しています。ホストの画面の情報(会話や Cookie)には触れず、できるのは中継役を通じたツールの呼び出しとリソースの読み出しだけです。その中継も、送り先は一覧に載った部署に限られます(図5-3-2)。</p>
-          <p>それでも、画面部品が表示した内容で利用者をだますことは、技術だけでは防げません。社内で使うなら、部署を一覧に載せる前の審査が必要です。</p>
+          <p>画面部品は、オリジンを持たない内側の iframe で動き、CSP で外部への通信を禁止しています。ホストの画面の情報(会話や Cookie)には触れず、できるのは中継役を通じたツールの呼び出しとリソースの読み出しだけです。その中継も、送り先は一覧に載ったサーバーに限られます(図5-3-2)。</p>
+          <p>それでも、画面部品が表示した内容で利用者をだますことは、技術だけでは防げません。社内で使うなら、ツールを道具箱に入れる前の審査が必要です。</p>
         </div>
       </details>
       <details>
         <summary>Q. 応答の速さと費用はどのくらいか</summary>
         <div class="details-body">
-          <p>デモでは、画面部品の表示まで含めて1回の依頼が約3〜6秒でした。ツールを使う依頼では LLM を2回呼び(ツールの選択と、結果を受けた返答)、それぞれ約600〜800トークンでした。部署のツールが増えると、ツールの説明文が毎回 LLM に送られるため、入力のトークンも増えます。社内で使う前に、部署の数と利用回数を仮に置いて費用を見積もる必要があります。</p>
+          <p>デモでは、画面部品の表示まで含めて1回の依頼が約3〜6秒でした。ツールを使う依頼では LLM を2回呼び(ツールの選択と、結果を受けた返答)、それぞれ約600〜800トークンでした。ツールが増えると、ツールの説明文が毎回 LLM に送られるため、入力のトークンも増えます。社内で使う前に、ツールの数と利用回数を仮に置いて費用を見積もる必要があります。</p>
         </div>
       </details>
       <details>
         <summary>Q. 社内公式のチャットアプリはどうなるのか</summary>
         <div class="details-body">
-          <p>この資料では、公式チャットアプリの中の作りを前提にしていません。「将来、入口の1つとしてつなげる候補」と考えています。つなぎ方は、担当の方と相談しながら検討します。</p>
+          <p>この資料では、公式チャットアプリの中の作りを前提にしていません。「将来、道具箱を使うアプリの1つとしてつなげる候補」と考えています。つなぎ方は、担当の方と相談しながら検討します。</p>
         </div>
       </details>
       <details>
         <summary>Q. MAF でなく LangChain などでも同じことができるか</summary>
         <div class="details-body">
-          <p>AG-UI は多くのエージェント基盤に対応しています。公式の一覧には LangChain、Google ADK、AWS Strands Agents、Mastra、CrewAI、OpenAI Agents SDK などと並んで MAF が載っています<a class="cite-ref" href="https://docs.ag-ui.com/integrations" target="_blank" rel="noopener noreferrer">[23]</a>。受付係を別の基盤で作っても、AG-UI を話せれば、入口と部署はそのまま使えます。今回 MAF を使ったのは、社内で MAF を共通基盤にする話が出ているためです。</p>
+          <p>AG-UI は多くのエージェント基盤に対応しています。公式の一覧には LangChain、Google ADK、AWS Strands Agents、Mastra、CrewAI、OpenAI Agents SDK などと並んで MAF が載っています<a class="cite-ref" href="https://docs.ag-ui.com/integrations" target="_blank" rel="noopener noreferrer">[23]</a>。エージェントを別の基盤で作っても、AG-UI を話せれば、アプリとツールはそのまま使えます。今回 MAF を使ったのは、社内で MAF を共通基盤にする話が出ているためです。</p>
         </div>
       </details>
 
@@ -78,10 +78,10 @@
         <caption>表A-3-1: リポジトリの構成</caption>
         <thead><tr><th>場所</th><th>中身</th><th>言語</th></tr></thead>
         <tbody>
-          <tr><td class="nowrap">web/</td><td>2つの入口 (社内アシスタント <code>index.html</code>、業務ポータル <code>portal.html</code>) と共通部品</td><td>TypeScript (React)</td></tr>
-          <tr><td class="nowrap">gateway/</td><td>中継サーバー、部署一覧 <code>mcp-servers.json</code>、画面部品の中継役 <code>sandbox.html</code></td><td>TypeScript (Node.js)</td></tr>
-          <tr><td class="nowrap">agent/</td><td>受付係のエージェント、LLM の接続先の切り替え</td><td>Python (MAF)</td></tr>
-          <tr><td class="nowrap">mcp-servers/</td><td>3つの部署 (approval・rooms・helpdesk) と共通の起動部品</td><td>TypeScript</td></tr>
+          <tr><td class="nowrap">web/</td><td>2つのアプリ (社内アシスタント <code>index.html</code>、業務ポータル <code>portal.html</code>) と共通部品</td><td>TypeScript (React)</td></tr>
+          <tr><td class="nowrap">gateway/</td><td>中継サーバー、道具箱の設定 <code>mcp-servers.json</code>、画面部品の中継役 <code>sandbox.html</code></td><td>TypeScript (Node.js)</td></tr>
+          <tr><td class="nowrap">agent/</td><td>エージェント、LLM の接続先の切り替え</td><td>Python (MAF)</td></tr>
+          <tr><td class="nowrap">mcp-servers/</td><td>3つの MCP サーバー (approval・rooms・helpdesk) と共通の起動部品</td><td>TypeScript</td></tr>
           <tr><td class="nowrap">scripts/</td><td>6プロセスをまとめて起動するスクリプト</td><td>PowerShell</td></tr>
           <tr><td class="nowrap">docs/</td><td>デモの台本、この資料</td><td>Markdown・HTML</td></tr>
         </tbody>
@@ -126,4 +126,4 @@
       </ol>
     </section>
 
-    <p class="footer-note">困りごと、部署の候補、PoC への参加希望は、発表者まで気軽に連絡してください。</p>
+    <p class="footer-note">困りごと、ツールの候補、PoC への参加希望は、発表者まで気軽に連絡してください。</p>

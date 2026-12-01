@@ -1,6 +1,6 @@
 /**
- * アプリ 1: チャット専用の「社内アシスタント」。上部に受付の部署一覧 (登録されている機能) を出し、下で会話する。
- * 会話の本体は ChatPanel.tsx、部署一覧は PlugStrip.tsx。別アプリの Portal.tsx と同じ部品を使う。
+ * アプリ 1: チャット専用の「社内アシスタント」。上部に使えるツール一覧 (登録されている機能) を出し、下で会話する。
+ * 会話の本体は ChatPanel.tsx、ツール一覧は PlugStrip.tsx。別アプリの Portal.tsx と同じ部品を使う。
  */
 import { useState } from "react";
 import { ChatPanel } from "./ChatPanel";
@@ -23,7 +23,7 @@ export default function App() {
     <main className="chat">
       <header>
         <h1>社内アシスタント</h1>
-        <span className="muted">入口が違っても受付は1つ。部署は一覧に1行足して増やす</span>
+        <span className="muted">アプリが違っても道具箱は1つ。ツールは1行足して増やす</span>
         <span className="spacer" />
         <a className="link" href="/portal.html" target="_blank" rel="noreferrer">別のアプリで開く</a>
         <button type="button" className="ghost" onClick={() => setThreadId(crypto.randomUUID())}>新しい会話</button>
