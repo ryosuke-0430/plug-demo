@@ -3,7 +3,7 @@ import {makeScene2D, Rect, Txt} from '@motion-canvas/2d';
 import {all, createRef, createRefArray, sequence, waitFor} from '@motion-canvas/core';
 import {C, FONT, T, caption, heading, step} from '../lib';
 
-const APPS = ['経費精算アプリ', '総務アプリ', '情シスアプリ'];
+const APPS = ['アプリ A', 'アプリ B', 'アプリ C'];
 const FEATURES = ['申請', '会議室予約', 'LLM への接続'];
 
 export default makeScene2D(function* (view) {
@@ -39,7 +39,7 @@ export default makeScene2D(function* (view) {
   );
 
   yield* step('作り直し');
-  yield* say('別のチームが、同じ機能をそれぞれ一から作っている');
+  yield* say('アプリごとに、同じ機能をそれぞれ一から作っている');
   // 列ごとではなく、機能ごとに3つのアプリへ同時に積み上げる
   for (let k = 0; k < FEATURES.length; k++) {
     yield* sequence(0.2, ...[0, 1, 2].map((i) => {

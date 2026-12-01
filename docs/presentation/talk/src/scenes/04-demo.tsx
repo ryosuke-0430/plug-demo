@@ -4,9 +4,9 @@ import {all, createRefArray, sequence, waitFor} from '@motion-canvas/core';
 import {C, T, heading, step} from '../lib';
 
 const SCENES = [
-  ['場面1', '1つの入口から、2つのチームの部署を使う'],
-  ['場面2', '一覧にない部署には、取り次げない'],
-  ['場面3', '部署を1つ増やしてみる'],
+  ['場面1', '1つのアプリから、2つのツールを使う'],
+  ['場面2', '道具箱にないツールは、使えない'],
+  ['場面3', 'ツールを1つ増やしてみる'],
 ];
 
 export default makeScene2D(function* (view) {

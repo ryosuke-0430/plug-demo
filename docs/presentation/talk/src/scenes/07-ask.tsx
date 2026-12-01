@@ -5,14 +5,14 @@ import {C, FONT, T, caption, heading, step} from '../lib';
 
 const STAGES = [
   ['今日', '手元で動くデモ'],
-  ['PoC', '本物の部署を1〜2つ'],
+  ['PoC', '本物のツールを1〜2個'],
   ['社内に置く', '認証・記録・審査'],
-  ['広げる', '入口と部署を増やす'],
+  ['広げる', 'アプリとツールを増やす'],
 ];
 const ASKS = [
   ['困りごとを教えてください', 'アプリごとに毎回作っている機能、他のアプリにも欲しい機能'],
-  ['部署の候補を教えてください', 'すでに個別に作っている議事録・整形・レビューなどの道具も候補'],
-  ['一緒に試しませんか', '部署を1つ作る、自分のアプリを受付につなぐ、どちらでも'],
+  ['ツールの候補を教えてください', 'すでに個別に作っている議事録・整形・レビューなどの道具も候補'],
+  ['一緒に試しませんか', 'ツールを1つ作る、自分のアプリを道具箱につなぐ、どちらでも'],
 ];
 
 export default makeScene2D(function* (view) {
@@ -35,7 +35,7 @@ export default makeScene2D(function* (view) {
           <Txt text={d} fontSize={26} fontFamily={FONT} fill={C.mute} />
         </Rect>
       ))}
-      <T text={'段階1から先は案。時期と範囲は、参加するチームと決める'} size={28} color={C.mute} y={110} />
+      <T text={'段階1から先は案。時期と範囲は、参加する人と決める'} size={28} color={C.mute} y={110} />
     </Rect>,
   );
   ASKS.forEach(([h, d], i) => {
@@ -49,7 +49,7 @@ export default makeScene2D(function* (view) {
   });
 
   yield* step('計画');
-  yield* say('まずは1〜2部署と1つのアプリで、小さく試したい');
+  yield* say('まずは1〜2個のツールと1つのアプリで、小さく試したい');
   yield* track().end(1, 0.8);
   yield* sequence(0.2, ...stages.map((s) => s.opacity(1, 0.4)));
 
