@@ -17,9 +17,9 @@ def sub(old, new):
     assert s.count(old) == 1, old
     s = s.replace(old, new)
 sub('<title>template.html</title>', f'<title>{name}</title>')
-s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="社内共有会の発表資料。MAF・AG-UI・MCP・MCP Apps で、画面・エージェント・機能を切り離し、各チームの機能を受付の部署一覧に1行足すだけで、どのアプリからも使えるようにする形を、デモと仕様から解説する。">', s, count=1)
-sub('>テンプレート文書</h1>', '>AIアプリに「総合受付」を</h1>')
-sub('>ブラウザ内編集機能のテンプレートです。</p>', '>MAF・AG-UI・MCP Apps で、各チームの機能をどのアプリからも使えるようにする</p>')
+s = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="社内共有会の発表資料。MAF・AG-UI・MCP・MCP Apps で、画面・エージェント・機能を切り離し、ツールを共通の道具箱に1行足すだけで、どのアプリからも使えるようにする形を、デモと仕様から解説する。">', s, count=1)
+sub('>テンプレート文書</h1>', '>AIアプリに「共通の道具箱」を</h1>')
+sub('>ブラウザ内編集機能のテンプレートです。</p>', '>MAF・AG-UI・MCP Apps で、作ったツールをどのアプリからも使えるようにする</p>')
 # 秘密区分は表示しない (ユーザー指示 2026-11-29)
 s, n = re.subn(r'\s*<p class="confidential[^"]*"[^>]*>[^<]*</p>', '', s)
 start = s.index('    <!-- ===== 第1章 ===== -->')
