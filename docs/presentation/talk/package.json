@@ -1,0 +1,19 @@
+{
+  "name": "reception-talk",
+  "private": true,
+  "description": "発表用のアニメーション (Motion Canvas)。npm start で編集画面を開き、発表モードで止めながら話す",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@motion-canvas/2d": "3.17.2",
+    "@motion-canvas/core": "3.17.2",
+    "@motion-canvas/ffmpeg": "3.17.2",
+    "@motion-canvas/ui": "3.17.2",
+    "@motion-canvas/vite-plugin": "3.17.2",
+    "typescript": "^5.6.0",
+    "vite": "^5.4.0"
+  }
+}
