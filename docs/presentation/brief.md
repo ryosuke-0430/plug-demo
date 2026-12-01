@@ -2,6 +2,8 @@
 
 別の PC や別のセッションで作業を再開するときに、最初に読む1枚。資料の作り方の手順は `src/README.md`、話す順番と時間は `speaker-notes.md` にある。
 
+資料は2つある。発表で画面共有するのは `talk/` のアニメーション (Motion Canvas、動かし方は `talk/README.md`)。`reception-presentation.html` は読む用の資料で、発表後に配って質疑で使う。
+
 ## 発表の前提
 
 | 項目 | 内容 |
