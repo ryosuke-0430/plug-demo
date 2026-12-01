@@ -1,5 +1,5 @@
 /**
- * gateway の GET /servers を定期的に読み、いま受付に登録されている MCP サーバー (部署) とツールの一覧を返す。
+ * gateway の GET /servers を定期的に読み、いま登録されている MCP サーバーとツールの一覧を返す。
  * PlugStrip.tsx と ChatPanel.tsx (ツール名の表示名) から使う。
  */
 import { useEffect, useRef, useState } from "react";
@@ -9,7 +9,6 @@ export type Plug = {
   serverId: string;
   url: string;
   label?: string;
-  owner?: string;
   online: boolean;
   tools: { name: string; title: string; ui: boolean }[];
 };
