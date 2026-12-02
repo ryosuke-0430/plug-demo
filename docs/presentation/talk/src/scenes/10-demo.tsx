@@ -1,4 +1,4 @@
-// 場面4: ライブのデモへ切り替える合図。デモの見どころだけを先に示す (結論の1行は見せない)
+// 場面10: ライブのデモへ切り替える合図。デモの見どころだけを先に示す (結論の1行は見せない)
 import {makeScene2D, Rect} from '@motion-canvas/2d';
 import {all, createRefArray, sequence, waitFor} from '@motion-canvas/core';
 import {C, T, heading, step} from '../lib';
@@ -11,7 +11,7 @@ const SCENES = [
 
 export default makeScene2D(function* (view) {
   view.fill(C.bg);
-  heading(view, '3. デモ');
+  heading(view, '8. デモ');
   const rows = createRefArray<Rect>();
   view.add(<T text={'ここから、実物を動かします'} size={64} bold y={-260} />);
   SCENES.forEach(([k, v], i) => {

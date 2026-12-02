@@ -1,4 +1,4 @@
-// 場面3: 共通の道具箱の形を、アプリ → AI → 道具箱 → ツール の順に組み立てる
+// 場面4: 共通の道具箱の形を、アプリ → AI → 道具箱 → ツール の順に組み立てる
 import {makeScene2D, Rect, Txt, Line} from '@motion-canvas/2d';
 import {all, createRef, createRefArray, sequence, waitFor} from '@motion-canvas/core';
 import {C, FONT, T, caption, heading, step} from '../lib';

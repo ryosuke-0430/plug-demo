@@ -2,7 +2,7 @@ import {makeScene2D, Rect, Txt, Line, Circle} from '@motion-canvas/2d';
 import {all, createRef, Reference, Vector2, waitFor, easeInOutCubic} from '@motion-canvas/core';
 import {C, FONT as LIBFONT, caption as makeCaption, heading, step} from '../lib';
 
-// 場面5: デモの裏で起きていたこと。依頼の流れ・確定ボタン・1行足す、を実物の仕組みどおりに動かす
+// 場面11: デモの裏で起きていたこと。依頼の流れ・確定ボタン・1行足す、を実物の仕組みどおりに動かす
 // 1000x470 の座標で配置し、1920x1080 に拡大する
 const S = 1.8;
 const P = (x: number, y: number) => new Vector2((x - 500) * S, (y - 240) * S);
@@ -102,7 +102,7 @@ export default makeScene2D(function* (view) {
     <Circle ref={tok2} size={30} fill={ACC} opacity={0} />
   </>);
   const caption = makeCaption(view);
-  heading(view, '4. デモの裏で起きていたこと');
+  heading(view, '9. デモの裏で起きていたこと');
   say().opacity(0); c1().opacity(0); c2().opacity(0);
 
   function* travel(t: Reference<Circle>, pts: [number, number][], dur = 1.2) {
